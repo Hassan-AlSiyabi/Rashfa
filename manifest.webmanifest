@@ -1,5 +1,5 @@
 {
-  "background_color": "#452a16",
+  "background_color": "#7a4820",
   "categories": [
     "food",
     "lifestyle",
@@ -40,5 +40,5 @@
   "scope": ".",
   "short_name": "رَشفة",
   "start_url": ".",
-  "theme_color": "#312114"
+  "theme_color": "#7a4820"
 }
