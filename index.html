@@ -13,8 +13,8 @@
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="رَشفة | حاسبة قهوة V60" />
 <meta name="twitter:description" content="ماء وثلج وصبات محسوبة لك — حاسبة V60 بجدول صبات ومؤقت تحضير." />
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f1ec" />
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17100b" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f2ea" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#16100c" />
 <script>
   // Start in the device's mode; the toggle button overrides it for this visit.
   (function(){
@@ -32,17 +32,22 @@
       ? saved.langMode : deviceLang;
     document.documentElement.lang = startLang;
     document.documentElement.dir = startLang === "ar" ? "rtl" : "ltr";
+    // First visit: show the onboarding before the app paints, so the
+    // home page never flashes underneath it. The main script clears
+    // this class as soon as it takes over the overlay.
+    if (!saved || saved.onboarded !== true)
+      document.documentElement.classList.add("onboard-pending");
   })();
 </script>
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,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" />
 <!-- Installable on the home screen (PWA): manifest for Chrome/Android,
      touch icons + standalone metas for iPhone/iPad Safari. -->
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png" />
-<link rel="apple-touch-icon" sizes="167x167" href="icons/apple-touch-icon-167.png" />
-<link rel="apple-touch-icon" sizes="152x152" href="icons/apple-touch-icon-152.png" />
-<link rel="apple-touch-icon" sizes="120x120" href="icons/apple-touch-icon-120.png" />
+<link rel="apple-touch-icon" sizes="167x167" href="icons/apple-touch-icon-180.png" />
+<link rel="apple-touch-icon" sizes="152x152" href="icons/apple-touch-icon-180.png" />
+<link rel="apple-touch-icon" sizes="120x120" href="icons/apple-touch-icon-180.png" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="رَشفة" />
@@ -241,7 +246,7 @@
   }
   .brand-text{line-height:1.25}
   .brand-text strong.wordmark{display:block;font-size:30px;line-height:1.15;white-space:nowrap}
-  .footer-brand .brand-text strong.wordmark{font-size:38px}
+  .footer-brand .wordmark{font-size:30px}
   .brand-text > span{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap}
   .header-nav{display:flex;gap:4px;margin-inline-start:auto}
   .header-nav a{
@@ -273,7 +278,7 @@
   :root[data-theme="dark"] .theme-toggle .icon-sun{display:block}
   :root[data-theme="dark"] .theme-toggle .icon-moon{display:none}
   .lang-switch button:focus-visible, .theme-toggle:focus-visible,
-  .header-nav a:focus-visible, .footer-links a:focus-visible{
+  .header-nav a:focus-visible{
     outline:2px solid var(--accent);outline-offset:2px;
   }
   @media (max-width:900px){ .header-nav{display:none} .header-actions{margin-inline-start:auto} }
@@ -303,9 +308,9 @@
     background:var(--accent);opacity:.45;
   }
   /* sized to sit in proportion with the Arabic wordmark beside it
-     (header 30px, footer 38px, hero clamp) rather than as a small caption */
+     (header 30px, footer 30px, hero clamp) rather than as a small caption */
   .site-header .brand-en{font-size:28px}
-  .footer-brand .brand-en{font-size:35px}
+  .footer-brand .brand-en{font-size:28px}
   h1 .brand-en{font-size:.92em}
   @media (max-width:560px){
     /* the bilingual lockup is wider, so the hero wordmark steps down a
@@ -608,6 +613,162 @@
   .sound-toggle{
     border:0;background:transparent;color:var(--muted);font-weight:600;font-size:14.5px;
     padding:6px 12px;min-height:44px;
+  }
+  .brew-mode-open-btn{margin-top:14px;min-height:52px;padding-inline:22px}
+
+  /* ---------- full-screen brew mode ----------
+     One job only: the clock, the current pour, the scale target, and
+     what comes next — big enough to read with a kettle in hand. */
+  body.brew-mode-open{overflow:hidden}
+  .brew-mode{
+    position:fixed;inset:0;z-index:90;background:var(--bg);color:var(--ink);
+    overflow-y:auto;overscroll-behavior:contain;
+    padding:calc(14px + env(safe-area-inset-top, 0px)) 18px
+      calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  }
+  .brew-mode[hidden]{display:none}
+  .brew-mode-inner{
+    max-width:820px;margin:0 auto;min-height:100%;
+    display:flex;flex-direction:column;gap:16px;
+  }
+  .brew-mode-top{display:flex;align-items:center;gap:12px}
+  .brew-mode-context{
+    flex:1;min-width:0;font-weight:700;font-size:17px;line-height:1.45;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .brew-mode-context small{display:block;color:var(--muted);font-weight:600;font-size:14px}
+  .brew-mode-minimize{
+    flex:0 0 auto;min-width:52px;min-height:52px;border-radius:16px;
+    border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    font-weight:700;font-size:15px;padding:8px 14px;
+  }
+  .brew-mode-minimize svg{width:20px;height:20px;flex:0 0 auto}
+  .brew-mode button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  .brew-mode-main{
+    flex:1;display:flex;flex-direction:column;justify-content:center;
+    text-align:center;gap:6px;padding-block:8px;
+  }
+  .brew-mode-step-count{
+    color:var(--accent-strong);font-weight:700;font-size:17px;letter-spacing:.01em;
+  }
+  .brew-mode-clock{
+    font-size:clamp(56px, min(17vw, 16vh), 104px);font-weight:700;line-height:1.05;
+    font-variant-numeric:tabular-nums;direction:ltr;
+  }
+  .brew-mode-of{color:var(--muted);font-weight:600;font-size:16px;margin-top:-4px}
+  .brew-mode-of .num{direction:ltr}
+  .brew-mode-current{
+    font-size:clamp(30px, min(8.5vw, 7vh), 46px);font-weight:700;line-height:1.3;margin-top:10px;
+  }
+  .brew-mode-instruction{color:var(--muted);font-size:19px;font-weight:600;line-height:1.55}
+  .brew-mode-paused{
+    align-self:center;margin-top:8px;padding:5px 18px;border-radius:99px;
+    background:var(--accent-soft);color:var(--accent-strong);
+    font-weight:700;font-size:16px;
+  }
+  .brew-mode-paused[hidden]{display:none}
+  .brew-mode-scale{
+    margin-top:14px;border:1.5px solid var(--accent);border-radius:22px;
+    background:var(--surface);box-shadow:var(--shadow-sm);padding:14px 18px 16px;
+  }
+  .brew-mode-scale-label{color:var(--muted);font-weight:700;font-size:17px}
+  .brew-mode-scale-value{
+    color:var(--accent-strong);font-weight:700;line-height:1.15;
+    font-size:clamp(46px, min(13vw, 12vh), 80px);font-variant-numeric:tabular-nums;
+  }
+  .brew-mode-scale-value small{font-size:.42em;font-weight:700}
+  .brew-mode-next{
+    display:flex;align-items:center;gap:14px;text-align:start;
+    border:1px solid var(--line);border-radius:20px;background:var(--surface-2);
+    padding:14px 18px;min-height:76px;
+  }
+  .brew-mode-next.soon{border-color:var(--accent);background:var(--accent-soft)}
+  .brew-mode-next-text{flex:1;min-width:0;font-size:19px;font-weight:700;line-height:1.5}
+  .brew-mode-next-count{
+    flex:0 0 auto;text-align:center;color:var(--accent-strong);
+    font-variant-numeric:tabular-nums;line-height:1.1;
+  }
+  .brew-mode-next-count b{display:block;font-size:38px;font-weight:700}
+  .brew-mode-next-count span{font-size:13.5px;font-weight:700;color:var(--muted)}
+  .brew-mode-next.soon .brew-mode-next-count span{color:var(--accent-strong)}
+  .brew-mode-progress{padding:2px 14px 0}
+  .brew-mode-track{
+    position:relative;height:12px;border-radius:99px;
+    background:var(--surface-2);border:1px solid var(--line);
+  }
+  .brew-mode-fill{
+    position:absolute;inset-block:0;inset-inline-start:0;width:0;
+    border-radius:99px;background:var(--accent);transition:width .3s linear;
+  }
+  .brew-mode-marker{
+    position:absolute;top:50%;width:26px;height:26px;border-radius:50%;
+    transform:translate(50%,-50%);
+    display:grid;place-items:center;font-size:13px;font-weight:700;
+    background:var(--surface);border:2px solid var(--line);color:var(--muted);
+    font-variant-numeric:tabular-nums;
+  }
+  [dir="ltr"] .brew-mode-marker{transform:translate(-50%,-50%)}
+  .brew-mode-marker.done{background:var(--good);border-color:var(--good);color:var(--on-good)}
+  .brew-mode-marker.current{
+    background:var(--accent);border-color:var(--accent);color:var(--on-accent);
+    width:32px;height:32px;font-size:15px;
+  }
+  .brew-mode-marker-label{
+    position:absolute;top:calc(100% + 10px);inset-inline-start:50%;
+    transform:translateX(50%);white-space:nowrap;
+    font-size:13px;font-weight:600;color:var(--muted);
+    font-variant-numeric:tabular-nums;direction:ltr;
+  }
+  [dir="ltr"] .brew-mode-marker-label{transform:translateX(-50%)}
+  .brew-mode-progress.many .brew-mode-marker-label{display:none}
+  .brew-mode-progress-space{height:30px}
+  .brew-mode-progress.many + .brew-mode-progress-space{height:12px}
+  .brew-mode-actions{display:flex;gap:12px}
+  .brew-mode-actions .btn{
+    flex:1;min-height:68px;border-radius:18px;font-size:19px;padding:12px 18px;
+  }
+  .brew-mode-actions .btn.primary{min-width:0;flex:1.6}
+  .brew-mode-actions .btn:disabled{opacity:.45}
+  .brew-mode-live{
+    position:absolute;width:1px;height:1px;overflow:hidden;
+    clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;
+  }
+  /* quick taste rating, shown in the same full screen when done */
+  .brew-mode-rating{
+    flex:1;display:flex;flex-direction:column;justify-content:center;
+    text-align:center;gap:10px;padding-block:12px;
+  }
+  .brew-mode-rating[hidden], .brew-mode-main[hidden],
+  .brew-mode-next[hidden], .brew-mode-actions[hidden]{display:none}
+  .brew-mode-rating h2{
+    margin:0;font-size:clamp(32px, min(9vw, 8vh), 48px);line-height:1.3;font-weight:700;
+  }
+  .brew-mode-rating-summary{color:var(--muted);font-size:17px;font-weight:600;line-height:1.6}
+  .brew-mode-rating-ask{font-size:22px;font-weight:700;margin-top:10px}
+  .brew-mode-tastes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+  .brew-mode-tastes button{
+    min-height:72px;border-radius:18px;border:1.5px solid var(--line);
+    background:var(--surface);color:var(--ink);
+    font-size:21px;font-weight:700;padding:12px 8px;
+  }
+  .brew-mode-tastes button[aria-pressed="true"]{
+    border-color:var(--accent);background:var(--accent-soft);color:var(--accent-strong);
+  }
+  .brew-mode-suggestion{
+    min-height:56px;font-size:18px;font-weight:600;line-height:1.65;
+    color:var(--ink);margin:6px auto 0;max-width:56ch;
+  }
+  .brew-mode-rating-status{color:var(--muted);font-size:15.5px;font-weight:600;min-height:26px}
+  @media (max-width:560px){
+    .brew-mode{padding-inline:14px}
+    .brew-mode-next-text{font-size:17.5px}
+    .brew-mode-next-count b{font-size:32px}
+    .brew-mode-actions .btn{font-size:17.5px;min-height:64px}
+    .brew-mode-tastes button{font-size:19px;min-height:66px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .brew-mode-fill{transition:none}
   }
   /* ---------- custom recipe ---------- */
   .custom-intro{margin:0 0 16px;color:var(--muted);font-size:15px}
@@ -1101,10 +1262,9 @@
   body[data-page="home"] #schedule,body[data-page="home"] #timer,
   body[data-page="home"] .tips-card,
   body[data-page="brew"] .side,
-  body[data-page="recipes"] .brew-column,
-  body[data-page="home"] .site-footer,body[data-page="beans"] .site-footer,
-  body[data-page="cup"] .site-footer,body[data-page="brew"] .site-footer,
-  body[data-page="recipes"] .site-footer{display:none!important}
+  body[data-page="recipes"] .brew-column{display:none!important}
+  /* the footer closes every page (home, beans, cup, brew, recipes,
+     settings, about) — it is never hidden per page */
   body[data-page="brew"] .layout,body[data-page="recipes"] .layout{
     grid-template-columns:minmax(0,860px);justify-content:center}
   body[data-page="recipes"] .side{position:static;max-height:none;overflow:visible}
@@ -1128,12 +1288,20 @@
   .page-cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
   .page-cta-row .btn{flex:1 1 190px}
 
+  /* hamburger: bare lines only — no box, border, background or shadow;
+     the 48px button stays as the touch target, pulled toward the edge
+     so the lines themselves align with the header padding */
   .menu-button{
-    width:48px;height:48px;min-height:48px;flex:0 0 auto;border-radius:15px;
-    border:1px solid var(--line);background:var(--surface);color:var(--ink);
-    display:grid;place-items:center;box-shadow:var(--shadow-sm)}
-  .menu-button svg{width:24px;height:24px}
-  .menu-button:hover{border-color:var(--accent);color:var(--accent-strong)}
+    width:48px;height:48px;min-height:48px;flex:0 0 auto;
+    margin-inline-start:-10px;padding:0;
+    border:0;border-radius:12px;background:transparent;box-shadow:none;
+    color:var(--ink);display:grid;place-items:center;
+    -webkit-tap-highlight-color:transparent}
+  .menu-button svg{width:26px;height:26px}
+  .menu-button:hover{color:var(--accent-strong)}
+  .menu-button:active{color:var(--accent-strong);transform:scale(.94)}
+  .menu-button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){.menu-button:active{transform:none}}
   .header-page-title{
     margin-inline-start:auto;color:var(--muted);font-weight:700;font-size:14.5px;
     border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:7px 14px;white-space:nowrap}
@@ -1427,44 +1595,426 @@
     .bean-form{max-height:100dvh;padding:20px 16px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   }
 
-  /* ---------- site footer ---------- */
+  /* ---------- site footer: slim sign-off on every page —
+     the logo, the tagline, and the copyright line only.
+     Page links live in the hamburger drawer and bottom nav,
+     and installing lives in the drawer and settings. ---------- */
   .site-footer{
     margin-top:8px;border-top:1px solid var(--line);
     background:var(--surface);
     padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
   }
   .footer-inner{
-    max-width:1080px;margin:0 auto;padding:20px 20px 14px;
-    display:grid;grid-template-columns:1.4fr 1fr 1.2fr;gap:20px;align-items:start;
+    max-width:1080px;margin:0 auto;padding:30px 20px 28px;
+    display:flex;flex-direction:column;align-items:center;text-align:center;
   }
-  .footer-brand .brand-text strong.wordmark{font-size:28px}
-  .footer-brand .brand-en{font-size:26px}
-  .footer-brand{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-  .footer-desc{margin:0;color:var(--muted);font-size:14.5px;max-width:38ch}
-  .footer-col h3{margin:2px 0 6px;font-size:15px;font-weight:700}
-  .footer-links{list-style:none;margin:0;padding:0;display:grid;gap:0}
-  .footer-links a{color:var(--muted);text-decoration:none;font-size:14.5px;font-weight:500;display:inline-flex;align-items:center;min-height:44px}
-  .footer-links a:hover{color:var(--accent-strong)}
+  .footer-brand{justify-content:center}
+  .footer-brand .wordmark{font-size:30px;line-height:1.15}
+  .footer-brand .brand-en{font-size:28px}
+  /* tagline in the logo's own type, as in the drawer and hero:
+     Reem Kufi 700 in Arabic, Tenor Sans in English */
+  .footer-tagline{
+    margin:4px 0 0;color:var(--logo);
+    font-family:"Reem Kufi", "IBM Plex Sans Arabic", sans-serif;
+    font-weight:700;font-size:16.5px;line-height:1.5;word-spacing:.12em;
+  }
+  :root[lang="en"] .footer-tagline{
+    font-family:"Tenor Sans", "IBM Plex Sans", sans-serif;
+    font-weight:400;font-size:14.5px;letter-spacing:.1em;word-spacing:.05em;
+  }
+  .footer-copy{
+    margin:16px 0 0;padding-top:16px;position:relative;
+    color:var(--muted);font-size:13.5px;line-height:1.6;
+  }
+  .footer-copy::before{
+    content:"";position:absolute;top:0;inset-inline-start:50%;
+    transform:translateX(50%);width:36px;height:2px;border-radius:99px;
+    background:var(--gold, var(--accent));opacity:.75;
+  }
+  [dir="ltr"] .footer-copy::before{transform:translateX(-50%)}
+  /* muted note text, still used by the settings cards */
   .footer-note{margin:0;color:var(--muted);font-size:14.5px}
-  .footer-bottom{
-    border-top:1px solid var(--line);
-  }
-  .footer-bottom-inner{
-    max-width:1080px;margin:0 auto;padding:10px 20px;
-    display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
-    color:var(--muted);font-size:13.5px;
-  }
-  @media (max-width:760px){
-    .footer-inner{grid-template-columns:1fr 1fr;padding:18px 20px 12px}
-    .footer-col-brand{grid-column:1 / -1}
-  }
   @media (max-width:440px){
-    .footer-inner{grid-template-columns:1fr;gap:22px}
-    .footer-bottom-inner{justify-content:center;text-align:center}
+    .footer-inner{padding:26px 16px 24px}
   }
   @media (prefers-reduced-motion: reduce){
     .progress > div{transition:none}
     .step{transition:none}
+  }
+  /* ============================================================
+     Professional polish layer (ui-ux-pro-max guidance):
+     warm eye-comfort palette in Rashfa's brown/gold identity,
+     4.5:1+ text contrast in both themes, consistent SVG icons,
+     44pt+ touch targets, soft shadows, gentle motion.
+     ============================================================ */
+  :root{
+    --bg:#f7f2ea; --surface:#fffdf8; --surface-2:#f0e7da;
+    --ink:#2b1a10; --muted:#6b5543; --line:#ddd0bf;
+    --accent:#9a4f12; --accent-strong:#7c3d0c; --accent-soft:#f6e2cc;
+    --ice:#1f6f96; --ice-soft:#dceef6; --good:#2f6b3c;
+    --on-accent:#fff; --logo:#3a2010;
+    --gold:#c98a3d; --ring:rgba(154,79,18,.28);
+    --shadow:0 14px 36px rgba(84,50,20,.10),0 2px 8px rgba(84,50,20,.06);
+    --shadow-sm:0 6px 18px rgba(84,50,20,.10);
+    --radius:24px;
+  }
+  :root[data-theme="dark"]{
+    --bg:#16100c; --surface:#211812; --surface-2:#2b1f16;
+    --ink:#f5ead9; --muted:#c9b299; --line:#453322;
+    --accent:#e39a4b; --accent-strong:#f2b56e; --accent-soft:#3a2614;
+    --ice:#7cc3e3; --ice-soft:#1c3544; --good:#8fd09a;
+    --on-accent:#2b1706; --logo:#eec27f;
+    --gold:#e9aa52; --ring:rgba(227,154,75,.35);
+    --shadow:0 16px 40px rgba(0,0,0,.42),0 2px 8px rgba(0,0,0,.3);
+    --shadow-sm:0 8px 22px rgba(0,0,0,.4);
+  }
+  body{
+    background:
+      radial-gradient(1100px 420px at 50% -180px, color-mix(in srgb,var(--accent-soft) 55%,transparent), transparent 70%),
+      var(--bg);
+    font-size:16px; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+  ::selection{background:var(--accent);color:var(--on-accent)}
+  button,input,textarea,select{-webkit-tap-highlight-color:transparent}
+  button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,
+  summary:focus-visible,[tabindex]:focus-visible{
+    outline:3px solid var(--accent);outline-offset:2px;border-radius:10px}
+  .ui-icon{width:20px;height:20px;flex:0 0 auto}
+  .btn,.chip,.segmented button,.quick-pages button,.sound-toggle,.brew-mode-open-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px}
+  .btn .ui-icon,.quick-pages .ui-icon{width:19px;height:19px}
+  @media (hover:hover){
+    .btn,.chip,.segmented button,.ratio-row button,.quick-pages button,
+    .drawer-nav button,.shelf-card,.capture-btn,.taste-chips button{
+      transition:transform .16s ease,background-color .2s ease,border-color .2s ease,
+        color .2s ease,box-shadow .2s ease}
+    .btn:hover:not(:disabled),.chip:hover,.quick-pages button:hover{transform:translateY(-1px)}
+    .shelf-card:hover{transform:translateY(-2px)}
+  }
+  .btn:active:not(:disabled),.chip:active,.segmented button:active,
+  .ratio-row button:active,.quick-pages button:active{transform:scale(.98)}
+  @media (prefers-reduced-motion:reduce){
+    .btn,.chip,.segmented button,.ratio-row button,.quick-pages button,
+    .drawer-nav button,.shelf-card,.capture-btn,.taste-chips button{transition:none}
+    .btn:hover,.chip:hover,.quick-pages button:hover,.shelf-card:hover{transform:none}
+  }
+
+  /* header + hero */
+  .site-header{box-shadow:0 1px 0 color-mix(in srgb,var(--line) 60%,transparent),0 10px 28px rgba(84,50,20,.07)}
+  /* hamburger stays bare lines in the polish layer too: no box,
+     border, background or shadow — colour is the only feedback */
+  .menu-button{border:0;background:transparent;box-shadow:none;color:var(--ink)}
+  .menu-button:hover{background:transparent;color:var(--accent-strong)}
+  .menu-button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .header-page-title{background:var(--accent-soft);border-color:transparent;color:var(--accent-strong)}
+  header.hero{padding-top:14px;margin-bottom:26px}
+  .hero p{font-size:16.5px;line-height:1.75}
+  .quick-pages{gap:10px;margin-top:20px}
+  .quick-pages button{
+    min-height:50px;padding:10px 20px;font-size:15.5px;color:var(--ink);
+    border-color:var(--line)}
+  .quick-pages button .ui-icon{color:var(--accent)}
+  .quick-pages button:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-strong)}
+
+  /* cards + titles */
+  .card{border-radius:var(--radius);border-color:color-mix(in srgb,var(--line) 82%,transparent);padding:26px}
+  .card h2{font-size:20px;letter-spacing:-.01em}
+  .card-title{display:flex;align-items:center;gap:11px}
+  .title-icon{
+    width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:0 0 auto;
+    background:var(--accent-soft);color:var(--accent-strong)}
+  .title-icon .ui-icon{width:21px;height:21px}
+  .tips-card h2{font-size:17px}
+  .tips-card .title-icon{width:34px;height:34px;border-radius:11px}
+
+  /* calculator controls */
+  .field-label{display:flex;align-items:center;gap:10px;font-size:16.5px;margin-bottom:12px}
+  .field-icon{
+    width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:0 0 auto;
+    background:var(--accent-soft);color:var(--accent-strong)}
+  .field-icon .ui-icon{width:19px;height:19px}
+  .group{margin-top:28px}
+  .segmented{gap:6px;padding:6px;border-radius:18px;background:var(--surface-2);
+    border:1px solid color-mix(in srgb,var(--line) 75%,transparent)}
+  .segmented button{border-color:transparent;background:transparent;border-radius:13px;min-height:52px}
+  .segmented button:hover{border-color:transparent;color:var(--ink)}
+  .segmented button[aria-pressed="true"]{
+    background:var(--surface);border-color:transparent;color:var(--accent-strong);
+    box-shadow:0 4px 14px rgba(84,50,20,.16)}
+  .segmented button[data-mode="iced"][aria-pressed="true"]{color:var(--ice)}
+  :root[data-theme="dark"] .segmented button[aria-pressed="true"]{background:var(--accent-soft)}
+  .grams-input{border-radius:16px;padding:8px 18px;background:var(--surface-2);
+    border-color:color-mix(in srgb,var(--line) 80%,transparent);
+    transition:border-color .2s ease,box-shadow .2s ease}
+  .grams-input:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px var(--ring)}
+  .grams-input input:focus{outline:none}
+  input[type="range"]::-webkit-slider-runnable-track{height:10px;background:var(--accent-soft);border-color:transparent}
+  input[type="range"]::-moz-range-track{height:10px;background:var(--accent-soft);border-color:transparent}
+  input[type="range"]::-webkit-slider-thumb{width:32px;height:32px;margin-top:-12px;
+    box-shadow:0 3px 10px rgba(84,50,20,.35),0 0 0 5px var(--ring)}
+  input[type="range"]::-moz-range-thumb{width:26px;height:26px;box-shadow:0 0 0 5px var(--ring)}
+  input[type="range"]:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+  .presets{gap:9px;margin-top:10px}
+  .chip{min-height:46px;padding:8px 20px;font-size:15px}
+  .chip:hover{border-color:var(--accent);color:var(--accent-strong)}
+  .ratio-row{gap:10px}
+  .ratio-row button{min-height:58px;border-radius:16px;font-size:16px}
+  .ratio-row button:hover{border-color:var(--accent)}
+  .ratio-row button[aria-pressed="true"]{box-shadow:0 4px 14px rgba(84,50,20,.14),
+    inset 0 0 0 1px var(--accent)}
+
+  /* buttons */
+  .btn{min-height:52px;border-radius:15px;padding:11px 24px;font-size:15.5px}
+  .btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent-strong)}
+  .btn.primary{
+    background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 82%,var(--gold)),var(--accent));
+    border-color:transparent;color:var(--on-accent);
+    box-shadow:0 12px 26px rgba(154,79,18,.30)}
+  .btn.primary:hover:not(:disabled){color:var(--on-accent);border-color:transparent;
+    box-shadow:0 16px 32px rgba(154,79,18,.36)}
+  :root[data-theme="dark"] .btn.primary{box-shadow:0 12px 26px rgba(0,0,0,.45)}
+  .btn:disabled{opacity:.45;box-shadow:none}
+
+  /* result stats */
+  .result-card{border:1px solid color-mix(in srgb,var(--accent) 55%,var(--line))}
+  .summary{gap:14px}
+  .stat{border-radius:18px;padding:18px 14px 16px;border-color:color-mix(in srgb,var(--line) 80%,transparent)}
+  .stat-icon{
+    width:38px;height:38px;margin:0 auto 8px;border-radius:12px;display:grid;place-items:center;
+    background:var(--surface);color:var(--accent-strong);
+    box-shadow:0 3px 10px rgba(84,50,20,.10)}
+  .stat-icon .ui-icon{width:20px;height:20px}
+  .result-card .stat:first-child{background:linear-gradient(155deg,var(--accent-soft),
+    color-mix(in srgb,var(--accent-soft) 55%,var(--surface)))}
+  .stat.ice-stat .stat-icon{color:var(--ice)}
+  .stat .value{font-size:32px}
+  .formula{font-size:15.5px}
+  .result-actions{gap:12px;margin-top:20px}
+  .result-actions .btn.primary{min-height:56px;font-size:16.5px}
+
+  /* pour schedule: gentle timeline */
+  .steps{gap:12px;position:relative}
+  .step{border-radius:18px;padding:16px 18px}
+  .step .badge{width:46px;height:46px;font-size:18px;
+    box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--accent) 35%,transparent)}
+  .step.active{box-shadow:0 10px 24px rgba(154,79,18,.16),inset 0 0 0 1px var(--accent)}
+  .step .what b{font-size:16.5px}
+  .note{border-radius:16px;line-height:1.75}
+  .tips{gap:9px;line-height:1.75}
+  .tips li::before{top:12px;width:8px;height:8px;background:var(--gold)}
+
+  /* timer */
+  .timer-card{background:linear-gradient(170deg,var(--surface),
+    color-mix(in srgb,var(--accent-soft) 38%,var(--surface)))}
+  .timer-clock{letter-spacing:.01em;color:var(--ink)}
+  .timer-status{font-size:18.5px}
+  .progress{height:12px;border-color:transparent;background:var(--surface-2)}
+  .progress>div{background:linear-gradient(90deg,var(--gold),var(--accent))}
+  [dir="rtl"] .progress>div{background:linear-gradient(270deg,var(--gold),var(--accent))}
+  .timer-btns .btn{min-height:56px;padding-inline:30px;font-size:16px}
+  .sound-toggle{border-radius:99px;padding:8px 18px}
+  .sound-toggle:hover{background:var(--accent-soft);color:var(--accent-strong)}
+  .sound-toggle .ui-icon{width:18px;height:18px}
+  .brew-bar{border-top-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+
+  /* full-screen brew mode */
+  .brew-mode{background:
+    radial-gradient(900px 480px at 50% -160px,color-mix(in srgb,var(--accent-soft) 60%,transparent),transparent 70%),
+    var(--bg)}
+  .brew-mode-scale{border-radius:26px;border-color:color-mix(in srgb,var(--accent) 60%,var(--line));
+    background:linear-gradient(165deg,var(--surface),color-mix(in srgb,var(--accent-soft) 45%,var(--surface)))}
+  .brew-mode-next{border-radius:22px}
+  .brew-mode-actions .btn{border-radius:20px}
+  .brew-mode-tastes button{border-radius:20px}
+  .brew-mode-tastes button:hover{border-color:var(--accent)}
+  .brew-mode-minimize{border-radius:16px}
+  .brew-mode-minimize:hover{border-color:var(--accent);color:var(--accent-strong)}
+
+  /* forms everywhere: readable, no iOS zoom, clear focus */
+  .mini-input{min-height:50px;border-radius:14px;font-size:16px;padding:11px 14px;
+    transition:border-color .2s ease,box-shadow .2s ease}
+  .mini-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--ring)}
+  .mini-field label{font-size:14.5px}
+  .pour-del{border-radius:14px;min-height:50px}
+
+  /* drawer, beans, cup, mobile nav */
+  .drawer-nav button{min-height:52px;border-radius:15px}
+  .drawer-nav button svg{width:22px;height:22px;padding:5px;box-sizing:content-box;
+    border-radius:10px;background:var(--accent-soft);color:var(--accent-strong)}
+  .drawer-nav button[aria-current="page"] svg{background:var(--accent);color:var(--on-accent)}
+  .beans-section,.cup-section{border-radius:32px}
+  .capture-btn,.beans-flow button,.cup-flow button{border-radius:18px}
+  .shelf-card{border-radius:22px}
+  .bean-dialog{border-radius:26px}
+  @media (max-width:760px){
+    .mobile-nav a[aria-current="page"],.mobile-nav button[aria-current="page"]{
+      background:rgba(233,170,82,.16);border-radius:16px}
+  }
+  .site-footer{background:color-mix(in srgb,var(--surface) 72%,var(--bg))}
+  /* on phones the fixed bottom nav floats over the page end; the body
+     bottom padding (104px + safe area, above) keeps the footer's last
+     line clear of it when scrolled fully down */
+
+  @media (max-width:560px){
+    .wrap{padding-inline:16px}
+    .card{padding:20px 18px;border-radius:22px}
+    .quick-pages button{flex:1 1 calc(50% - 5px);padding-inline:12px}
+    .result-actions .btn{flex:1 1 100%}
+    .result-actions .btn.primary{flex:1 1 100%}
+    .stat{padding:15px 10px 13px}
+    .stat .value{font-size:28px}
+    .timer-btns .btn{flex:1 1 140px}
+    .brew-mode-open-btn{width:100%}
+  }
+
+  /* ---------- onboarding: three first-visit screens ----------
+     Rashfa's brown/gold identity in both themes; the panel is a
+     centered sheet on desktop and near-full-screen on phones. */
+  body.onboard-open{overflow:hidden}
+  .onboarding{
+    position:fixed;inset:0;z-index:95;
+    display:flex;align-items:center;justify-content:center;
+    padding:calc(14px + env(safe-area-inset-top,0px)) 14px
+      calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:
+      radial-gradient(900px 480px at 50% -160px,color-mix(in srgb,var(--accent-soft) 65%,transparent),transparent 70%),
+      var(--bg);
+    color:var(--ink);
+  }
+  .onboarding[hidden]{display:none}
+  /* first paint before the main script runs: overlay up, app hidden */
+  html.onboard-pending .onboarding{display:flex}
+  html.onboard-pending body > *:not(.onboarding){visibility:hidden}
+  .onboard-panel{
+    width:min(600px,100%);height:min(100%,880px);max-height:100%;
+    display:flex;flex-direction:column;
+    background:linear-gradient(170deg,var(--surface),
+      color-mix(in srgb,var(--accent-soft) 34%,var(--surface)));
+    border:1px solid color-mix(in srgb,var(--accent) 32%,var(--line));
+    border-radius:32px;box-shadow:var(--shadow);
+    padding:10px 22px 20px;
+  }
+  .onboard-top{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    min-height:52px;
+  }
+  .onboard-count{
+    color:var(--muted);font-weight:700;font-size:14px;
+    font-variant-numeric:tabular-nums;
+  }
+  .onboard-skip{
+    min-height:44px;padding:8px 16px;border:0;border-radius:99px;
+    background:transparent;color:var(--muted);font-weight:700;font-size:15px;
+  }
+  .onboard-skip:hover{background:var(--accent-soft);color:var(--accent-strong)}
+  .onboard-viewport{flex:1;min-height:0;overflow:hidden}
+  .onboard-track{
+    display:flex;height:100%;direction:ltr;
+    transition:transform .42s cubic-bezier(.32,.72,.24,1);
+  }
+  .onboard-slide{
+    flex:0 0 100%;min-width:0;height:100%;overflow-y:auto;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:8px 6px 14px;scrollbar-width:none;
+  }
+  .onboard-slide::-webkit-scrollbar{display:none}
+  [dir="rtl"] .onboard-slide{direction:rtl}
+  [dir="ltr"] .onboard-slide{direction:ltr}
+  .onboard-art{
+    width:min(240px,62vw);aspect-ratio:5/4;flex:0 0 auto;
+    display:grid;place-items:center;margin-bottom:20px;
+    border-radius:50%;
+    background:radial-gradient(circle at 50% 42%,
+      color-mix(in srgb,var(--accent-soft) 88%,var(--surface)),
+      color-mix(in srgb,var(--accent-soft) 30%,transparent) 72%);
+  }
+  .onboard-art svg{width:78%;height:auto;overflow:visible}
+  .onboard-art .art-line{stroke:var(--accent-strong)}
+  .onboard-art .art-soft{stroke:var(--gold)}
+  .onboard-art .art-fill{fill:var(--accent-soft)}
+  .onboard-art .art-dot{fill:var(--gold)}
+  .onboard-slide h2{
+    margin:0;font-size:clamp(30px,7vw,40px);line-height:1.3;font-weight:700;
+  }
+  .onboard-slide h2:focus{outline:none}
+  .onboard-word{justify-content:center;font-size:clamp(56px,14vw,76px);line-height:1.15}
+  .onboard-word .brand-en{font-size:.92em}
+  .onboard-tagline{
+    margin:2px 0 0;color:var(--logo);
+    font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;
+    font-weight:700;font-size:18px;line-height:1.6;word-spacing:.3em;
+  }
+  :root[lang="en"] .onboard-tagline{
+    font-family:"Tenor Sans","IBM Plex Sans",sans-serif;font-weight:400;
+    font-size:15.5px;letter-spacing:.16em;word-spacing:.08em;text-indent:.16em;
+  }
+  .onboard-text{
+    margin:14px auto 0;max-width:42ch;
+    color:var(--muted);font-size:17.5px;line-height:1.85;font-weight:500;
+  }
+  .onboard-choices{width:100%;max-width:440px;margin-top:22px;text-align:start}
+  .onboard-choice-group + .onboard-choice-group{margin-top:16px}
+  .onboard-choice-group > span{
+    display:block;font-weight:700;font-size:15px;margin-bottom:8px;color:var(--ink);
+  }
+  .onboard-choice-row{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px;
+    border-radius:18px;background:var(--surface-2);
+    border:1px solid color-mix(in srgb,var(--line) 75%,transparent);
+  }
+  .onboard-choice-row button{
+    min-height:50px;border:0;border-radius:13px;background:transparent;
+    padding:8px 6px;font-weight:700;font-size:15px;color:var(--muted);
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  }
+  .onboard-choice-row button:hover{color:var(--ink)}
+  .onboard-choice-row button[aria-pressed="true"]{
+    background:var(--surface);color:var(--accent-strong);
+    box-shadow:0 4px 14px rgba(84,50,20,.16);
+  }
+  :root[data-theme="dark"] .onboard-choice-row button[aria-pressed="true"]{
+    background:var(--accent-soft);
+  }
+  .onboard-choice-row button svg{width:18px;height:18px;flex:0 0 auto}
+  .onboard-dots{
+    display:flex;align-items:center;justify-content:center;gap:2px;
+    padding:6px 0 2px;
+  }
+  .onboard-dot{
+    width:44px;height:44px;min-height:44px;padding:0;border:0;background:transparent;
+    display:grid;place-items:center;
+  }
+  .onboard-dot::before{
+    content:"";width:9px;height:9px;border-radius:99px;
+    background:color-mix(in srgb,var(--muted) 45%,transparent);
+    transition:width .3s ease,background-color .3s ease;
+  }
+  .onboard-dot[aria-current="true"]::before{width:30px;background:var(--accent)}
+  .onboard-nav{display:flex;align-items:center;gap:12px;padding-top:8px}
+  .onboard-nav .btn{min-height:56px;border-radius:17px;font-size:16.5px}
+  .onboard-back{flex:0 0 auto;padding-inline:22px}
+  .onboard-back[hidden]{display:none}
+  .onboard-next{flex:1}
+  [dir="rtl"] .onboard-next svg{transform:scaleX(-1)}
+  .onboard-live{
+    position:absolute;width:1px;height:1px;overflow:hidden;
+    clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;
+  }
+  .onboarding button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  @media (max-width:560px){
+    .onboarding{padding:0}
+    .onboard-panel{
+      width:100%;height:100dvh;border:0;border-radius:0;
+      padding:calc(6px + env(safe-area-inset-top,0px)) 18px
+        calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    }
+    .onboard-art{width:min(210px,58vw);margin-bottom:14px}
+    .onboard-text{font-size:16.5px}
+    .onboard-choices{margin-top:18px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .onboard-track{transition:none}
+    .onboard-dot::before{transition:none}
   }
 </style>
 </head>
@@ -1562,6 +2112,15 @@
         <button type="button" data-setting-ratio="16" aria-pressed="false"><span class="num">1:16</span></button>
       </div>
     </div>
+    <div class="setting-row">
+      <span data-i18n="onboardReplay">إعادة عرض التعريف</span>
+      <div class="setting-actions">
+        <button type="button" data-onboard-replay>
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+          <span data-i18n="onboardReplay">إعادة عرض التعريف</span>
+        </button>
+      </div>
+    </div>
   </section>
 
   <section class="drawer-section">
@@ -1586,10 +2145,10 @@
       <p class="hero-tagline" data-i18n-html="heroTaglineHtml">رشفة <span class="tag-dot" aria-hidden="true">•</span> لحظة <span class="tag-dot" aria-hidden="true">•</span> مزاج</p>
       <p data-i18n="heroSub">حاسبة V60: ادخل جرامات البُن، ونحسب لك الماء والثلج والصبات وتوقيتها — ساخنة أو باردة.</p>
       <nav class="quick-pages" aria-label="صفحات رَشفة" data-i18n-aria="drawerPages">
-        <button type="button" data-page-link="beans" data-i18n="navBeans">أكياس البن</button>
-        <button type="button" data-page-link="cup" data-i18n="navCup">كوبك</button>
-        <button type="button" data-page-link="brew" data-i18n="navBrew">الوصفة والمؤقت</button>
-        <button type="button" data-page-link="recipes" data-i18n="navMyRecipes">وصفاتي</button>
+        <button type="button" data-page-link="beans"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l1 18H5z"/><path d="M6 3l1.2 4h9.6L18 3"/><circle cx="12" cy="14" r="3"/></svg><span data-i18n="navBeans">أكياس البن</span></button>
+        <button type="button" data-page-link="cup"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14l-1.5 16h-11z"/><path d="M6.2 12h11.6"/></svg><span data-i18n="navCup">كوبك</span></button>
+        <button type="button" data-page-link="brew"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span data-i18n="navBrew">الوصفة والمؤقت</span></button>
+        <button type="button" data-page-link="recipes"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span data-i18n="navMyRecipes">وصفاتي</span></button>
       </nav>
       <div class="install-banner" data-install-block data-install-banner>
         <button type="button" class="install-dismiss" data-install-dismiss aria-label="إخفاء بانر التثبيت" data-i18n-aria="installDismiss">×</button>
@@ -1629,12 +2188,12 @@
     <!-- ===== controls ===== -->
     <section class="card" id="calculator" aria-label="إعدادات القهوة" data-i18n-aria="settingsAria">
       <div class="segmented source-switch" id="source-segmented" role="group" aria-label="مصدر الوصفة" data-i18n-aria="sourceAria">
-        <button type="button" data-source="auto" aria-pressed="true" data-i18n="autoSource">حساب تلقائي</button>
-        <button type="button" data-source="custom" aria-pressed="false" data-i18n="customSource">وصفتي الخاصة</button>
+        <button type="button" data-source="auto" aria-pressed="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg><span data-i18n="autoSource">حساب تلقائي</span></button>
+        <button type="button" data-source="custom" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h9M18 7h1M5 17h3M12 17h7"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg><span data-i18n="customSource">وصفتي الخاصة</span></button>
       </div>
       <div id="auto-fields">
       <div class="group">
-        <label class="field-label" for="grams" data-i18n="gramsLabel">كم جرام بُن؟</label>
+        <label class="field-label" for="grams"><span class="field-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="7" ry="9" transform="rotate(24 12 12)"/><path d="M9 4.5c4 4-2 7 1.5 10.5"/></svg></span><span data-i18n="gramsLabel">كم جرام بُن؟</span></label>
         <div class="grams-row">
           <div class="grams-input">
             <input id="grams" type="number" inputmode="decimal" min="5" max="100" step="0.1" value="20" aria-label="جرامات البُن" data-i18n-aria="gramsAria">
@@ -1652,7 +2211,7 @@
       </div>
 
       <div class="group">
-        <span class="field-label" id="mode-label" data-i18n="modeLabel">ساخنة ولا باردة؟</span>
+        <span class="field-label" id="mode-label"><span class="field-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4a2 2 0 0 1 4 0v9.3a4.5 4.5 0 1 1-4 0z"/><circle cx="12" cy="17.5" r="1.6"/></svg></span><span data-i18n="modeLabel">ساخنة ولا باردة؟</span></span>
         <div class="segmented" id="mode-segmented" role="group" aria-labelledby="mode-label">
           <button type="button" data-mode="hot" aria-pressed="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10h13v5a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c0 1.2-1 1.6-1 2.8M12 3c0 1.2-1 1.6-1 2.8"/></svg>
@@ -1666,7 +2225,7 @@
       </div>
 
       <div class="group">
-        <span class="field-label" id="ratio-label" data-i18n="ratioLabel">قوة القهوة (نسبة البُن للماء)</span>
+        <span class="field-label" id="ratio-label"><span class="field-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 20h12M12 6H5m7 0h7"/><path d="m5 6-2.4 5a3.4 3.4 0 0 0 4.8 0zM19 6l-2.4 5a3.4 3.4 0 0 0 4.8 0z"/></svg></span><span data-i18n="ratioLabel">قوة القهوة (نسبة البُن للماء)</span></span>
         <div class="ratio-row" role="group" aria-labelledby="ratio-label">
           <button type="button" data-ratio="14" aria-pressed="false"><span class="num">1:14</span><small data-i18n="strong">قوية</small></button>
           <button type="button" data-ratio="15" aria-pressed="true"><span class="num">1:15</span><small data-i18n="balanced">متوازنة</small></button>
@@ -1738,50 +2297,56 @@
     <div class="brew-column">
       <div class="brew-context" id="brew-context" role="status"></div>
       <section class="card result-card" aria-label="نتيجة الحساب" data-i18n-aria="resultAria">
-        <h2 id="result-title">وصفتك</h2>
+        <h2 class="card-title"><span class="title-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h13v5a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c0 1.2-1 1.6-1 2.8M12 3c0 1.2-1 1.6-1 2.8"/></svg></span><span id="result-title">وصفتك</span></h2>
         <div class="summary">
           <div class="stat">
+            <span class="stat-icon" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c3 4 6 7.2 6 10.5a6 6 0 1 1-12 0C6 10.7 9 7.5 12 3.5z"/></svg></span>
             <div class="value"><span id="stat-total">300</span> <small data-i18n="ml">مل</small></div>
             <div class="label" data-i18n="totalWater">مجموع الماء</div>
           </div>
           <div class="stat" id="stat-hot-box">
+            <span class="stat-icon" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20h10l-1-9H8z"/><path d="M9 11c0-3 1.4-5 3-5s3 2 3 5M16 13l4-3M5 20h14"/></svg></span>
             <div class="value"><span id="stat-hot">300</span> <small data-i18n="ml">مل</small></div>
             <div class="label" data-i18n="hotWater">ماء ساخن للصب</div>
           </div>
           <div class="stat" id="stat-extra-box" hidden>
+            <span class="stat-icon" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span>
             <div class="value"><span id="stat-extra">60</span> <small id="stat-extra-unit">مل</small></div>
             <div class="label" id="stat-extra-label">كمية الترطيب</div>
           </div>
           <div class="stat ice-stat" id="stat-ice-box" hidden>
+            <span class="stat-icon" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M12 3l-2.5 2.5M12 3l2.5 2.5M12 21l-2.5-2.5M12 21l2.5-2.5"/></svg></span>
             <div class="value"><span id="stat-ice">0</span> <small data-i18n="gramUnit">جرام</small></div>
             <div class="label" data-i18n="iceLabel">ثلج في الإبريق</div>
           </div>
           <div class="stat">
+            <span class="stat-icon" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span>
             <div class="value"><span id="stat-pours">3</span> <small data-i18n="poursUnit">صبات</small></div>
             <div class="label" id="stat-pours-label">عدد الصبات</div>
           </div>
           <div class="stat">
+            <span class="stat-icon" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
             <div class="value"><span id="stat-time">2:45 – 3:00</span></div>
             <div class="label" data-i18n="totalTime">الوقت الكلي تقريبًا</div>
           </div>
         </div>
         <p class="formula" id="formula"></p>
         <div class="result-actions">
-          <button type="button" class="btn primary" id="start-brew" data-i18n="start">ابدأ التحضير</button>
-          <button type="button" class="btn" id="copy-recipe" data-i18n="copyRecipe">انسخ الوصفة</button>
-          <button type="button" class="btn" data-page-link="brew" data-i18n="goSchedule">جدول الصبات والمؤقت</button>
+          <button type="button" class="btn primary" id="start-brew"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5z"/></svg><span data-i18n="start">ابدأ التحضير</span></button>
+          <button type="button" class="btn" id="copy-recipe"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span data-btn-label data-i18n="copyRecipe">انسخ الوصفة</span></button>
+          <button type="button" class="btn" data-page-link="brew"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg><span data-i18n="goSchedule">جدول الصبات والمؤقت</span></button>
         </div>
       </section>
 
       <section class="card" id="schedule" aria-label="جدول الصبات" data-i18n-aria="scheduleTitle">
-        <h2 data-i18n="scheduleTitle">جدول الصبات</h2>
+        <h2 class="card-title"><span class="title-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></span><span data-i18n="scheduleTitle">جدول الصبات</span></h2>
         <ol class="steps" id="steps"></ol>
         <p class="note" id="ice-note"></p>
         <p class="note" id="custom-note"></p>
       </section>
 
       <section class="card timer-card" id="timer" aria-label="مؤقت التحضير" data-i18n-aria="timerTitle">
-        <h2 style="text-align:start" data-i18n="timerTitle">مؤقت التحضير</h2>
+        <h2 class="card-title" style="text-align:start"><span class="title-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><span data-i18n="timerTitle">مؤقت التحضير</span></h2>
         <div class="timer-clock" id="timer-clock">0:00</div>
         <div class="timer-status" id="timer-status" role="status" aria-live="polite">جاهز؟ جهّز الفلتر والبُن والماء</div>
         <div class="timer-next" id="timer-next"></div>
@@ -1790,13 +2355,16 @@
           <button type="button" class="btn primary" id="timer-start">ابدأ التحضير</button>
           <button type="button" class="btn" id="timer-reset" data-i18n="reset" disabled>إعادة</button>
         </div>
+        <div>
+          <button type="button" class="btn brew-mode-open-btn" id="brew-mode-open"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg><span data-i18n="brewModeOpen">شاشة التحضير الكبيرة</span></button>
+        </div>
         <div class="sound-row">
-          <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="true">التنبيه الصوتي: يعمل</button>
+          <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3.5L12 18V6l-4.5 4z"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/></svg><span data-sound-label>التنبيه الصوتي: يعمل</span></button>
         </div>
       </section>
 
       <section class="card tips-card" aria-label="نصائح التحضير" data-i18n-aria="tipsTitle">
-        <h2 data-i18n="tipsTitle">نصائح التحضير</h2>
+        <h2 class="card-title"><span class="title-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1 2.1h-5c0-.9-.3-1.6-1-2.1A6 6 0 0 1 12 3z"/></svg></span><span data-i18n="tipsTitle">نصائح التحضير</span></h2>
         <ul class="tips">
           <li id="tip-temp">حرارة الماء: 92–96° مئوية (بعد الغليان انتظر نصف دقيقة تقريبًا).</li>
           <li id="tip-grind" hidden></li>
@@ -2098,6 +2666,15 @@
           <span data-i18n="settingsSound">التنبيه الصوتي</span>
           <div class="setting-actions"><button type="button" data-sound-toggle aria-pressed="true">يعمل</button></div>
         </div>
+        <div class="setting-row">
+          <span data-i18n="onboardReplay">إعادة عرض التعريف</span>
+          <div class="setting-actions">
+            <button type="button" data-onboard-replay>
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+              <span data-i18n="onboardReplay">إعادة عرض التعريف</span>
+            </button>
+          </div>
+        </div>
       </section>
       <section class="card settings-card">
         <h2 data-i18n="settingsBrew">التحضير</h2>
@@ -2174,6 +2751,77 @@
   </div>
 </div>
 
+<!-- full-screen brew mode: clock, current pour, scale target, next pour -->
+<div class="brew-mode" id="brew-mode" role="dialog" aria-modal="true"
+     aria-label="وضع التحضير" data-i18n-aria="brewModeTitle" hidden>
+  <div class="brew-mode-inner">
+    <div class="brew-mode-top">
+      <div class="brew-mode-context" id="bm-context"></div>
+      <button type="button" class="brew-mode-minimize" id="bm-minimize"
+              aria-label="تصغير شاشة التحضير" data-i18n-aria="brewModeMinimizeAria">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        <span data-i18n="brewModeMinimize">تصغير</span>
+      </button>
+    </div>
+
+    <div class="brew-mode-main" id="bm-brew-view">
+      <div class="brew-mode-step-count" id="bm-step-count"></div>
+      <div class="brew-mode-clock" id="bm-clock">0:00</div>
+      <div class="brew-mode-of" id="bm-of"></div>
+      <div class="brew-mode-current" id="bm-current"></div>
+      <div class="brew-mode-instruction" id="bm-instruction"></div>
+      <div class="brew-mode-paused" id="bm-paused" data-i18n="pause" hidden>إيقاف مؤقت</div>
+      <div class="brew-mode-scale">
+        <div class="brew-mode-scale-label" id="bm-scale-label"></div>
+        <div class="brew-mode-scale-value" id="bm-scale"></div>
+      </div>
+    </div>
+
+    <div class="brew-mode-rating" id="bm-rating-view" hidden>
+      <h2 id="bm-rating-title" tabindex="-1" data-i18n="timerDone">خلصت! قهوتك جاهزة</h2>
+      <div class="brew-mode-rating-summary" id="bm-rating-summary"></div>
+      <div class="brew-mode-rating-ask" data-i18n="ratingAsk">كيف الطعم؟</div>
+      <div class="brew-mode-tastes" role="group" aria-label="كيف الطعم؟" data-i18n-aria="ratingAsk">
+        <button type="button" data-rating-taste="sour" aria-pressed="false" data-i18n="tasteSour">حامض</button>
+        <button type="button" data-rating-taste="balanced" aria-pressed="false" data-i18n="tasteBalanced">متوازن</button>
+        <button type="button" data-rating-taste="bitter" aria-pressed="false" data-i18n="tasteBitter">مر</button>
+      </div>
+      <p class="brew-mode-suggestion" id="bm-suggestion"></p>
+      <div class="brew-mode-rating-status" id="bm-rating-status" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="brew-mode-next" id="bm-next">
+      <div class="brew-mode-next-text" id="bm-next-text"></div>
+      <div class="brew-mode-next-count" id="bm-next-count" hidden>
+        <b id="bm-next-seconds"></b>
+        <span data-i18n="brewModeSeconds">ثانية</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="brew-mode-progress" id="bm-progress" role="progressbar"
+           aria-label="تقدّم التحضير" data-i18n-aria="brewModeProgress"
+           aria-valuemin="0" aria-valuemax="180" aria-valuenow="0">
+        <div class="brew-mode-track">
+          <div class="brew-mode-fill" id="bm-progress-fill"></div>
+          <div id="bm-markers"></div>
+        </div>
+      </div>
+      <div class="brew-mode-progress-space" aria-hidden="true"></div>
+    </div>
+
+    <div class="brew-mode-actions" id="bm-brew-actions">
+      <button type="button" class="btn primary" id="bm-pause">إيقاف مؤقت</button>
+      <button type="button" class="btn" id="bm-end" data-i18n="stopBrew">إنهاء</button>
+    </div>
+    <div class="brew-mode-actions" id="bm-rating-actions" hidden>
+      <button type="button" class="btn primary" id="bm-again" data-i18n="ratingAgain">حضّر مرة ثانية</button>
+      <button type="button" class="btn" id="bm-close-rating" data-i18n="close">إغلاق</button>
+    </div>
+    <div class="brew-mode-live" id="bm-live" aria-live="polite"></div>
+  </div>
+</div>
+
 <nav class="mobile-nav" aria-label="التنقل الرئيسي" data-i18n-aria="mobileNavAria">
   <a href="#home" data-mobile-nav="home" data-page-link="home" aria-current="page">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-6h4v6"/></svg>
@@ -2198,38 +2846,128 @@
 
 <footer class="site-footer">
   <div class="footer-inner">
-    <div class="footer-col footer-col-brand">
-      <div class="footer-brand brand">
-          <div class="brand-text">
-          <div class="logo-row"><span class="brand-en" lang="en">Rashfa</span><strong class="wordmark" lang="ar">رَشفة</strong></div>
-          <span data-i18n="brandTag">ماء وثلج وصبات محسوبة لك</span>
-        </div>
-      </div>
-      <p class="footer-desc" data-i18n="footerDesc">رَشفة حاسبة بسيطة لتحضير قهوة V60: ادخل جرامات البُن واحصل على كمية الماء والثلج وجدول الصبات ومؤقت يمشي معك خطوة بخطوة.</p>
+    <div class="footer-brand brand">
+      <div class="logo-row"><span class="brand-en" lang="en">Rashfa</span><strong class="wordmark" lang="ar">رَشفة</strong></div>
     </div>
-    <nav class="footer-col" aria-label="أقسام الموقع" data-i18n-aria="navAria">
-      <h3 data-i18n="footerLinks">أقسام الموقع</h3>
-      <ul class="footer-links">
-        <li><a href="#home" data-page-link="home" data-i18n="navCalc">الحاسبة</a></li>
-        <li><a href="#recipes" data-page-link="recipes" data-i18n="navCustom">التخصيص</a></li>
-        <li><a href="#brew" data-page-link="brew" data-i18n="navSchedule">جدول الصبات</a></li>
-        <li><a href="#brew" data-page-link="brew" data-i18n="navTimer">المؤقت</a></li>
-        <li><a href="#beans" data-page-link="beans" data-i18n="navBeans">أكياس البن</a></li>
-        <li><a href="#about" data-page-link="about" data-i18n="navAbout">عن رَشفة</a></li>
-      </ul>
-    </nav>
-    <div class="footer-col">
-      <h3 data-i18n="footerNoteTitle">عن الوصفة</h3>
-      <p class="footer-note" data-i18n="footer">وصفة أساسية بنسبة 1:15 — عدّل الطحنة والنسبة حسب ذوقك وبُنّك.</p>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <div class="footer-bottom-inner">
-      <span>© <span id="footer-year">2026</span> <span data-i18n="brandPlain">رَشفة</span> — <span data-i18n="footerRights">كل الحقوق محفوظة</span></span>
-      <span class="num">V60 · 1:15</span>
-    </div>
+    <p class="footer-tagline" data-i18n="drawerSub">رشفة. لحظة. مزاج</p>
+    <p class="footer-copy">© <span id="footer-year">2026</span> <span data-i18n="brandPlain">رَشفة</span> — <span data-i18n="footerRights">كل الحقوق محفوظة</span></p>
   </div>
 </footer>
+
+<!-- onboarding: three screens, first visit only (replayable from settings) -->
+<div class="onboarding" id="onboarding" role="dialog" aria-modal="true"
+     aria-label="التعريف برَشفة" data-i18n-aria="onboardAria" hidden>
+  <div class="onboard-panel">
+    <div class="onboard-top">
+      <span class="onboard-count" id="onboard-count" aria-hidden="true"></span>
+      <button type="button" class="onboard-skip" id="onboard-skip" data-i18n="onboardSkip">تخطي</button>
+    </div>
+
+    <div class="onboard-viewport" id="onboard-viewport">
+      <div class="onboard-track" id="onboard-track">
+
+        <section class="onboard-slide" data-onboard-slide aria-label="رَشفة">
+          <div class="onboard-art" aria-hidden="true">
+            <svg viewBox="0 0 200 160" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path class="art-soft" d="M82 34c0-6-5-7-5-13M104 36c0-6-5-7-5-13M126 34c0-6-5-7-5-13"/>
+              <path class="art-line" d="M52 48h96l-24 46H76z"/>
+              <path class="art-soft" d="M66 48l16 34M100 48v36M134 48L118 82"/>
+              <path class="art-line" d="M76 94h48"/>
+              <circle class="art-dot" cx="100" cy="104" r="3.2"/>
+              <path class="art-line" d="M68 112h64l5 32a8 8 0 0 1-8 9H71a8 8 0 0 1-8-9z"/>
+              <path class="art-fill" d="M67 130h66l2.4 14a8 8 0 0 1-8 9H72.6a8 8 0 0 1-8-9z"/>
+              <path class="art-soft" d="M137 118h6a10 10 0 0 1 0 20h-8"/>
+            </svg>
+          </div>
+          <h2 class="wordmark logo-row onboard-word" tabindex="-1"><span class="brand-en" lang="en">Rashfa</span><span lang="ar">رَشفة</span></h2>
+          <p class="onboard-tagline" data-i18n="drawerSub">رشفة. لحظة. مزاج</p>
+          <p class="onboard-text" data-i18n="onboard1Text">حاسبة V60 تحسب لك الماء والصبات والتوقيت بدقة.</p>
+        </section>
+
+        <section class="onboard-slide" data-onboard-slide aria-label="صوّر كيس البن" data-i18n-aria="onboard2Title">
+          <div class="onboard-art" aria-hidden="true">
+            <svg viewBox="0 0 200 160" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path class="art-soft" d="M34 44V34a6 6 0 0 1 6-6h10M150 28h10a6 6 0 0 1 6 6v10M166 116v10a6 6 0 0 1-6 6h-10M50 132H40a6 6 0 0 1-6-6v-10"/>
+              <path class="art-line" d="M72 30h56l6 108H66z"/>
+              <path class="art-line" d="M72 30l4 16h48l4-16M76 46h48"/>
+              <rect class="art-soft" x="82" y="62" width="36" height="48" rx="6"/>
+              <ellipse class="art-line" cx="100" cy="82" rx="10" ry="13" transform="rotate(22 100 82)"/>
+              <path class="art-line" d="M94 72c7 6-3 10 3 18"/>
+              <path class="art-soft" d="M90 102h20"/>
+              <path class="art-soft" d="M152 58l2.2 5.8L160 66l-5.8 2.2L152 74l-2.2-5.8L144 66l5.8-2.2z"/>
+            </svg>
+          </div>
+          <h2 tabindex="-1" data-i18n="onboard2Title">صوّر كيس البن</h2>
+          <p class="onboard-text" data-i18n="onboard2Text">نقرأ معلومات الكيس تلقائيًا ونحفظ وصفتك مع كل بن، عشان ترجع لها متى ما بغيت.</p>
+        </section>
+
+        <section class="onboard-slide" data-onboard-slide aria-label="حضّر بثقة" data-i18n-aria="onboard3Title">
+          <div class="onboard-art" aria-hidden="true">
+            <svg viewBox="0 0 200 160" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <rect class="art-line" x="66" y="14" width="68" height="132" rx="16"/>
+              <path class="art-soft" d="M92 26h16"/>
+              <circle class="art-line" cx="100" cy="76" r="27"/>
+              <path class="art-soft" d="M100 76V60M100 76l12 7"/>
+              <circle class="art-dot" cx="100" cy="76" r="3.2"/>
+              <path class="art-soft" d="M100 42v6M134 76h-6M100 110v-6M66 76h6" transform="translate(0 0)"/>
+              <circle class="art-dot" cx="84" cy="128" r="3.4"/>
+              <circle class="art-dot" cx="100" cy="128" r="3.4" opacity=".55"/>
+              <circle class="art-dot" cx="116" cy="128" r="3.4" opacity=".3"/>
+              <path class="art-soft" d="M40 52c6 8 9 12 9 17a9 9 0 1 1-18 0c0-5 3-9 9-17z"/>
+              <path class="art-soft" d="M160 96c6 8 9 12 9 17a9 9 0 1 1-18 0c0-5 3-9 9-17z"/>
+            </svg>
+          </div>
+          <h2 tabindex="-1" data-i18n="onboard3Title">حضّر بثقة</h2>
+          <p class="onboard-text" data-i18n="onboard3Text">مؤقت بملء الشاشة يرشدك صبة صبة مع تنبيه قبل كل صبة.</p>
+          <div class="onboard-choices">
+            <div class="onboard-choice-group">
+              <span data-i18n="settingsLanguage">اللغة</span>
+              <div class="onboard-choice-row" role="group" aria-label="اختيار اللغة" data-i18n-aria="langAria">
+                <button type="button" data-lang="auto" aria-pressed="true" data-i18n="langDevice">لغة الجهاز</button>
+                <button type="button" data-lang="ar" lang="ar" aria-pressed="false">العربية</button>
+                <button type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
+              </div>
+            </div>
+            <div class="onboard-choice-group">
+              <span data-i18n="settingsTheme">المظهر</span>
+              <div class="onboard-choice-row" role="group" aria-label="المظهر" data-i18n-aria="settingsTheme">
+                <button type="button" data-onboard-theme="device" aria-pressed="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.6h2"/></svg>
+                  <span data-i18n="themeDevice">الجهاز</span>
+                </button>
+                <button type="button" data-onboard-theme="dark" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a6.8 6.8 0 0 0 9.5 9.5z"/></svg>
+                  <span data-i18n="themeDark">ليلي</span>
+                </button>
+                <button type="button" data-onboard-theme="light" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4L19 19M19 5l-1.6 1.6M6.6 17.4L5 19"/></svg>
+                  <span data-i18n="themeLight">نهاري</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <div class="onboard-dots" id="onboard-dots" role="group" aria-label="شاشات التعريف" data-i18n-aria="onboardAria">
+      <button type="button" class="onboard-dot" data-onboard-dot="0" aria-current="true"></button>
+      <button type="button" class="onboard-dot" data-onboard-dot="1" aria-current="false"></button>
+      <button type="button" class="onboard-dot" data-onboard-dot="2" aria-current="false"></button>
+    </div>
+
+    <div class="onboard-nav">
+      <button type="button" class="btn onboard-back" id="onboard-back" data-i18n="onboardBack" hidden>السابق</button>
+      <button type="button" class="btn primary onboard-next" id="onboard-next">
+        <span id="onboard-next-label" data-i18n="onboardNext">التالي</span>
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+      </button>
+    </div>
+    <div class="onboard-live" id="onboard-live" aria-live="polite"></div>
+  </div>
+</div>
+<noscript><style>.onboarding{display:none!important}html.onboard-pending body>*{visibility:visible!important}</style></noscript>
 
 <script>
 (function(){
@@ -2261,8 +2999,6 @@
       aboutMeTitle: "عنّي",
       aboutP3: "أنا حسن السيابي، مهندس برمجيات، شغوف ببناء التطبيقات وتطوير الحلول الرقمية. أستمتع بتحويل الأفكار إلى مشاريع عملية تجمع بين التقنية وسهولة الاستخدام. ومن بين هذه المشاريع «رشفة»، فكرة بدأت من ركن القهوة الخاص بي، وتحولت إلى مساحة رقمية أشارك من خلالها شغفي بالقهوة المختصة.",
       footerDesc: "رَشفة حاسبة بسيطة لتحضير قهوة V60: ادخل جرامات البُن واحصل على كمية الماء والثلج وجدول الصبات ومؤقت يمشي معك خطوة بخطوة.",
-      footerLinks: "أقسام الموقع",
-      footerNoteTitle: "عن الوصفة",
       footerRights: "كل الحقوق محفوظة",
       settingsAria: "إعدادات القهوة",
       gramsLabel: "كم جرام بُن؟",
@@ -2338,7 +3074,6 @@
       tipScale: "الرقم عند كل صبة هو ما يجب أن يصل له الميزان (المجموع التراكمي).",
       timerTitle: "مؤقت التحضير",
       reset: "إعادة",
-      footer: "وصفة أساسية بنسبة 1:15 — عدّل الطحنة والنسبة حسب ذوقك وبُنّك.",
       resultAuto: "وصفتك: {g} جرام بُن — {mode}",
       modeHot: "ساخنة",
       modeIced: "باردة بالثلج",
@@ -2388,6 +3123,34 @@
       pause: "إيقاف مؤقت",
       resume: "أكمل",
       restart: "ابدأ من جديد",
+      brewModeTitle: "وضع التحضير",
+      brewModeOpen: "شاشة التحضير الكبيرة",
+      brewModeMinimize: "تصغير",
+      brewModeMinimizeAria: "تصغير شاشة التحضير والرجوع للصفحة، المؤقت يكمل",
+      brewModeProgress: "تقدّم التحضير من أول صبة إلى الانتهاء",
+      brewModeOf: "من {finish}",
+      brewModePourOf: "الصبة {n} من {total}",
+      brewModeReadyStep: "استعد — الصبة 1 من {total}",
+      brewModeDrawdownStep: "آخر خطوة — التقطير",
+      brewModePourNow: "صب {amt} مل",
+      brewModePourSoon: "أول صبة بعد {s} ثانية — جهّز الماء والفلتر",
+      brewModeDrawdown: "اتركها تنزل على مهلها",
+      brewModeScaleReach: "اوصل بالميزان إلى",
+      brewModeScaleFirst: "أول صبة توصل بالميزان إلى",
+      brewModeScaleFinal: "المجموع النهائي على الميزان",
+      brewModeNextPour: "التالي: {name} — {amt} مل عند {at}",
+      brewModeNextFinish: "التالي: الانتهاء عند {at}",
+      brewModeNextFinishRange: "التالي: ينتهي التقطير بين {from} و{to}",
+      brewModeSeconds: "ثانية",
+      brewModeContextRecipe: "{g} جرام بُن • {mode} • {total} مل",
+      ratingAsk: "كيف الطعم؟",
+      ratingAgain: "حضّر مرة ثانية",
+      ratingSourTip: "اقتراح للمرة الجاية: طحنة أنعم شوي أو ماء أسخن درجتين — جرّبه إن حبيت، ما نفرضه عليك.",
+      ratingBalancedTip: "ممتاز — نفس الوصفة ضبطت معك، خلك عليها المرة الجاية.",
+      ratingBitterTip: "اقتراح للمرة الجاية: طحنة أخشن شوي أو ماء أبرد درجتين — جرّبه إن حبيت، ما نفرضه عليك.",
+      ratingSaved: "انحفظ التقييم مع «{name}» ووصفة هذا الكوب.",
+      ratingNoBean: "ما انحفظ التقييم — ما اخترت كيس بن لهذا الكوب. اختر كيسك من أكياس البن عشان ينحفظ معه.",
+      ratingSaveError: "تعذّر حفظ التقييم على هذا الجهاز.",
       navBeans: "أكياس البن",
       beansTitle: "أكياس البن",
       beansIntro: "صوّر كيس البن واحفظ اسمه وتفاصيله والوصفة التي ضبطت معه، عشان ترجع له بعد فترة وتعرف كيف حضّرته آخر مرة.",
@@ -2522,6 +3285,21 @@
       settingsGeneral: "عام",
       settingsBrew: "التحضير",
       settingsSound: "التنبيه الصوتي",
+      onboardAria: "التعريف برَشفة",
+      onboardSkip: "تخطي",
+      onboardNext: "التالي",
+      onboardBack: "السابق",
+      onboardStart: "ابدأ التحضير",
+      onboardStep: "{n} من {total}",
+      onboard1Text: "حاسبة V60 تحسب لك الماء والصبات والتوقيت بدقة.",
+      onboard2Title: "صوّر كيس البن",
+      onboard2Text: "نقرأ معلومات الكيس تلقائيًا ونحفظ وصفتك مع كل بن، عشان ترجع لها متى ما بغيت.",
+      onboard3Title: "حضّر بثقة",
+      onboard3Text: "مؤقت بملء الشاشة يرشدك صبة صبة مع تنبيه قبل كل صبة.",
+      onboardReplay: "إعادة عرض التعريف",
+      themeDevice: "الجهاز",
+      themeDark: "ليلي",
+      themeLight: "نهاري",
       soundOnShort: "يعمل",
       soundOffShort: "صامت",
       settingsRatio: "النسبة الافتراضية",
@@ -2604,8 +3382,6 @@
       aboutMeTitle: "About me",
       aboutP3: "I'm Hassan Al Siyabi, a software engineer passionate about building applications and developing digital solutions. I enjoy turning ideas into practical projects that combine technology with ease of use. Among these projects is Rashfa, an idea that started at my own coffee corner and grew into a digital space where I share my passion for specialty coffee.",
       footerDesc: "Rashfa is a simple V60 brewing calculator: enter your coffee grams and get the water, ice, pour schedule, and a timer that walks you through each step.",
-      footerLinks: "Site sections",
-      footerNoteTitle: "About the recipe",
       footerRights: "All rights reserved",
       settingsAria: "Coffee settings",
       gramsLabel: "How many grams of coffee?",
@@ -2681,7 +3457,6 @@
       tipScale: "The number at each pour is what your scale should read (the running total).",
       timerTitle: "Brew timer",
       reset: "Reset",
-      footer: "A baseline 1:15 recipe — adjust the grind and ratio to your taste and your beans.",
       resultAuto: "Your recipe: {g} g coffee — {mode}",
       modeHot: "hot",
       modeIced: "iced",
@@ -2731,6 +3506,34 @@
       pause: "Pause",
       resume: "Resume",
       restart: "Start again",
+      brewModeTitle: "Brew mode",
+      brewModeOpen: "Full-screen brew mode",
+      brewModeMinimize: "Minimize",
+      brewModeMinimizeAria: "Minimize the brew screen and return to the page; the timer keeps running",
+      brewModeProgress: "Brew progress from the first pour to the finish",
+      brewModeOf: "of {finish}",
+      brewModePourOf: "Pour {n} of {total}",
+      brewModeReadyStep: "Get ready — pour 1 of {total}",
+      brewModeDrawdownStep: "Last step — drawdown",
+      brewModePourNow: "Pour {amt} ml",
+      brewModePourSoon: "First pour in {s}s — get the water and filter ready",
+      brewModeDrawdown: "Let it draw down gently",
+      brewModeScaleReach: "Bring the scale to",
+      brewModeScaleFirst: "First pour brings the scale to",
+      brewModeScaleFinal: "Final total on the scale",
+      brewModeNextPour: "Next: {name} — {amt} ml at {at}",
+      brewModeNextFinish: "Next: finish at {at}",
+      brewModeNextFinishRange: "Next: drawdown ends between {from} and {to}",
+      brewModeSeconds: "seconds",
+      brewModeContextRecipe: "{g} g coffee • {mode} • {total} ml",
+      ratingAsk: "How does it taste?",
+      ratingAgain: "Brew again",
+      ratingSourTip: "For next time, try a slightly finer grind or water a couple of degrees hotter — only if you like; nothing is forced.",
+      ratingBalancedTip: "Lovely — this recipe worked. Keep it the same next time.",
+      ratingBitterTip: "For next time, try a slightly coarser grind or water a couple of degrees cooler — only if you like; nothing is forced.",
+      ratingSaved: "Saved with “{name}” and this cup's recipe.",
+      ratingNoBean: "Not saved — no coffee bag was chosen for this cup. Pick your bag in Bean library to save ratings with it.",
+      ratingSaveError: "The rating could not be saved on this device.",
       navBeans: "Bean library",
       beansTitle: "Bean library",
       beansIntro: "Photograph each coffee bag and save its name, details, and the recipe that worked with it, so you can come back later and brew it the same way.",
@@ -2865,6 +3668,21 @@
       settingsGeneral: "General",
       settingsBrew: "Brewing",
       settingsSound: "Sound alerts",
+      onboardAria: "Meet Rashfa",
+      onboardSkip: "Skip",
+      onboardNext: "Next",
+      onboardBack: "Back",
+      onboardStart: "Start brewing",
+      onboardStep: "{n} of {total}",
+      onboard1Text: "A V60 calculator that works out your water, pours, and timing precisely.",
+      onboard2Title: "Snap your bean bag",
+      onboard2Text: "We read the bag's details automatically and save your recipe with each coffee, so you can come back to it anytime.",
+      onboard3Title: "Brew with confidence",
+      onboard3Text: "A full-screen timer guides you pour by pour, with an alert before each one.",
+      onboardReplay: "Show the intro again",
+      themeDevice: "Device",
+      themeDark: "Dark",
+      themeLight: "Light",
       soundOnShort: "On",
       soundOffShort: "Off",
       settingsRatio: "Default ratio",
@@ -2979,6 +3797,9 @@
   if (!savedState || typeof savedState !== "object" || Array.isArray(savedState)) savedState = null;
   if (savedState && (savedState.langMode === "ar" || savedState.langMode === "en" || savedState.langMode === "auto"))
     langMode = savedState.langMode;
+  // The three-screen intro shows on the first visit only; finishing
+  // or skipping it saves this flag on the device.
+  var onboarded = !!(savedState && savedState.onboarded === true);
 
   // Saved data can come from an older version or be partly damaged.
   // Normalize it before use so one bad field cannot stop the page.
@@ -3059,7 +3880,7 @@
   function saveState(){
     try {
       var data = {
-        lang: lang, langMode: langMode,
+        lang: lang, langMode: langMode, onboarded: onboarded,
         grams: state.grams, mode: state.mode, ratio: state.ratio,
         sound: state.sound, customEnabled: state.customEnabled,
         custom: state.custom, cup: state.cup, activeBeanId: state.activeBeanId
@@ -3175,7 +3996,8 @@
       if (timer.running) timer.elapsed = (Date.now() - timer.startAt) / 1000;
       timerSnapshot = { running: timer.running, elapsed: timer.elapsed,
                         done: timer.done, lastStep: timer.lastStep,
-                        started: timer.started };
+                        started: timer.started, warned: timer.warned,
+                        prevElapsed: timer.prevElapsed };
     }
     recipe = compute();
     var g = recipe.grams;
@@ -3297,6 +4119,8 @@
       timer.done = timerSnapshot.done;
       timer.lastStep = timerSnapshot.lastStep;
       timer.started = timerSnapshot.started;
+      timer.warned = timerSnapshot.warned || {};
+      timer.prevElapsed = timerSnapshot.prevElapsed || timer.elapsed;
       if (timer.done){
         startBtn.textContent = t("restart");
         resetBtn.disabled = false;
@@ -3600,14 +4424,16 @@
     el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
   }
   aboutToggle.addEventListener("click", function(){ setAbout(aboutBody.hidden); });
-  // The header/footer "About" links open the section, then scroll to it.
+  // The "About" links open the section, then scroll to it.
   if (window.location.hash === "#about") setAbout(true);
 
   /* ---------- timer ---------- */
-  var timer = { running:false, started:false, startAt:0, elapsed:0, raf:0, lastStep:-1, done:false };
+  var timer = { running:false, started:false, startAt:0, elapsed:0, raf:0, lastStep:-1, done:false,
+                warned:{}, prevElapsed:0 };
   var clockEl = $("timer-clock"), statusEl = $("timer-status"),
       nextEl = $("timer-next"), progressEl = $("timer-progress"),
       startBtn = $("timer-start"), resetBtn = $("timer-reset");
+  var brewModeOpen = false;
   var audioCtx = null;
 
   /* ---------- sound ----------
@@ -3656,6 +4482,9 @@
     if (!beepUrls[kind]){
       if (kind === "finish") beepUrls[kind] = makeBeepUrl(3, 880, 0.34, 0.16, 0.9);
       else if (kind === "start") beepUrls[kind] = makeBeepUrl(1, 660, 0.16, 0, 0.45);
+      /* soft single tone 5s before a pour; clearer double tone at pour time */
+      else if (kind === "warn") beepUrls[kind] = makeBeepUrl(1, 587, 0.15, 0, 0.28);
+      else if (kind === "step") beepUrls[kind] = makeBeepUrl(2, 880, 0.17, 0.09, 0.82);
       else beepUrls[kind] = makeBeepUrl(1, 880, 0.24, 0, 0.75);
     }
     return beepUrls[kind];
@@ -3722,13 +4551,16 @@
       if (scheduled) return;
       scheduled = true;
       try{
-        var freq = kind === "start" ? 660 : 880;
-        var tone = kind === "finish" ? 0.34 : kind === "start" ? 0.16 : 0.24;
-        var peak = kind === "finish" ? 0.5 : kind === "start" ? 0.22 : 0.38;
+        var freq = kind === "start" ? 660 : kind === "warn" ? 587 : 880;
+        var tone = kind === "finish" ? 0.34 : kind === "start" ? 0.16
+                 : kind === "warn" ? 0.15 : kind === "step" ? 0.17 : 0.24;
+        var gap = kind === "step" ? 0.09 : 0.16;
+        var peak = kind === "finish" ? 0.5 : kind === "start" ? 0.22
+                 : kind === "warn" ? 0.14 : kind === "step" ? 0.46 : 0.38;
         for (var i=0;i<times;i++){
           var o = ctx.createOscillator(), gain = ctx.createGain();
           o.type = "triangle"; o.frequency.value = freq;
-          var at = ctx.currentTime + 0.03 + i*(tone+0.16);
+          var at = ctx.currentTime + 0.03 + i*(tone+gap);
           gain.gain.setValueAtTime(0.0001, at);
           gain.gain.exponentialRampToValueAtTime(peak, at+0.02);
           gain.gain.setValueAtTime(peak, Math.max(at+0.02, at+tone-0.05));
@@ -3750,9 +4582,10 @@
   function playBeep(kind){
     if (!state.sound) return;
     if (navigator.vibrate){
-      try{ navigator.vibrate(kind === "finish" ? [160,90,160,90,160] : 120); }catch(e){}
+      try{ navigator.vibrate(kind === "finish" ? [160,90,160,90,160]
+                            : kind === "warn" ? 40 : 120); }catch(e){}
     }
-    var times = kind === "finish" ? 3 : 1;
+    var times = kind === "finish" ? 3 : kind === "step" ? 2 : 1;
     if (beepAudio){
       try{
         beepToken++;
@@ -3829,7 +4662,8 @@
     } else if (idx < 0){
       statusEl.textContent = t("timerReady");
       nextEl.textContent = recipe.steps.length
-        ? t("timerNext", { s: Math.max(0, Math.ceil(recipe.steps[0].at - elapsed)) })
+        ? t("barNext", { name: recipe.steps[0].name, at: fmtTime(recipe.steps[0].at),
+                         s: Math.max(0, Math.ceil(recipe.steps[0].at - elapsed)) })
         : "";
     } else {
       var step = recipe.steps[idx];
@@ -3837,7 +4671,8 @@
       statusEl.textContent = t("timerStep", { name: step.name, amt: step.amount, cum: cumulative });
       var next = recipe.steps[idx+1];
       if (next){
-        nextEl.textContent = t("timerNext", { s: Math.ceil(next.at - elapsed) });
+        nextEl.textContent = t("barNext", { name: next.name, at: fmtTime(next.at),
+                                            s: Math.max(0, Math.ceil(next.at - elapsed)) });
       } else {
         nextEl.textContent = recipe.finishFrom && recipe.finishFrom < recipe.finish
           ? t("timerDrawdownRange", { from: fmtTime(recipe.finishFrom),
@@ -3846,12 +4681,13 @@
       }
     }
     paintBrewBar(idx);
+    paintBrewMode(idx);
   }
 
   var brewBar = $("brew-bar"), brewBarClock = $("brew-bar-clock"),
       brewBarNext = $("brew-bar-next"), brewBarPause = $("brew-bar-pause");
   function paintBrewBar(idx){
-    var show = !timer.done && (timer.running || timer.started);
+    var show = !timer.done && (timer.running || timer.started) && !brewModeOpen;
     brewBar.classList.toggle("show", show);
     brewBar.setAttribute("aria-hidden", show ? "false" : "true");
     if ("inert" in brewBar) brewBar.inert = !show;
@@ -3874,11 +4710,316 @@
   brewBarClock.addEventListener("click", function(){ showPage("brew"); });
   $("brew-bar-stop").addEventListener("click", function(){ resetTimer(); });
 
+  /* ---------- full-screen brew mode + quick taste rating ----------
+     The overlay mirrors the same timer/recipe the page uses, so a
+     saved bean recipe, a cup-step recipe, and a custom recipe all
+     brew identically here. Minimizing returns to the page while the
+     timer (and the sticky brew bar) keeps going. */
+  var brewModeEl = $("brew-mode"), bmContext = $("bm-context"),
+      bmStepCount = $("bm-step-count"), bmClock = $("bm-clock"), bmOf = $("bm-of"),
+      bmCurrent = $("bm-current"), bmInstruction = $("bm-instruction"),
+      bmPaused = $("bm-paused"), bmScaleLabel = $("bm-scale-label"),
+      bmScale = $("bm-scale"), bmNext = $("bm-next"), bmNextText = $("bm-next-text"),
+      bmNextCount = $("bm-next-count"), bmNextSeconds = $("bm-next-seconds"),
+      bmProgress = $("bm-progress"), bmProgressFill = $("bm-progress-fill"),
+      bmMarkers = $("bm-markers"), bmPauseBtn = $("bm-pause"), bmEndBtn = $("bm-end"),
+      bmBrewView = $("bm-brew-view"), bmRatingView = $("bm-rating-view"),
+      bmBrewActions = $("bm-brew-actions"), bmRatingActions = $("bm-rating-actions"),
+      bmRatingSummary = $("bm-rating-summary"), bmSuggestion = $("bm-suggestion"),
+      bmRatingStatus = $("bm-rating-status"), bmLive = $("bm-live");
+  var brewModeOpener = null;
+  var bmMarkerSignature = "";
+  var bmLastAnnounced = null;
+  var brewRating = { taste:null, savedBrewId:null, beanId:null, recipe:null };
+  var ratingSaving = false;
+
+  function resetBrewRating(captureBean){
+    brewRating = { taste:null, savedBrewId:null,
+                   beanId: captureBean ? state.activeBeanId : null, recipe:null };
+    paintRating();
+  }
+  function cumulativeAt(idx){
+    return recipe.steps.slice(0, idx + 1).reduce(function(a,s){ return a + s.amount; }, 0);
+  }
+  function brewModeBean(){
+    var id = (timer.started || timer.done) && brewRating.beanId
+      ? brewRating.beanId : state.activeBeanId;
+    return id && typeof findBean === "function" ? findBean(id) : null;
+  }
+  function buildBrewMarkers(){
+    var signature = lang + "|" + recipe.finish + "|" +
+      recipe.steps.map(function(s){ return s.at + ":" + s.name; }).join(",");
+    if (signature === bmMarkerSignature) return;
+    bmMarkerSignature = signature;
+    var markerPositions = recipe.steps.map(function(s){
+      return s.at / recipe.finish * 100;
+    }).concat([100]);
+    var crowded = recipe.steps.length > 5 || markerPositions.some(function(pos, i){
+      return i > 0 && pos - markerPositions[i - 1] < 11;
+    });
+    bmProgress.classList.toggle("many", crowded);
+    bmMarkers.innerHTML = "";
+    recipe.steps.forEach(function(step, i){
+      var marker = document.createElement("span");
+      marker.className = "brew-mode-marker";
+      marker.style.insetInlineStart =
+        Math.min(100, Math.max(0, step.at / recipe.finish * 100)) + "%";
+      marker.setAttribute("aria-hidden", "true");
+      marker.title = step.name + " · " + fmtTime(step.at);
+      marker.innerHTML = (i + 1) +
+        '<span class="brew-mode-marker-label">' + fmtTime(step.at) + "</span>";
+      bmMarkers.appendChild(marker);
+    });
+    var finishMarker = document.createElement("span");
+    finishMarker.className = "brew-mode-marker";
+    finishMarker.style.insetInlineStart = "100%";
+    finishMarker.setAttribute("aria-hidden", "true");
+    finishMarker.title = t("finishTitle") + " · " + finishLabel();
+    finishMarker.innerHTML = "✓" +
+      '<span class="brew-mode-marker-label">' + fmtTime(recipe.finish) + "</span>";
+    bmMarkers.appendChild(finishMarker);
+  }
+  function paintBrewMode(idx){
+    if (!brewModeEl || !recipe || !recipe.steps.length) return;
+    var elapsed = timer.elapsed;
+    var bean = brewModeBean();
+    bmContext.innerHTML = escapeHtml(bean ? t("brewContextBean", { name: bean.name })
+                                          : t("brewModeTitle")) +
+      "<small>" + escapeHtml(t("brewModeContextRecipe", {
+        g: recipe.grams, total: recipe.total,
+        mode: recipe.ice > 0 ? t("modeIced") : t("modeHot")
+      })) + "</small>";
+    bmClock.textContent = fmtTime(elapsed);
+    var ofParts = t("brewModeOf", { finish: "\u0001" }).split("\u0001");
+    bmOf.innerHTML = escapeHtml(ofParts[0]) +
+      '<span class="num" dir="ltr">' + escapeHtml(finishLabel()) + "</span>" +
+      escapeHtml(ofParts[1] || "");
+    bmPaused.hidden = !(timer.started && !timer.running && !timer.done);
+    bmPauseBtn.textContent = timer.running ? t("pause")
+      : timer.started ? t("resume") : t("start");
+    bmEndBtn.disabled = !timer.started;
+    bmBrewView.hidden = timer.done;
+    bmRatingView.hidden = !timer.done;
+    bmBrewActions.hidden = timer.done;
+    bmRatingActions.hidden = !timer.done;
+    bmNext.hidden = timer.done;
+    bmProgress.parentElement.hidden = timer.done;
+
+    var total = recipe.steps.length;
+    var nextStep = null, nextAt = null, nextIsPour = false;
+    if (timer.done){
+      paintRating();
+    } else if (idx < 0){
+      var first = recipe.steps[0];
+      bmStepCount.textContent = t("brewModeReadyStep", { total: total });
+      bmCurrent.textContent = first.name;
+      bmInstruction.textContent = timer.started
+        ? t("brewModePourSoon", { s: Math.max(0, Math.ceil(first.at - elapsed)) })
+        : t("timerReady");
+      bmScaleLabel.textContent = t("brewModeScaleFirst");
+      bmScale.innerHTML = cumulativeAt(0) + " <small>" + escapeHtml(t("ml")) + "</small>";
+      nextStep = first; nextAt = first.at; nextIsPour = true;
+    } else if (idx < total - 1 || !timer.started){
+      var step = recipe.steps[idx];
+      bmStepCount.textContent = t("brewModePourOf", { n: idx + 1, total: total });
+      bmCurrent.textContent = step.name;
+      bmInstruction.textContent = t("brewModePourNow", { amt: step.amount }) +
+        (step.hint ? " — " + step.hint : "");
+      bmScaleLabel.textContent = t("brewModeScaleReach");
+      bmScale.innerHTML = cumulativeAt(idx) + " <small>" + escapeHtml(t("ml")) + "</small>";
+      nextStep = recipe.steps[idx + 1] || null;
+      nextAt = nextStep ? nextStep.at : recipe.finish;
+      nextIsPour = !!nextStep;
+    } else {
+      bmStepCount.textContent = t("brewModeDrawdownStep");
+      bmCurrent.textContent = t("finishTitle");
+      bmInstruction.textContent = t("brewModeDrawdown") +
+        (recipe.ice > 0 ? " — " + t("finishIce") : "");
+      bmScaleLabel.textContent = t("brewModeScaleFinal");
+      bmScale.innerHTML = cumulativeAt(total - 1) + " <small>" + escapeHtml(t("ml")) + "</small>";
+      nextAt = recipe.finish;
+    }
+
+    if (!timer.done){
+      var secondsLeft = Math.max(0, Math.ceil(nextAt - elapsed));
+      bmNextText.textContent = nextIsPour
+        ? t("brewModeNextPour", { name: nextStep.name, amt: nextStep.amount,
+                                  at: fmtTime(nextStep.at) })
+        : recipe.finishFrom && recipe.finishFrom < recipe.finish
+          ? t("brewModeNextFinishRange", { from: fmtTime(recipe.finishFrom),
+                                           to: fmtTime(recipe.finish) })
+          : t("brewModeNextFinish", { at: fmtTime(recipe.finish) });
+      bmNextCount.hidden = !timer.started;
+      bmNextSeconds.textContent = secondsLeft;
+      bmNext.classList.toggle("soon",
+        timer.running && nextIsPour && secondsLeft <= 5);
+    }
+
+    buildBrewMarkers();
+    bmProgressFill.style.width =
+      Math.min(100, Math.max(0, elapsed / recipe.finish * 100)) + "%";
+    bmProgress.setAttribute("aria-valuemax", recipe.finish);
+    bmProgress.setAttribute("aria-valuenow", Math.floor(Math.min(elapsed, recipe.finish)));
+    bmProgress.setAttribute("aria-valuetext", fmtTime(elapsed) + " / " + finishLabel());
+    Array.prototype.forEach.call(bmMarkers.children, function(marker, i){
+      var isFinish = i === total;
+      marker.classList.toggle("current",
+        !timer.done && timer.started &&
+        (isFinish ? idx === total - 1 : i === Math.max(idx, 0)));
+      marker.classList.toggle("done",
+        timer.done || (timer.started && !isFinish && i < idx));
+    });
+
+    if (brewModeOpen && timer.started){
+      var announceKey = timer.done ? "done" : String(idx);
+      if (announceKey !== bmLastAnnounced){
+        bmLastAnnounced = announceKey;
+        bmLive.textContent = statusEl.textContent +
+          (timer.done ? " " + t("ratingAsk") : " " + bmNextText.textContent);
+      }
+    }
+  }
+  function paintRating(){
+    if (!bmRatingSummary) return;
+    var bean = brewRating.beanId && typeof findBean === "function"
+      ? findBean(brewRating.beanId) : null;
+    var snapshot = brewRating.recipe ||
+      (recipe && typeof currentRecipeSnapshot === "function"
+        ? currentRecipeSnapshot() : null);
+    var summary = snapshot && typeof beanRecipeSummary === "function"
+      ? beanRecipeSummary(snapshot) : "";
+    bmRatingSummary.textContent = bean
+      ? bean.name + (summary ? " • " + summary : "") : summary;
+    document.querySelectorAll("[data-rating-taste]").forEach(function(btn){
+      btn.setAttribute("aria-pressed",
+        btn.dataset.ratingTaste === brewRating.taste ? "true" : "false");
+    });
+    bmSuggestion.textContent = brewRating.taste === "sour" ? t("ratingSourTip")
+      : brewRating.taste === "bitter" ? t("ratingBitterTip")
+      : brewRating.taste === "balanced" ? t("ratingBalancedTip") : "";
+    bmRatingStatus.textContent = brewRating.savedBrewId && bean
+      ? t("ratingSaved", { name: bean.name })
+      : brewRating.taste && !bean ? t("ratingNoBean") : "";
+  }
+  function saveRating(taste){
+    if (ratingSaving) return;
+    brewRating.taste = taste;
+    paintRating();
+    var bean = brewRating.beanId ? findBean(brewRating.beanId) : null;
+    if (!bean) return;
+    var snapshot = brewRating.recipe || currentRecipeSnapshot();
+    var existing = brewRating.savedBrewId
+      ? bean.brews.filter(function(b){ return b.id === brewRating.savedBrewId; })[0]
+      : null;
+    var previousTaste = existing ? existing.taste : null;
+    var previousLast = bean.lastBrewedAt, previousUpdated = bean.updatedAt;
+    var brew = existing || { id: beanId(), date: Date.now(), taste: taste,
+                             note: "", recipe: snapshot };
+    if (existing) existing.taste = taste;
+    else bean.brews.unshift(brew);
+    bean.lastBrewedAt = brew.date;
+    bean.updatedAt = Date.now();
+    ratingSaving = true;
+    saveBeansAndRender(t("beanBrewSaved", { name: bean.name })).then(function(){
+      ratingSaving = false;
+      brewRating.savedBrewId = brew.id;
+      paintRating();
+    }).catch(function(){
+      ratingSaving = false;
+      if (existing) existing.taste = previousTaste;
+      else bean.brews = bean.brews.filter(function(b){ return b.id !== brew.id; });
+      bean.lastBrewedAt = previousLast;
+      bean.updatedAt = previousUpdated;
+      renderBeans();
+      paintRating();
+      bmRatingStatus.textContent = t("ratingSaveError");
+    });
+  }
+  function openBrewMode(opener){
+    if (!brewModeOpen){
+      brewModeOpener = opener || document.activeElement;
+      brewModeEl.hidden = false;
+      brewModeOpen = true;
+      document.body.classList.add("brew-mode-open");
+      statusEl.removeAttribute("aria-live");
+      bmLastAnnounced = null;
+    }
+    if (recipe) paintTimer();
+    var focusTarget = timer.done ? $("bm-rating-title") : bmPauseBtn;
+    try { focusTarget.focus({ preventScroll: true }); }
+    catch(e){ focusTarget.focus(); }
+  }
+  function closeBrewMode(restoreFocus){
+    if (!brewModeOpen) return;
+    brewModeEl.hidden = true;
+    brewModeOpen = false;
+    document.body.classList.remove("brew-mode-open");
+    statusEl.setAttribute("aria-live", "polite");
+    bmLastAnnounced = null;
+    if (recipe) paintTimer();
+    if (restoreFocus && brewModeOpener && document.contains(brewModeOpener)){
+      try { brewModeOpener.focus({ preventScroll: true }); }
+      catch(e){ brewModeOpener.focus(); }
+    }
+    brewModeOpener = null;
+  }
+  $("brew-mode-open").addEventListener("click", function(){ openBrewMode(this); });
+  $("bm-minimize").addEventListener("click", function(){ closeBrewMode(true); });
+  bmPauseBtn.addEventListener("click", function(){ startBtn.click(); });
+  bmEndBtn.addEventListener("click", function(){
+    closeBrewMode(false);
+    resetTimer();
+    resetBrewRating(false);
+    startBtn.focus();
+  });
+  $("bm-again").addEventListener("click", function(){
+    var beanId = brewRating.beanId;
+    startBtn.click();
+    if (beanId) brewRating.beanId = beanId;
+    if (recipe) paintTimer();
+  });
+  $("bm-close-rating").addEventListener("click", function(){ closeBrewMode(true); });
+  document.querySelectorAll("[data-rating-taste]").forEach(function(btn){
+    btn.addEventListener("click", function(){ saveRating(btn.dataset.ratingTaste); });
+  });
+  brewModeEl.addEventListener("keydown", function(event){
+    if (event.key === "Escape"){
+      event.preventDefault();
+      closeBrewMode(true);
+      return;
+    }
+    if (event.key !== "Tab") return;
+    var focusable = Array.prototype.filter.call(
+      brewModeEl.querySelectorAll("button:not([disabled])"),
+      function(el){ return el.getClientRects().length > 0; });
+    if (!focusable.length) return;
+    var first = focusable[0], last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first){
+      event.preventDefault(); last.focus();
+    } else if (!event.shiftKey && document.activeElement === last){
+      event.preventDefault(); first.focus();
+    }
+  });
+
   function tick(){
     if (!timer.running) return;
     clearTimeout(timer.raf);
     timer.elapsed = (Date.now() - timer.startAt)/1000;
     var idx = stepIndexAt(timer.elapsed);
+    /* Soft warning 5 seconds before each pour, clearer double tone
+       at pour time below. Crossing-based, so pausing/resuming or
+       returning to the tab never replays a warning out of turn. */
+    var warnIdx = idx + 1;
+    if (warnIdx < recipe.steps.length){
+      var warnStep = recipe.steps[warnIdx];
+      if (warnStep.at > 6 && !timer.warned[warnIdx] &&
+          timer.prevElapsed < warnStep.at - 5 &&
+          timer.elapsed >= warnStep.at - 5 && timer.elapsed < warnStep.at){
+        timer.warned[warnIdx] = true;
+        playBeep("warn");
+      }
+    }
+    timer.prevElapsed = timer.elapsed;
     if (timer.elapsed < recipe.finish && idx !== timer.lastStep && idx >= 0){
       if (timer.lastStep >= 0 || timer.elapsed > 1) playBeep("step");
       timer.lastStep = idx;
@@ -3890,7 +5031,11 @@
       startBtn.textContent = t("restart");
       releaseWakeLock();
       playBeep("finish");
+      brewRating.recipe = currentRecipeSnapshot();
       paintTimer();
+      /* Bring the quick taste rating up, even if brew mode was
+         minimized — unless another dialog is in the way. */
+      if (!document.querySelector("dialog[open]")) openBrewMode(startBtn);
       return;
     }
     paintTimer();
@@ -3901,6 +5046,7 @@
     clearTimeout(timer.raf);
     releaseWakeLock();
     timer.running = false; timer.started = false; timer.elapsed = 0; timer.lastStep = -1; timer.done = false;
+    timer.warned = {}; timer.prevElapsed = 0;
     startBtn.textContent = t("start");
     resetBtn.disabled = true;
     if (recipe) paintTimer();
@@ -3910,6 +5056,7 @@
     if (timer.done){ resetTimer(); }
     if (timer.running){
       timer.elapsed = Math.min(recipe.finish, (Date.now() - timer.startAt) / 1000);
+      timer.prevElapsed = timer.elapsed;
       timer.running = false;
       clearTimeout(timer.raf);
       releaseWakeLock();
@@ -3919,6 +5066,13 @@
       /* Play a real tone inside this tap so iOS unlocks audio for the
          step and finish beeps; on resume, unlock silently instead. */
       var fresh = timer.elapsed === 0;
+      if (fresh){
+        timer.warned = {};
+        timer.prevElapsed = 0;
+        resetBrewRating(true);
+      } else {
+        timer.prevElapsed = timer.elapsed;
+      }
       unlockAudio();
       if (state.sound){
         if (fresh) playBeep("start");
@@ -3932,13 +5086,24 @@
       requestWakeLock();
       paintTimer();
       timer.raf = setTimeout(tick, 200);
+      /* Starting a brew opens the full-screen brew mode; resuming a
+         minimized brew stays where the user left it. */
+      if (fresh) openBrewMode(startBtn);
     }
   });
-  resetBtn.addEventListener("click", resetTimer);
+  resetBtn.addEventListener("click", function(){
+    resetTimer();
+    resetBrewRating(false);
+  });
 
   $("start-brew").addEventListener("click", function(){
     showPage("brew");
-    if (!timer.running) startBtn.click();
+    if (timer.running || timer.done) openBrewMode(this);
+    else {
+      var wasStarted = timer.started;
+      startBtn.click();
+      if (wasStarted) openBrewMode(this);
+    }
   });
 
   $("copy-recipe").addEventListener("click", function(){
@@ -3962,10 +5127,11 @@
     if (recipe.custom && recipe.notes) lines.push(t("customNote", { notes: recipe.notes }));
     var text = lines.join("\n");
     function feedback(key){
-      btn.textContent = t(key);
+      var label = btn.querySelector("[data-btn-label]") || btn;
+      label.textContent = t(key);
       clearTimeout(btn._copyFeedbackTimer);
       btn._copyFeedbackTimer = setTimeout(function(){
-        btn.textContent = t("copyRecipe");
+        label.textContent = t("copyRecipe");
       }, 2000);
     }
     function done(){ feedback("copied"); }
@@ -3986,7 +5152,7 @@
   var soundBtn = $("sound-toggle");
   function paintSound(){
     soundBtn.setAttribute("aria-pressed", state.sound ? "true" : "false");
-    soundBtn.textContent = state.sound ? t("soundOn") : t("soundOff");
+    (soundBtn.querySelector("[data-sound-label]") || soundBtn).textContent = state.sound ? t("soundOn") : t("soundOff");
     document.querySelectorAll("[data-sound-toggle]").forEach(function(btn){
       btn.setAttribute("aria-pressed", state.sound ? "true" : "false");
       btn.textContent = state.sound ? t("soundOnShort") : t("soundOffShort");
@@ -4777,6 +5943,7 @@
       beans = [];
       selectedBeanId = null;
       langMode = "auto";
+      onboarded = false; // cleared device = first visit again next time
       state.grams = 20; state.mode = "hot"; state.ratio = 15; state.sound = true;
       state.customEnabled = false; state.custom = null;
       state.cup = sanitizeCup(null); state.activeBeanId = null;
@@ -6125,7 +7292,7 @@
   // then loads from the network like the site, with no offline promise.
   if ("serviceWorker" in navigator
       && (location.protocol === "https:" || location.hostname === "localhost")){
-    navigator.serviceWorker.register("sw.js")
+    navigator.serviceWorker.register("data:application/javascript;base64,LyogUmFzaGZhIHNlcnZpY2Ugd29ya2VyLgogICBUaGUgcGFnZSBhc2tzIGZvciB0aGUgd2lkZXN0IHNjb3BlIHRoZSBob3N0IGFsbG93cy4gSWYgdGhlIGhvc3Qgb25seQogICBhbGxvd3MgdGhlIGFzc2V0cy8gc2NvcGUsIHRoaXMgd29ya2VyIHNpbXBseSBuZXZlciBjb250cm9scyB0aGUgcGFnZQogICBhbmQgdGhlIGluc3RhbGxlZCBhcHAgbG9hZHMgZnJvbSB0aGUgbmV0d29yayBsaWtlIHRoZSBzaXRlIGRvZXMuCiAgIElmIHRoZSB3aWRlciBzY29wZSBpcyBhbGxvd2VkLCBuYXZpZ2F0aW9ucyBzdGF5IG5ldHdvcmstZmlyc3QgKHNvIGEKICAgbmV3IHZlcnNpb24gaXMgbmV2ZXIgbWFza2VkIGJ5IGEgc3RhbGUgY2FjaGUpIHdpdGggdGhlIGxhc3QgbG9hZGVkCiAgIHBhZ2UgYXMgYW4gb2ZmbGluZSBmYWxsYmFjaywgYW5kIHN0YXRpYyBhc3NldHMgYXJlIHJlZnJlc2hlZCBpbiB0aGUKICAgYmFja2dyb3VuZC4gKi8KdmFyIENBQ0hFID0gInJhc2hmYS1jYWNoZS12MSI7CnZhciBDT1JFID0gWwogICIuLi8iLAogICJtYW5pZmVzdC5qc29uIiwKICAiaWNvbnMvaWNvbi0xOTIucG5nIiwKICAiaWNvbnMvaWNvbi01MTIucG5nIiwKICAiaWNvbnMvYXBwbGUtdG91Y2gtaWNvbi0xODAucG5nIiwKICAiZm9udHMvcmVlbS1rdWZpLWFyYWJpYy53b2ZmMiIsCiAgImZvbnRzL2libS1wbGV4LXNhbnMtYXJhYmljLTQwMC1hcmFiaWMud29mZjIiLAogICJmb250cy9pYm0tcGxleC1zYW5zLWFyYWJpYy03MDAtYXJhYmljLndvZmYyIgpdOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChDT1JFLm1hcChmdW5jdGlvbiAodXJsKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlLmFkZCh1cmwpLmNhdGNoKGZ1bmN0aW9uICgpIHsgLyogb3B0aW9uYWwgKi8gfSk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJhY3RpdmF0ZSIsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGtleSkgewogICAgICAgIHJldHVybiBrZXkgPT09IENBQ0hFID8gbnVsbCA6IGNhY2hlcy5kZWxldGUoa2V5KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZXZlbnQpIHsKICB2YXIgcmVxdWVzdCA9IGV2ZW50LnJlcXVlc3Q7CiAgaWYgKHJlcXVlc3QubWV0aG9kICE9PSAiR0VUIikgcmV0dXJuOwogIHZhciB1cmwgPSBuZXcgVVJMKHJlcXVlc3QudXJsKTsKICBpZiAodXJsLm9yaWdpbiAhPT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHJldHVybjsKCiAgaWYgKHJlcXVlc3QubW9kZSA9PT0gIm5hdmlnYXRlIikgewogICAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICAgIGZldGNoKHJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlc3BvbnNlKSB7CiAgICAgICAgdmFyIGNvcHkgPSByZXNwb25zZS5jbG9uZSgpOwogICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyBjYWNoZS5wdXQoIi4uLyIsIGNvcHkpOyB9KTsKICAgICAgICByZXR1cm4gcmVzcG9uc2U7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKCIuLi8iLCB7IGlnbm9yZVNlYXJjaDogdHJ1ZSB9KTsKICAgICAgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQoKICBldmVudC5yZXNwb25kV2l0aCgKICAgIGNhY2hlcy5tYXRjaChyZXF1ZXN0LCB7IGlnbm9yZVNlYXJjaDogdHJ1ZSB9KS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgICAgdmFyIG5ldHdvcmsgPSBmZXRjaChyZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXNwb25zZSkgewogICAgICAgIGlmIChyZXNwb25zZSAmJiByZXNwb25zZS5vaykgewogICAgICAgICAgdmFyIGNvcHkgPSByZXNwb25zZS5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IGNhY2hlLnB1dChyZXF1ZXN0LCBjb3B5KTsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXNwb25zZTsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgeyByZXR1cm4gY2FjaGVkOyB9KTsKICAgICAgcmV0dXJuIGNhY2hlZCB8fCBuZXR3b3JrOwogICAgfSkKICApOwp9KTsK", { scope: "./" })
       .catch(function(){
         return navigator.serviceWorker.register("sw.js");
       })
@@ -6175,6 +7342,8 @@
     paintSettings();
     updateBrewContext();
     paintInstall();
+    if (typeof paintOnboard === "function") paintOnboard();
+    if (typeof paintRating === "function") paintRating();
     document.querySelectorAll(".ocr-badge.auto").forEach(function(badge){
       badge.textContent = t("ocrAutoBadge");
     });
@@ -6194,6 +7363,160 @@
   window.addEventListener("languagechange", function(){
     if (langMode === "auto" && deviceLang() !== lang) applyLanguage(deviceLang());
   });
+
+  /* ---------- onboarding: three screens, first visit only ----------
+     Language buttons reuse [data-lang] above, so they stay in sync
+     with settings; theme adds the "device" choice the toggle lacks
+     (themeChosen=false means follow the phone, as on first load). */
+  var onboardEl = $("onboarding"), onboardTrack = $("onboard-track");
+  var onboardSlides = Array.prototype.slice.call(
+    document.querySelectorAll("[data-onboard-slide]"));
+  var onboardDots = Array.prototype.slice.call(
+    document.querySelectorAll("[data-onboard-dot]"));
+  var onboardIndex = 0, onboardReturnFocus = null;
+  function deviceTheme(){
+    return window.matchMedia
+      && window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark" : "light";
+  }
+  function paintOnboardTheme(){
+    var mode = themeChosen ? document.documentElement.dataset.theme : "device";
+    document.querySelectorAll("[data-onboard-theme]").forEach(function(btn){
+      btn.setAttribute("aria-pressed",
+        btn.dataset.onboardTheme === mode ? "true" : "false");
+    });
+  }
+  function paintOnboard(){
+    if (!onboardEl || !onboardSlides.length) return;
+    onboardTrack.style.transform =
+      "translateX(" + (-onboardIndex * 100) + "%)";
+    onboardSlides.forEach(function(slide, i){
+      var active = i === onboardIndex;
+      slide.setAttribute("aria-hidden", active ? "false" : "true");
+      if ("inert" in slide) slide.inert = !active;
+    });
+    onboardDots.forEach(function(dot, i){
+      dot.setAttribute("aria-current", i === onboardIndex ? "true" : "false");
+      dot.setAttribute("aria-label",
+        t("onboardStep", { n: i + 1, total: onboardSlides.length }));
+    });
+    $("onboard-count").textContent =
+      t("onboardStep", { n: onboardIndex + 1, total: onboardSlides.length });
+    var liveTitle = onboardSlides[onboardIndex].querySelector("h2");
+    var liveText = t("onboardStep",
+        { n: onboardIndex + 1, total: onboardSlides.length })
+      + (liveTitle ? " — " + liveTitle.textContent.trim() : "");
+    if ($("onboard-live").textContent !== liveText)
+      $("onboard-live").textContent = liveText;
+    $("onboard-back").hidden = onboardIndex === 0;
+    $("onboard-next-label").textContent =
+      onboardIndex === onboardSlides.length - 1
+        ? t("onboardStart") : t("onboardNext");
+    paintOnboardTheme();
+  }
+  function goOnboard(index, focusHeading){
+    onboardIndex = Math.max(0, Math.min(onboardSlides.length - 1, index));
+    paintOnboard();
+    var title = onboardSlides[onboardIndex].querySelector("h2");
+    $("onboard-live").textContent =
+      t("onboardStep", { n: onboardIndex + 1, total: onboardSlides.length })
+      + (title ? " — " + title.textContent.trim() : "");
+    if (focusHeading && title) title.focus({ preventScroll: true });
+  }
+  function openOnboarding(){
+    onboardReturnFocus = document.activeElement;
+    onboardEl.hidden = false;
+    document.body.classList.add("onboard-open");
+    goOnboard(0, true);
+  }
+  function closeOnboarding(goHome){
+    onboarded = true;
+    saveState();
+    onboardEl.hidden = true;
+    document.body.classList.remove("onboard-open");
+    if (goHome) showPage("home");
+    if (onboardReturnFocus && onboardReturnFocus.focus
+        && document.contains(onboardReturnFocus)
+        && onboardReturnFocus !== document.body)
+      onboardReturnFocus.focus();
+    onboardReturnFocus = null;
+  }
+  $("onboard-next").addEventListener("click", function(){
+    if (onboardIndex === onboardSlides.length - 1) closeOnboarding(true);
+    else goOnboard(onboardIndex + 1, false);
+  });
+  $("onboard-back").addEventListener("click", function(){
+    goOnboard(onboardIndex - 1, false);
+    if (onboardIndex === 0) $("onboard-next").focus();
+  });
+  $("onboard-skip").addEventListener("click", function(){
+    closeOnboarding(false);
+  });
+  onboardDots.forEach(function(dot){
+    dot.addEventListener("click", function(){
+      goOnboard(Number(dot.dataset.onboardDot), false);
+    });
+  });
+  document.querySelectorAll("[data-onboard-theme]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var mode = btn.dataset.onboardTheme;
+      if (mode === "device"){
+        themeChosen = false;
+        applyTheme(deviceTheme());
+      } else {
+        themeChosen = true;
+        applyTheme(mode);
+      }
+      saveState();
+      paintOnboardTheme();
+    });
+  });
+  document.querySelectorAll("[data-onboard-replay]").forEach(function(btn){
+    btn.addEventListener("click", openOnboarding);
+  });
+  onboardEl.addEventListener("keydown", function(event){
+    if (event.key === "Escape"){ closeOnboarding(false); return; }
+    var forward = document.documentElement.dir === "rtl"
+      ? "ArrowLeft" : "ArrowRight";
+    var backward = document.documentElement.dir === "rtl"
+      ? "ArrowRight" : "ArrowLeft";
+    if (event.key === forward
+        && onboardIndex < onboardSlides.length - 1)
+      goOnboard(onboardIndex + 1, false);
+    else if (event.key === backward && onboardIndex > 0)
+      goOnboard(onboardIndex - 1, false);
+    else if (event.key === "Tab"){
+      var focusable = Array.prototype.slice.call(
+        onboardEl.querySelectorAll("button:not([hidden])"))
+        .filter(function(el){
+          return !el.closest("[inert]") && el.offsetParent !== null;
+        });
+      if (!focusable.length) return;
+      var first = focusable[0], last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first){
+        event.preventDefault(); last.focus();
+      } else if (!event.shiftKey && document.activeElement === last){
+        event.preventDefault(); first.focus();
+      }
+    }
+  });
+  var onboardTouchX = null, onboardTouchY = null;
+  $("onboard-viewport").addEventListener("touchstart", function(event){
+    var touch = event.changedTouches[0];
+    onboardTouchX = touch.clientX; onboardTouchY = touch.clientY;
+  }, { passive: true });
+  $("onboard-viewport").addEventListener("touchend", function(event){
+    if (onboardTouchX == null) return;
+    var touch = event.changedTouches[0];
+    var dx = touch.clientX - onboardTouchX;
+    var dy = touch.clientY - onboardTouchY;
+    onboardTouchX = onboardTouchY = null;
+    if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+    if (dx < 0 && onboardIndex < onboardSlides.length - 1)
+      goOnboard(onboardIndex + 1, false);
+    else if (dx > 0 && onboardIndex > 0)
+      goOnboard(onboardIndex - 1, false);
+  }, { passive: true });
 
   document.getElementById("footer-year").textContent = new Date().getFullYear();
   // Restore last settings saved on this device.
@@ -6220,6 +7543,10 @@
   var initialPage = pageFromHash() || (state.customEnabled ? "recipes" : "home");
   if (initialPage === "cup") openCupPage();
   else showPage(initialPage, { keepHash: !!pageFromHash(), keepSource: true, keepScroll: true });
+  // First visit: the intro opens over the app (the head script kept
+  // the app hidden until now so nothing flashes underneath).
+  document.documentElement.classList.remove("onboard-pending");
+  if (!onboarded) openOnboarding();
   loadBeans().then(function(){
     if (state.activeBeanId && findBean(state.activeBeanId)) selectedBeanId = state.activeBeanId;
     renderBeans();
