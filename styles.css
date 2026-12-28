@@ -2487,3 +2487,123 @@
   .drawer-overlay,.app-drawer,.brew-bar{pointer-events:none}
   .drawer-overlay.show,.app-drawer.show,.brew-bar.show{pointer-events:auto}
 
+  /* ---------- brew screen fit: everything inside one screen ----------
+     The brew screen is a fixed-height column, not a scrolling page
+     with sticky bars: the top bar and the bottom actions are plain
+     flex rows, so they can never cover the title or the content,
+     and the ring sizes itself from the viewport height so the
+     whole screen fits without scrolling on a phone. The numbered
+     progress track duplicated the ring (same phases, same fill),
+     so it leaves the visual layout; it stays in the DOM as the
+     accessible progressbar readout for screen readers. */
+  .brew-mode{
+    overflow:hidden;
+    padding:calc(8px + env(safe-area-inset-top,0px)) 16px
+      calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  .brew-mode-inner{height:100%;min-height:0;gap:8px}
+  .brew-mode-top{position:static;flex:0 0 auto}
+  .brew-mode-main{
+    flex:1 1 auto;min-height:0;justify-content:center;
+    gap:2px;padding-block:0;
+  }
+  .brew-mode-next,.brew-mode-actions{flex:0 0 auto}
+  .brew-mode-actions{position:static}
+  .brew-mode-progress-wrap{
+    position:absolute;width:1px;height:1px;overflow:hidden;
+    clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;
+  }
+  .brew-mode-step-count{font-size:15px;line-height:1.4}
+  .brew-mode-current{
+    font-size:clamp(24px,min(6.8vw,4.2dvh),32px);line-height:1.3;margin-top:0;
+  }
+  .brew-mode-instruction{font-size:16px;line-height:1.45}
+  /* still the hero, but capped by height so nothing is pushed out */
+  .brew-mode-dial{
+    width:min(74vw,33dvh,320px);margin:6px auto 2px;
+  }
+  .brew-mode-dial .brew-mode-clock{font-size:clamp(46px,min(13vw,7.5dvh),64px)}
+  .brew-mode-scale{margin-top:6px;padding:7px 16px}
+  .brew-mode-scale-value{font-size:clamp(36px,min(10vw,6dvh),48px)}
+  .brew-mode-next{min-height:52px;padding:8px 14px}
+  .brew-mode-next-text{font-size:16px}
+  .brew-mode-next-count b{font-size:26px}
+  .brew-mode-actions .brew-action{min-height:54px}
+  .brew-mode-rating{flex:1 1 auto;min-height:0;overflow-y:auto}
+  /* shorter viewports (in-app browser chrome, small phones):
+     shrink the ring first, then the type, before anything clips */
+  @media (max-height:720px){
+    .brew-mode-dial{width:min(68vw,30dvh,300px);margin-top:4px}
+    .brew-mode-current{font-size:clamp(22px,6.2vw,28px)}
+    .brew-mode-instruction{font-size:15px}
+    .brew-mode-scale{padding-block:6px}
+    .brew-mode-scale-value{font-size:clamp(32px,9vw,42px)}
+    .brew-mode-next{min-height:48px}
+    .brew-mode-actions .brew-action{min-height:52px}
+  }
+  /* landscape / very short: allow scrolling again, but the bars are
+     static rows in the flow, so they still never cover content */
+  @media (max-height:520px){
+    .brew-mode{overflow-y:auto}
+    .brew-mode-inner{height:auto;min-height:100%}
+    .brew-mode-dial{width:min(52vw,44dvh,260px)}
+  }
+
+  /* ---------- ring absorbs the spare space ----------
+     The fixed dvh cap left dead air under the top bar and under
+     the scale card while the ring stayed small. Now the main
+     column is a grid whose ring row is the only flexible track:
+     the ring grows to fill whatever height is actually left
+     (in-app chrome or full screen alike), capped by width so it
+     never touches the screen edges, and it shrinks first on
+     short screens instead of pushing anything out. The scale
+     card matches: label and value sit at opposite ends like the
+     next-pour card below it, with the gram target sized to sit
+     just under the clock in the hierarchy. */
+  .brew-mode-main{
+    display:grid;row-gap:3px;
+    grid-template-rows:auto auto auto minmax(0,1fr) auto auto auto;
+    container-type:inline-size;
+  }
+  .brew-mode-dial{
+    width:min(84vw,36dvh,340px);height:auto;margin:0 auto;
+    justify-self:center;align-self:center;
+  }
+  @supports (aspect-ratio:1){
+    .brew-mode-dial{
+      width:auto;height:100%;aspect-ratio:1;
+      max-width:92cqw;max-height:min(92cqw,440px);
+    }
+  }
+  .brew-mode-dial .brew-mode-clock{
+    font-size:clamp(48px,min(16vw,9dvh),76px)}
+  .brew-mode-dial .brew-mode-of{font-size:15.5px}
+  .brew-mode-scale{
+    justify-self:center;width:min(100%,620px);
+    margin-top:2px;padding:10px 20px;border-radius:20px;
+    justify-content:space-between;align-items:center;
+    flex-wrap:nowrap;gap:8px 18px;
+  }
+  .brew-mode-scale-label{font-size:17.5px;font-weight:700;white-space:nowrap}
+  .brew-mode-scale-value{
+    font-size:clamp(46px,min(13vw,8dvh),60px);
+    line-height:1.05;white-space:nowrap;
+  }
+  .brew-mode-next{padding-inline:20px}
+  .brew-mode-paused,.brew-mode-restored{
+    justify-self:center;margin-top:2px}
+  @media (max-height:720px){
+    .brew-mode-dial .brew-mode-clock{font-size:clamp(42px,13vw,58px)}
+    .brew-mode-scale{padding-block:8px}
+    .brew-mode-scale-label{font-size:16.5px}
+    .brew-mode-scale-value{font-size:clamp(40px,11vw,50px)}
+  }
+  /* landscape: scrolling is back, so the ring returns to an
+     explicit size and its grid row stops flexing */
+  @media (max-height:520px){
+    .brew-mode-main{
+      grid-template-rows:auto auto auto auto auto auto auto}
+    .brew-mode-dial{
+      width:min(52vw,44dvh,260px);height:auto;max-height:none}
+  }
+
