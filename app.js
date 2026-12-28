@@ -18,8 +18,21 @@
     // First visit: show the onboarding before the app paints, so the
     // home page never flashes underneath it. The main script clears
     // this class as soon as it takes over the overlay.
-    if (!saved || saved.onboarded !== true)
+    if (!saved || saved.onboarded !== true){
       document.documentElement.classList.add("onboard-pending");
+      // Watchdog: if the main script never runs (failed load), never
+      // leave the app hidden behind a dead overlay — reveal it so
+      // touch and scrolling keep working. The main script still
+      // opens the onboarding itself when it does run.
+      setTimeout(function(){
+        if (!document.documentElement.classList.contains("onboard-pending"))
+          return;
+        document.documentElement.classList.remove("onboard-pending");
+        var el = document.getElementById("onboarding");
+        if (el) el.hidden = true;
+        document.body.classList.remove("onboard-open");
+      }, 6000);
+    }
   })();
 
 ;
@@ -181,6 +194,8 @@
       brewModeOpen: "شاشة التحضير الكبيرة",
       brewModeMinimize: "تصغير",
       brewModeMinimizeAria: "تصغير شاشة التحضير والرجوع للصفحة، المؤقت يكمل",
+      brewModeExpand: "تكبير",
+      brewModeExpandAria: "تكبير شاشة التحضير والرجوع لوضع ملء الشاشة، المؤقت يكمل",
       brewModeProgress: "تقدّم التحضير من أول صبة إلى الانتهاء",
       brewModeOf: "من {finish}",
       brewModePourOf: "الصبة {n} من {total}",
@@ -564,6 +579,8 @@
       brewModeOpen: "Full-screen brew mode",
       brewModeMinimize: "Minimize",
       brewModeMinimizeAria: "Minimize the brew screen and return to the page; the timer keeps running",
+      brewModeExpand: "Expand",
+      brewModeExpandAria: "Expand the brew screen back to full screen; the timer keeps running",
       brewModeProgress: "Brew progress from the first pour to the finish",
       brewModeOf: "of {finish}",
       brewModePourOf: "Pour {n} of {total}",
@@ -1760,8 +1777,14 @@
         : t("barDrawdown", { at: fmtTime(recipe.finish) });
   }
   brewBarPause.addEventListener("click", function(){ startBtn.click(); });
-  brewBarNext.addEventListener("click", function(){ showPage("brew"); });
-  brewBarClock.addEventListener("click", function(){ showPage("brew"); });
+  /* Mini-player pattern: tapping the minimized bar (its clock, the
+     next-pour line, or the expand button) returns to the full-screen
+     brew mode exactly where the timer left off — no restart, no
+     lost step. Minimizing again lands back on this same page. */
+  var brewBarExpand = $("brew-bar-expand");
+  brewBarExpand.addEventListener("click", function(){ openBrewMode(this); });
+  brewBarNext.addEventListener("click", function(){ openBrewMode(brewBarExpand); });
+  brewBarClock.addEventListener("click", function(){ openBrewMode(brewBarExpand); });
   $("brew-bar-stop").addEventListener("click", function(){ resetTimer(); });
 
   /* ---------- full-screen brew mode + quick taste rating ----------
@@ -4348,7 +4371,7 @@
       && (location.protocol === "https:" || location.hostname === "localhost")){
     navigator.serviceWorker.register("data:application/javascript;base64,LyogUmFzaGZhIHNlcnZpY2Ugd29ya2VyLgogICBUaGUgcGFnZSBhc2tzIGZvciB0aGUgd2lkZXN0IHNjb3BlIHRoZSBob3N0IGFsbG93cy4gSWYgdGhlIGhvc3Qgb25seQogICBhbGxvd3MgdGhlIGFzc2V0cy8gc2NvcGUsIHRoaXMgd29ya2VyIHNpbXBseSBuZXZlciBjb250cm9scyB0aGUgcGFnZQogICBhbmQgdGhlIGluc3RhbGxlZCBhcHAgbG9hZHMgZnJvbSB0aGUgbmV0d29yayBsaWtlIHRoZSBzaXRlIGRvZXMuCiAgIElmIHRoZSB3aWRlciBzY29wZSBpcyBhbGxvd2VkLCBuYXZpZ2F0aW9ucyBzdGF5IG5ldHdvcmstZmlyc3QgKHNvIGEKICAgbmV3IHZlcnNpb24gaXMgbmV2ZXIgbWFza2VkIGJ5IGEgc3RhbGUgY2FjaGUpIHdpdGggdGhlIGxhc3QgbG9hZGVkCiAgIHBhZ2UgYXMgYW4gb2ZmbGluZSBmYWxsYmFjaywgYW5kIHN0YXRpYyBhc3NldHMgYXJlIHJlZnJlc2hlZCBpbiB0aGUKICAgYmFja2dyb3VuZC4gKi8KdmFyIENBQ0hFID0gInJhc2hmYS1jYWNoZS12MyI7CnZhciBDT1JFID0gWwogICIuLi8iLAogICJtYW5pZmVzdC5qc29uIiwKICAiaWNvbnMvaWNvbi0xOTIucG5nIiwKICAiaWNvbnMvaWNvbi01MTIucG5nIiwKICAiaWNvbnMvYXBwbGUtdG91Y2gtaWNvbi0xODAucG5nIiwKICAiZm9udHMvcmVlbS1rdWZpLWFyYWJpYy53b2ZmMiIsCiAgImZvbnRzL2libS1wbGV4LXNhbnMtYXJhYmljLTQwMC1hcmFiaWMud29mZjIiLAogICJmb250cy9pYm0tcGxleC1zYW5zLWFyYWJpYy03MDAtYXJhYmljLndvZmYyIgpdOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChDT1JFLm1hcChmdW5jdGlvbiAodXJsKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlLmFkZCh1cmwpLmNhdGNoKGZ1bmN0aW9uICgpIHsgLyogb3B0aW9uYWwgKi8gfSk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJhY3RpdmF0ZSIsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGtleSkgewogICAgICAgIHJldHVybiBrZXkgPT09IENBQ0hFID8gbnVsbCA6IGNhY2hlcy5kZWxldGUoa2V5KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZXZlbnQpIHsKICB2YXIgcmVxdWVzdCA9IGV2ZW50LnJlcXVlc3Q7CiAgaWYgKHJlcXVlc3QubWV0aG9kICE9PSAiR0VUIikgcmV0dXJuOwogIHZhciB1cmwgPSBuZXcgVVJMKHJlcXVlc3QudXJsKTsKICBpZiAodXJsLm9yaWdpbiAhPT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHJldHVybjsKCiAgaWYgKHJlcXVlc3QubW9kZSA9PT0gIm5hdmlnYXRlIikgewogICAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICAgIGZldGNoKHJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlc3BvbnNlKSB7CiAgICAgICAgdmFyIGNvcHkgPSByZXNwb25zZS5jbG9uZSgpOwogICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyBjYWNoZS5wdXQoIi4uLyIsIGNvcHkpOyB9KTsKICAgICAgICByZXR1cm4gcmVzcG9uc2U7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKCIuLi8iLCB7IGlnbm9yZVNlYXJjaDogdHJ1ZSB9KTsKICAgICAgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQoKICBldmVudC5yZXNwb25kV2l0aCgKICAgIGNhY2hlcy5tYXRjaChyZXF1ZXN0LCB7IGlnbm9yZVNlYXJjaDogdHJ1ZSB9KS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgICAgdmFyIG5ldHdvcmsgPSBmZXRjaChyZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXNwb25zZSkgewogICAgICAgIGlmIChyZXNwb25zZSAmJiByZXNwb25zZS5vaykgewogICAgICAgICAgdmFyIGNvcHkgPSByZXNwb25zZS5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IGNhY2hlLnB1dChyZXF1ZXN0LCBjb3B5KTsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXNwb25zZTsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgeyByZXR1cm4gY2FjaGVkOyB9KTsKICAgICAgcmV0dXJuIGNhY2hlZCB8fCBuZXR3b3JrOwogICAgfSkKICApOwp9KTsK", { scope: "./" })
       .catch(function(){
-        return navigator.serviceWorker.register("sw.js");
+        return navigator.serviceWorker.register("data:application/javascript;base64,LyogUmFzaGZhIHNlcnZpY2Ugd29ya2VyLgogICBUaGUgcGFnZSBhc2tzIGZvciB0aGUgd2lkZXN0IHNjb3BlIHRoZSBob3N0IGFsbG93cy4gSWYgdGhlIGhvc3Qgb25seQogICBhbGxvd3MgdGhlIGFzc2V0cy8gc2NvcGUsIHRoaXMgd29ya2VyIHNpbXBseSBuZXZlciBjb250cm9scyB0aGUgcGFnZQogICBhbmQgdGhlIGluc3RhbGxlZCBhcHAgbG9hZHMgZnJvbSB0aGUgbmV0d29yayBsaWtlIHRoZSBzaXRlIGRvZXMuCiAgIElmIHRoZSB3aWRlciBzY29wZSBpcyBhbGxvd2VkLCBuYXZpZ2F0aW9ucyBzdGF5IG5ldHdvcmstZmlyc3QgKHNvIGEKICAgbmV3IHZlcnNpb24gaXMgbmV2ZXIgbWFza2VkIGJ5IGEgc3RhbGUgY2FjaGUpIHdpdGggdGhlIGxhc3QgbG9hZGVkCiAgIHBhZ2UgYXMgYW4gb2ZmbGluZSBmYWxsYmFjaywgYW5kIHN0YXRpYyBhc3NldHMgYXJlIHJlZnJlc2hlZCBpbiB0aGUKICAgYmFja2dyb3VuZC4gKi8KdmFyIENBQ0hFID0gInJhc2hmYS1jYWNoZS12MyI7CnZhciBDT1JFID0gWwogICIuLi8iLAogICJtYW5pZmVzdC5qc29uIiwKICAiaWNvbnMvaWNvbi0xOTIucG5nIiwKICAiaWNvbnMvaWNvbi01MTIucG5nIiwKICAiaWNvbnMvYXBwbGUtdG91Y2gtaWNvbi0xODAucG5nIiwKICAiZm9udHMvcmVlbS1rdWZpLWFyYWJpYy53b2ZmMiIsCiAgImZvbnRzL2libS1wbGV4LXNhbnMtYXJhYmljLTQwMC1hcmFiaWMud29mZjIiLAogICJmb250cy9pYm0tcGxleC1zYW5zLWFyYWJpYy03MDAtYXJhYmljLndvZmYyIgpdOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChDT1JFLm1hcChmdW5jdGlvbiAodXJsKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlLmFkZCh1cmwpLmNhdGNoKGZ1bmN0aW9uICgpIHsgLyogb3B0aW9uYWwgKi8gfSk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJhY3RpdmF0ZSIsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGtleSkgewogICAgICAgIHJldHVybiBrZXkgPT09IENBQ0hFID8gbnVsbCA6IGNhY2hlcy5kZWxldGUoa2V5KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZXZlbnQpIHsKICB2YXIgcmVxdWVzdCA9IGV2ZW50LnJlcXVlc3Q7CiAgaWYgKHJlcXVlc3QubWV0aG9kICE9PSAiR0VUIikgcmV0dXJuOwogIHZhciB1cmwgPSBuZXcgVVJMKHJlcXVlc3QudXJsKTsKICBpZiAodXJsLm9yaWdpbiAhPT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHJldHVybjsKCiAgaWYgKHJlcXVlc3QubW9kZSA9PT0gIm5hdmlnYXRlIikgewogICAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICAgIGZldGNoKHJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlc3BvbnNlKSB7CiAgICAgICAgdmFyIGNvcHkgPSByZXNwb25zZS5jbG9uZSgpOwogICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyBjYWNoZS5wdXQoIi4uLyIsIGNvcHkpOyB9KTsKICAgICAgICByZXR1cm4gcmVzcG9uc2U7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKCIuLi8iLCB7IGlnbm9yZVNlYXJjaDogdHJ1ZSB9KTsKICAgICAgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQoKICBldmVudC5yZXNwb25kV2l0aCgKICAgIGNhY2hlcy5tYXRjaChyZXF1ZXN0LCB7IGlnbm9yZVNlYXJjaDogdHJ1ZSB9KS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgICAgdmFyIG5ldHdvcmsgPSBmZXRjaChyZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXNwb25zZSkgewogICAgICAgIGlmIChyZXNwb25zZSAmJiByZXNwb25zZS5vaykgewogICAgICAgICAgdmFyIGNvcHkgPSByZXNwb25zZS5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IGNhY2hlLnB1dChyZXF1ZXN0LCBjb3B5KTsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXNwb25zZTsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgeyByZXR1cm4gY2FjaGVkOyB9KTsKICAgICAgcmV0dXJuIGNhY2hlZCB8fCBuZXR3b3JrOwogICAgfSkKICApOwp9KTsK");
       })
       .catch(function(){ /* install still works without a worker */ });
   }
@@ -4488,6 +4511,7 @@
     saveState();
     onboardEl.hidden = true;
     document.body.classList.remove("onboard-open");
+    document.documentElement.classList.remove("onboard-pending");
     if (goHome) showPage("home");
     if (onboardReturnFocus && onboardReturnFocus.focus
         && document.contains(onboardReturnFocus)

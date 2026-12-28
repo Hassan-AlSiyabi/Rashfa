@@ -768,6 +768,11 @@
   <div class="brew-bar-inner">
     <div class="brew-bar-clock" id="brew-bar-clock">0:00</div>
     <div class="brew-bar-next" id="brew-bar-next"></div>
+    <button type="button" class="brew-bar-expand" id="brew-bar-expand"
+            aria-label="تكبير شاشة التحضير والرجوع لوضع ملء الشاشة" data-i18n-aria="brewModeExpandAria">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg>
+      <span data-i18n="brewModeExpand">تكبير</span>
+    </button>
     <button type="button" class="btn primary" id="brew-bar-pause">إيقاف مؤقت</button>
     <button type="button" class="btn" id="brew-bar-stop" data-i18n="stopBrew">إنهاء</button>
   </div>
@@ -780,8 +785,10 @@
     <div class="brew-mode-top">
       <div class="brew-mode-context" id="bm-context"></div>
       <button type="button" class="brew-mode-minimize" id="bm-minimize"
-              aria-label="تصغير شاشة التحضير" data-i18n-aria="brewModeMinimizeAria">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              aria-label="تصغير شاشة التحضير والرجوع للصفحة، المؤقت يكمل" data-i18n-aria="brewModeMinimizeAria">
+        <span class="bm-min-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6"/><path d="M20 10h-6V4"/><path d="m14 10 7-7"/><path d="m3 21 7-7"/></svg>
+        </span>
         <span data-i18n="brewModeMinimize">تصغير</span>
       </button>
     </div>
@@ -989,7 +996,10 @@
     <div class="onboard-live" id="onboard-live" aria-live="polite"></div>
   </div>
 </div>
-<noscript></noscript>
+<!-- No <noscript> style here on purpose: without JavaScript the
+     onboarding stays [hidden] and the app is fully visible, and a
+     noscript stylesheet must never be able to hide the onboarding
+     (and lock scrolling via body.onboard-open) for everyone. -->
 
 
 <script src="app.js"></script>
