@@ -1964,5 +1964,8 @@
     .onboard-dot::before{transition:none}
   }
 
-
-.onboarding{display:none!important}html.onboard-pending body>*{visibility:visible!important}
+  /* touch safety: closed overlays never intercept taps */
+  .brew-mode[hidden],.drawer-overlay[hidden],
+  .mobile-settings[hidden],.install-banner[hidden]{display:none!important}
+  .drawer-overlay,.app-drawer,.brew-bar{pointer-events:none}
+  .drawer-overlay.show,.app-drawer.show,.brew-bar.show{pointer-events:auto}
