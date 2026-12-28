@@ -151,10 +151,10 @@
       formulaAuto: "<b dir=\"ltr\">{g} × {ratio} = {total}</b> مل مجموع الماء",
       formulaAutoIce: "، نقسمه نصفين: <b>{hot} مل</b> ماء ساخن للصب و<b>{ice} جرام</b> ثلج",
       bloomName: "الصبة 1 (الترطيب)",
-      bloomHint: "صب على كل البُن وحرّك الإبريق بلطف، وانتظر 45 ثانية",
+      bloomHint: "حط القهوة في القمع واصببها على كل البن، ثم اضغط ابدأ التحضير وانتظر 45 ثانية",
       pourN: "الصبة {n}",
-      pourHint: "صب بحركة دائرية هادية",
-      lastHint: "آخر صبة — حرّك بلطف واتركها تنزل",
+      pourHint: "اصببها عند 0:45 بحركة دائرية هادية",
+      lastHint: "اصببها عند 1:30 تقريبًا، قبل ما ينشف الماء كامل عن القهوة",
       stepLine: "{name} — صب {amt} مل",
       scaleLine: "الميزان: {cum} مل",
       finishTitle: "خلصت — استمتع بقهوتك",
@@ -201,13 +201,51 @@
       brewModePourOf: "الصبة {n} من {total}",
       brewModeReadyStep: "استعد — الصبة 1 من {total}",
       brewModeDrawdownStep: "آخر خطوة — التقطير",
-      brewModePourNow: "صب {amt} مل",
+      brewModePourNow: "صب {amt} غ",
       brewModePourSoon: "أول صبة بعد {s} ثانية — جهّز الماء والفلتر",
       brewModeDrawdown: "اتركها تنزل على مهلها",
-      brewModeScaleReach: "اوصل بالميزان إلى",
-      brewModeScaleFirst: "أول صبة توصل بالميزان إلى",
+      brewModeScaleReach: "اصبب حتى",
+      brewModeScaleFirst: "اصبب حتى",
       brewModeScaleFinal: "المجموع النهائي على الميزان",
-      brewModeNextPour: "التالي: {name} — {amt} مل عند {at}",
+      brewModeGram: "غ",
+      brewRestored: "رجعنا مؤقتك من آخر مرة",
+      prepTitle: "قبل ما تبدأ",
+      prepSub: "جهّز كل شيء أولًا، وآخر خطوة صبة الترطيب قبل ما تضغط البدء.",
+      prepFilter: "اشطف الفلتر الورقي بماء ساخن",
+      prepIce: "حط {ice} غ ثلج في السيرفر",
+      prepTare: "صفّر الميزان",
+      prepStart: "جاهز — ابدأ التحضير",
+      prepSkip: "تخطي وابدأ",
+      prepCancel: "مو الحين",
+      prepBloom: "حط القهوة في القمع، واصبب صبة الترطيب {amt}غ على كل البن، ثم اضغط «ابدأ التحضير» ليبدأ عدّ 45 ثانية عشان البن يترطب صح.",
+      prepBloomStart: "ابدأ عدّ 45 ثانية ترطيب",
+      scheduleBeforeStart: "قبل البدء",
+      readyBloomStep: "استعد — الترطيب أولًا",
+      readyBloomNext: "بعد البدء: عدّ 45 ثانية ترطيب، ثم {name} — {amt}غ عند {at}",
+      timerReadyBloom: "حط القهوة في القمع واصبب صبة الترطيب {amt} مل، ثم اضغط ابدأ التحضير",
+      bloomDoneStep: "الصبة 1 من {total} — الترطيب تم ✓",
+      bloomWaiting: "الترطيب — خلي البن يترطب",
+      bloomWaitHint: "الصبة الثانية بعد {s} ثانية",
+      scaleNow: "الميزان الحين",
+      pourNowHint: "اصبب {amt}غ الحين بحركة دائرية هادية",
+      nextPourBeforeDry: "بعدها {name} — {amt}غ عند {at} تقريبًا، قبل ما ينشف الماء كامل عن القهوة",
+      pourBeforeDryHint: "اصبب {amt}غ قبل ما ينشف الماء كامل عن القهوة",
+      nextDrawdownGuide: "بعدها اتركها تنزل — ينتهي التحضير بين {from} و{to}",
+      drawdownHint: "اتركها تنزل على مهلها — ينتهي التحضير تلقائيًا عند {to}",
+      drawdownGuide: "الانتهاء عادة بين {from} و{to}",
+      finishAutoHint: "ينتهي التقطير عادة بين {from} و{to}، والمؤقت ينتهي تلقائيًا عند {to}",
+      totalTimeDone: "الوقت الإجمالي: {time}",
+      barBloom: "الترطيب… {name} بعد {s} ثانية (عند {at})",
+      barPourNow: "اصبب {name} حتى {cum}غ",
+      barPourBeforeDry: "{name} قبل ما ينشف الماء كامل — حتى {cum}غ",
+      barDrawdownAuto: "اتركها تنزل… ينتهي التحضير بين {from} و{to}",
+      timerBloomStatus: "الترطيب تم — انتظر، الصبة الثانية بعد {s} ثانية",
+      timerPourBeforeDry: "{name}: اصبب {amt} مل قبل ما ينشف الماء كامل (الميزان يوصل {cum})",
+      timerDrawdownAuto: "اتركها تنزل… ينتهي التحضير تلقائيًا عند {to}",
+      copyBloom: "قبل البدء — {name}: حط القهوة في القمع واصبب {amt} مل (الميزان {cum} مل)، ثم اضغط ابدأ التحضير وانتظر 45 ثانية",
+      copyPourBeforeDry: "قبل ما ينشف الماء كامل (تقريبًا {at}) — {name}: اصبب {amt} مل (الميزان {cum} مل)",
+      copyFinishAuto: "الانتهاء: ينتهي التقطير عادة بين {from} و{to}، والمؤقت ينتهي تلقائيًا عند {to}",
+      brewModeNextPour: "التالي: {name} — {amt} غ عند {at}",
       brewModeNextFinish: "التالي: الانتهاء عند {at}",
       brewModeNextFinishRange: "التالي: ينتهي التقطير بين {from} و{to}",
       brewModeSeconds: "ثانية",
@@ -364,7 +402,7 @@
       onboard2Title: "صوّر كيس البن",
       onboard2Text: "نقرأ معلومات الكيس تلقائيًا ونحفظ وصفتك مع كل بن، عشان ترجع لها متى ما بغيت.",
       onboard3Title: "حضّر بثقة",
-      onboard3Text: "مؤقت بملء الشاشة يرشدك صبة صبة مع تنبيه قبل كل صبة.",
+      onboard3Text: "مؤقت بملء الشاشة: الترطيب أولًا، ثم صبّات تلقائية التوقيت حتى الانتهاء بين 2:45 و3:00.",
       onboardReplay: "إعادة عرض التعريف",
       themeDevice: "الجهاز",
       themeDark: "ليلي",
@@ -536,10 +574,10 @@
       formulaAuto: "<b dir=\"ltr\">{g} × {ratio} = {total} ml</b> total water",
       formulaAutoIce: ", split in half: <b>{hot} ml</b> hot water to pour and <b>{ice} g</b> ice",
       bloomName: "Pour 1 (Bloom)",
-      bloomHint: "Pour over all the coffee, swirl gently, and wait 45 seconds",
+      bloomHint: "Put the coffee in the dripper, pour over all of it, then tap Start brewing and wait 45 seconds",
       pourN: "Pour {n}",
-      pourHint: "Pour in a slow circular motion",
-      lastHint: "Last pour — swirl gently and let it draw down",
+      pourHint: "Pour at 0:45 in a slow circular motion",
+      lastHint: "Pour at about 1:30, before the water fully dries off the coffee",
       stepLine: "{name} — pour {amt} ml",
       scaleLine: "Scale: {cum} ml",
       finishTitle: "Done — enjoy your coffee",
@@ -586,13 +624,51 @@
       brewModePourOf: "Pour {n} of {total}",
       brewModeReadyStep: "Get ready — pour 1 of {total}",
       brewModeDrawdownStep: "Last step — drawdown",
-      brewModePourNow: "Pour {amt} ml",
+      brewModePourNow: "Pour {amt} g",
       brewModePourSoon: "First pour in {s}s — get the water and filter ready",
       brewModeDrawdown: "Let it draw down gently",
-      brewModeScaleReach: "Bring the scale to",
-      brewModeScaleFirst: "First pour brings the scale to",
+      brewModeScaleReach: "Pour to",
+      brewModeScaleFirst: "Pour to",
       brewModeScaleFinal: "Final total on the scale",
-      brewModeNextPour: "Next: {name} — {amt} ml at {at}",
+      brewModeGram: "g",
+      brewRestored: "Your timer is back",
+      prepTitle: "Before you start",
+      prepSub: "Get everything ready first — the bloom pour is the last step before you tap start.",
+      prepFilter: "Rinse the paper filter with hot water",
+      prepIce: "Put {ice} g of ice in the server",
+      prepTare: "Tare the scale to zero",
+      prepStart: "Ready — start brewing",
+      prepSkip: "Skip & start",
+      prepCancel: "Not now",
+      prepBloom: "Put the coffee in the dripper and pour the {amt} g bloom over all of it, then tap “Start brewing” to begin the 45-second bloom count.",
+      prepBloomStart: "Start the 45s bloom count",
+      scheduleBeforeStart: "Before start",
+      readyBloomStep: "Get ready — bloom first",
+      readyBloomNext: "After start: a 45-second bloom count, then {name} — {amt} g at {at}",
+      timerReadyBloom: "Put the coffee in the dripper, pour the {amt} ml bloom, then tap Start brewing",
+      bloomDoneStep: "Pour 1 of {total} — bloom done ✓",
+      bloomWaiting: "Blooming — let the coffee soak",
+      bloomWaitHint: "Second pour in {s}s",
+      scaleNow: "Scale now",
+      pourNowHint: "Pour {amt} g now in a slow circular motion",
+      nextPourBeforeDry: "Then {name} — {amt} g at about {at}, before the water fully dries off the coffee",
+      pourBeforeDryHint: "Pour {amt} g before the water fully dries off the coffee",
+      nextDrawdownGuide: "Then let it draw down — the brew ends between {from} and {to}",
+      drawdownHint: "Let it draw down gently — the brew ends automatically at {to}",
+      drawdownGuide: "Usually finishes between {from} and {to}",
+      finishAutoHint: "Drawdown usually ends between {from} and {to}; the timer ends automatically at {to}",
+      totalTimeDone: "Total time: {time}",
+      barBloom: "Blooming… {name} in {s}s (at {at})",
+      barPourNow: "Pour {name} to {cum} g",
+      barPourBeforeDry: "{name} before the water fully dries off — to {cum} g",
+      barDrawdownAuto: "Let it draw down… the brew ends between {from} and {to}",
+      timerBloomStatus: "Bloom done — wait, second pour in {s}s",
+      timerPourBeforeDry: "{name}: pour {amt} ml before the water fully dries off (scale reads {cum})",
+      timerDrawdownAuto: "Let it draw down… the brew ends automatically at {to}",
+      copyBloom: "Before start — {name}: put the coffee in the dripper and pour {amt} ml (scale {cum} ml), then tap Start brewing and wait 45 seconds",
+      copyPourBeforeDry: "Before the water fully dries off (about {at}) — {name}: pour {amt} ml (scale {cum} ml)",
+      copyFinishAuto: "Finish: drawdown usually ends between {from} and {to}; the timer ends automatically at {to}",
+      brewModeNextPour: "Next: {name} — {amt} g at {at}",
       brewModeNextFinish: "Next: finish at {at}",
       brewModeNextFinishRange: "Next: drawdown ends between {from} and {to}",
       brewModeSeconds: "seconds",
@@ -749,7 +825,7 @@
       onboard2Title: "Snap your bean bag",
       onboard2Text: "We read the bag's details automatically and save your recipe with each coffee, so you can come back to it anytime.",
       onboard3Title: "Brew with confidence",
-      onboard3Text: "A full-screen timer guides you pour by pour, with an alert before each one.",
+      onboard3Text: "A full-screen timer: bloom first, then automatically timed pours to a 2:45–3:00 finish.",
       onboardReplay: "Show the intro again",
       themeDevice: "Device",
       themeDark: "Dark",
@@ -973,7 +1049,7 @@
     var m = Math.floor(sec/60), s = sec%60;
     return m + ":" + (s<10?"0":"") + s;
   }
-  // Auto recipes finish in a window (2:45-3:00); custom ones at one time.
+  // Auto recipes finish in the usual window (2:45-3:00); custom ones at one time.
   function finishLabel(){
     return recipe.finishFrom && recipe.finishFrom < recipe.finish
       ? fmtTime(recipe.finishFrom) + " – " + fmtTime(recipe.finish)
@@ -1001,10 +1077,14 @@
   /* ---------- recipe math ----------
      total water = grams x ratio
      iced: half hot water for brewing, half ice in the server
-     3 pours in total: bloom (pour 1) = 3 x grams (60ml at 20g) at 0:45,
-     wait 45s, then the rest of the hot water split equally over
-     pours 2 and 3 (1:30 and 2:15). Drawdown ends between 2:45 and
-     3:00; the timer runs to 3:00.                                 */
+     3 pours in total, the way Hassan brews: the bloom (pour 1 =
+     3 x grams) is poured BEFORE pressing start, then everything
+     runs automatically on approximate, realistic timing — no
+     confirmation buttons. 0:00-0:45 blooming, pour 2 at 0:45,
+     pour 3 at about 1:30 (before the water fully dries off the
+     coffee), drawdown from 2:00, and the brew ends on its own
+     at 3:00; drawdown usually finishes between 2:45 and 3:00.
+     The rest of the hot water is split equally over pours 2/3. */
   function computeAuto(){
     var g = state.grams, ratio = state.ratio;
     var total = Math.round(g * ratio);
@@ -1016,7 +1096,8 @@
     var nPours = remaining <= 0 ? 0 : 2;
 
     var steps = [];
-    steps.push({ name:t("bloomName"), amount:bloom, at:45, hint:t("bloomHint"), bloom:true });
+    steps.push({ name:t("bloomName"), amount:bloom, at:0, hint:t("bloomHint"),
+                 bloom:true, prePour:true });
     var poured = bloom;
     for (var i=0;i<nPours;i++){
       var isLast = i === nPours-1;
@@ -1025,14 +1106,16 @@
       steps.push({
         name: t("pourN", { n: i+2 }),
         amount: amt,
-        at: 90 + i*45,
-        hint: isLast ? t("lastHint") : t("pourHint")
+        at: 45 + i*45,
+        hint: isLast ? t("lastHint") : t("pourHint"),
+        guide: isLast && i > 0   // pour 3: ~1:30, before it dries off
       });
     }
-    var finish = 180;      // 3:00 — timer end
-    var finishFrom = 165;  // 2:45 — drawdown may end from here
+    var finish = 180;      // 3:00 — the brew ends automatically here
+    var finishFrom = 165;  // 2:45 — drawdown usually ends from here
+    var drawdownAt = steps.length >= 3 ? 120 : 90;  // last pour done, let it drip
     return { total:total, hot:hot, ice:ice, steps:steps, finish:finish,
-             finishFrom:finishFrom,
+             finishFrom:finishFrom, drawdownAt:drawdownAt, bloomFlow:true,
              custom:false, grams:g, name:null, temp:null, grind:"", notes:"" };
   }
 
@@ -1053,7 +1136,8 @@
     var lastAt = steps[steps.length-1].at;
     var finish = Math.max(c.finish || 0, lastAt + 15);
     return { total: c.hot + c.ice, hot: c.hot, ice: c.ice, steps: steps,
-             finish: finish, finishFrom: null, custom: true, grams: c.grams,
+             finish: finish, finishFrom: null, drawdownAt: null, bloomFlow:false,
+             custom: true, grams: c.grams,
              name: c.name, temp: c.temp, grind: c.grind, notes: c.notes };
   }
 
@@ -1068,6 +1152,7 @@
       timerSnapshot = { running: timer.running, elapsed: timer.elapsed,
                         done: timer.done, lastStep: timer.lastStep,
                         started: timer.started, warned: timer.warned,
+                        phase: timer.phase, totalTime: timer.totalTime,
                         prevElapsed: timer.prevElapsed };
     }
     recipe = compute();
@@ -1128,7 +1213,9 @@
         badge +
         '<div class="what"><b>' + escapeHtml(t("stepLine", { name: step.name, amt: step.amount })) + '</b>' +
         (step.hint ? '<span>' + escapeHtml(step.hint) + '</span>' : '') + '</div>' +
-        '<div class="when"><div class="t">' + fmtTime(step.at) + '</div>' +
+        '<div class="when"><div class="t">' +
+        (step.prePour ? escapeHtml(t("scheduleBeforeStart"))
+          : (step.guide ? "~" : "") + fmtTime(step.at)) + '</div>' +
         '<div class="scale">' + escapeHtml(t("scaleLine", { cum: cumulative })) + '</div></div>';
       ol.appendChild(li);
     });
@@ -1137,7 +1224,11 @@
     li.dataset.at = recipe.finish;
     li.dataset.finish = "1";
     var finishHint = recipe.ice > 0 ? t("finishIce") : t("finishHot");
-    if (recipe.finishFrom && recipe.finishFrom < recipe.finish){
+    if (recipe.bloomFlow && recipe.finishFrom){
+      finishHint = t("finishAutoHint", { from: fmtTime(recipe.finishFrom),
+                                           to: fmtTime(recipe.finish) }) +
+                   " — " + finishHint;
+    } else if (recipe.finishFrom && recipe.finishFrom < recipe.finish){
       finishHint = t("finishRange", { from: fmtTime(recipe.finishFrom),
                                       to: fmtTime(recipe.finish) }) +
                    " — " + finishHint;
@@ -1191,6 +1282,8 @@
       timer.lastStep = timerSnapshot.lastStep;
       timer.started = timerSnapshot.started;
       timer.warned = timerSnapshot.warned || {};
+      timer.phase = recipe.bloomFlow ? timerSnapshot.phase : null;
+      timer.totalTime = timerSnapshot.totalTime;
       timer.prevElapsed = timerSnapshot.prevElapsed || timer.elapsed;
       if (timer.done){
         startBtn.textContent = t("restart");
@@ -1207,6 +1300,7 @@
         resetBtn.disabled = false;
       }
       paintTimer();
+      if (typeof saveBrewState === "function") saveBrewState();
     }
     if (typeof updateBrewContext === "function") updateBrewContext();
     if (typeof paintSettings === "function") paintSettings();
@@ -1500,12 +1594,152 @@
 
   /* ---------- timer ---------- */
   var timer = { running:false, started:false, startAt:0, elapsed:0, raf:0, lastStep:-1, done:false,
-                warned:{}, prevElapsed:0 };
+                warned:{}, prevElapsed:0,
+                /* auto-recipe flow: bloom -> pour2 -> pour3 -> drawdown,
+                   derived from elapsed time alone (bloomPhaseAt), so it
+                   advances by itself and survives pause/restore exactly */
+                phase:null, totalTime:null };
   var clockEl = $("timer-clock"), statusEl = $("timer-status"),
       nextEl = $("timer-next"), progressEl = $("timer-progress"),
       startBtn = $("timer-start"), resetBtn = $("timer-reset");
   var brewModeOpen = false;
   var audioCtx = null;
+
+  /* ---------- brew persistence ----------
+     A brew in progress survives closing, refreshing, or backgrounding
+     the page: the wall-clock start stamp (Date.now() - startAt) and
+     the recipe state are kept on this device, so on return the timer
+     is exactly where real time left it — including finished. */
+  var BREW_STORE_KEY = "rashfa-brew-v1";
+  var pendingRestore = null;
+  var restoredBrew = false;
+  var lastBrewSaveSecond = -1;
+  var pendingAgainBeanId = null;
+  function clearSavedBrew(){
+    try { localStorage.removeItem(BREW_STORE_KEY); } catch(e){}
+  }
+  function saveBrewState(){
+    if (!recipe || (!timer.started && !timer.done)) return;
+    try {
+      localStorage.setItem(BREW_STORE_KEY, JSON.stringify({
+        v: 1, savedAt: Date.now(),
+        running: timer.running, started: timer.started, done: timer.done,
+        startAt: timer.startAt,
+        elapsed: timer.running
+          ? Math.max(0, (Date.now() - timer.startAt) / 1000) : timer.elapsed,
+        lastStep: timer.lastStep,
+        phase: timer.phase, totalTime: timer.totalTime,
+        beanId: (typeof brewRating !== "undefined" && brewRating)
+          ? brewRating.beanId : null,
+        taste: (typeof brewRating !== "undefined" && brewRating)
+          ? brewRating.taste : null,
+        savedBrewId: (typeof brewRating !== "undefined" && brewRating)
+          ? brewRating.savedBrewId : null,
+        state: { grams: state.grams, mode: state.mode, ratio: state.ratio,
+                 customEnabled: state.customEnabled, custom: state.custom,
+                 activeBeanId: state.activeBeanId, cup: state.cup }
+      }));
+    } catch(e){}
+  }
+  function prepareRestoredBrew(){
+    var data = null;
+    try { data = JSON.parse(localStorage.getItem(BREW_STORE_KEY) || "null"); }
+    catch(e){}
+    if (!data || data.v !== 1 || (!data.started && !data.done) ||
+        !data.state || typeof data.state !== "object" ||
+        !isFinite(Number(data.savedAt)) ||
+        Date.now() - Number(data.savedAt) > 12 * 60 * 60 * 1000 ||
+        Number(data.savedAt) - Date.now() > 5 * 60 * 1000){
+      if (data) clearSavedBrew();
+      return false;
+    }
+    var st = data.state;
+    if (st.grams != null && isFinite(Number(st.grams)))
+      state.grams = Math.max(5, Math.min(100, Math.round(Number(st.grams) * 10) / 10));
+    if (st.mode === "hot" || st.mode === "iced") state.mode = st.mode;
+    if ([14,15,16].indexOf(Number(st.ratio)) >= 0) state.ratio = Number(st.ratio);
+    state.custom = sanitizeCustom(st.custom);
+    state.customEnabled = !!state.custom && !!st.customEnabled;
+    if (typeof st.activeBeanId === "string" || st.activeBeanId === null)
+      state.activeBeanId = st.activeBeanId;
+    state.cup = sanitizeCup(st.cup);
+    pendingRestore = data;
+    return true;
+  }
+  function activateRestoredBrew(){
+    if (!pendingRestore || !recipe) return;
+    var data = pendingRestore;
+    pendingRestore = null;
+    var startAt = Number(data.startAt);
+    if (!isFinite(startAt) || startAt <= 0)
+      startAt = Number(data.savedAt) - (Number(data.elapsed) || 0) * 1000;
+    var elapsed = data.done
+      ? (isFinite(Number(data.totalTime)) && Number(data.totalTime) > 0
+          ? Number(data.totalTime) : recipe.finish)
+      : data.running ? (Date.now() - startAt) / 1000
+      : Math.max(0, Number(data.elapsed) || 0);
+    if (!isFinite(elapsed) || elapsed < 0) elapsed = 0;
+    /* Every flow ends by itself at its finish time: a brew left
+       running past 3:00 (or saved by the old confirm-button flow)
+       comes back finished, ready for the taste rating. */
+    var done = !!data.done || elapsed >= recipe.finish;
+    if (done && !data.done) elapsed = recipe.finish;
+    timer.started = true;
+    timer.done = done;
+    timer.running = !!data.running && !done;
+    timer.elapsed = elapsed;
+    timer.totalTime = done ? elapsed : null;
+    timer.phase = recipe.bloomFlow && !done ? bloomPhaseAt(elapsed) : null;
+    timer.startAt = Date.now() - elapsed * 1000;
+    /* Steps that passed while away are marked, not replayed: no late
+       beeps or flashes for pours already gone. */
+    timer.lastStep = stepIndexAt(elapsed);
+    timer.prevElapsed = elapsed;
+    timer.warned = {};
+    recipe.steps.forEach(function(step, i){
+      if (elapsed >= step.at - 5) timer.warned[i] = true;
+    });
+    brewRating = {
+      taste: ["sour","balanced","bitter"].indexOf(data.taste) >= 0
+        ? data.taste : null,
+      savedBrewId: typeof data.savedBrewId === "string" ? data.savedBrewId : null,
+      beanId: typeof data.beanId === "string" ? data.beanId : state.activeBeanId,
+      recipe: done && typeof currentRecipeSnapshot === "function"
+        ? currentRecipeSnapshot() : null
+    };
+    restoredBrew = true;
+    startBtn.textContent = done ? t("restart")
+      : timer.running ? t("pause") : t("resume");
+    resetBtn.disabled = false;
+    paintTimer();
+    saveBrewState();
+    if (timer.running){
+      requestWakeLock();
+      timer.raf = setTimeout(tick, 200);
+    }
+    if (onboarded) openBrewMode(startBtn);
+  }
+  /* Visual pour/finish cue: shows even when sound is off. */
+  function flashBrew(kind){
+    var el = $("bm-flash");
+    if (el){
+      el.classList.remove("flash-on", "flash-finish");
+      void el.offsetWidth;
+      if (kind === "finish") el.classList.add("flash-finish");
+      el.classList.add("flash-on");
+      clearTimeout(el._flashTimer);
+      el._flashTimer = setTimeout(function(){
+        el.classList.remove("flash-on", "flash-finish");
+      }, kind === "finish" ? 1700 : 1000);
+    }
+    if (typeof brewBar !== "undefined" && brewBar){
+      brewBar.classList.add("flash-on");
+      clearTimeout(brewBar._flashTimer);
+      brewBar._flashTimer = setTimeout(function(){
+        brewBar.classList.remove("flash-on");
+      }, kind === "finish" ? 1700 : 1000);
+    }
+  }
 
   /* ---------- sound ----------
      On iPhone the old code only created an AudioContext on the start tap
@@ -1551,7 +1785,7 @@
 
   function beepUrl(kind){
     if (!beepUrls[kind]){
-      if (kind === "finish") beepUrls[kind] = makeBeepUrl(3, 880, 0.34, 0.16, 0.9);
+      if (kind === "finish") beepUrls[kind] = makeBeepUrl(3, 1046, 0.34, 0.16, 0.9);
       else if (kind === "start") beepUrls[kind] = makeBeepUrl(1, 660, 0.16, 0, 0.45);
       /* soft single tone 5s before a pour; clearer double tone at pour time */
       else if (kind === "warn") beepUrls[kind] = makeBeepUrl(1, 587, 0.15, 0, 0.28);
@@ -1622,7 +1856,8 @@
       if (scheduled) return;
       scheduled = true;
       try{
-        var freq = kind === "start" ? 660 : kind === "warn" ? 587 : 880;
+        var freq = kind === "start" ? 660 : kind === "warn" ? 587
+                 : kind === "finish" ? 1046 : 880;
         var tone = kind === "finish" ? 0.34 : kind === "start" ? 0.16
                  : kind === "warn" ? 0.15 : kind === "step" ? 0.17 : 0.24;
         var gap = kind === "step" ? 0.09 : 0.16;
@@ -1699,12 +1934,20 @@
       if (p && p.catch) p.catch(function(){});
     }catch(e){}
   }
-  document.addEventListener("visibilitychange", function(){
+  function resumeBrewVisibility(){
     if (document.visibilityState !== "visible" || !timer.running) return;
     requestWakeLock();
     ensureAudioCtx();
     tick();
+  }
+  document.addEventListener("visibilitychange", function(){
+    if (document.visibilityState === "hidden"){ saveBrewState(); return; }
+    resumeBrewVisibility();
   });
+  window.addEventListener("pageshow", resumeBrewVisibility);
+  window.addEventListener("focus", resumeBrewVisibility);
+  window.addEventListener("pagehide", saveBrewState);
+  window.addEventListener("beforeunload", saveBrewState);
 
   function stepIndexAt(elapsed){
     var idx = -1;
@@ -1712,24 +1955,98 @@
     return idx;
   }
 
+  /* ---------- automatic brew flow helpers (auto recipe) ----------
+     Bloom is poured before start; pressing start counts 45s of
+     blooming, pour 2 is cued at 0:45, pour 3 at about 1:30
+     (before the water fully dries off the coffee), drawdown
+     from 2:00, and the brew ends by itself at 3:00 (drawdown
+     usually finishes 2:45-3:00). No confirmation buttons: the
+     phase is a pure function of elapsed time, so pause, resume,
+     minimize and restore all land in exactly the right phase. */
+  function isBloomFlow(){ return !!(recipe && recipe.bloomFlow); }
+  function bloomPhaseAt(elapsed){
+    if (elapsed < 45) return "bloom";
+    if (recipe.steps[2] && elapsed < 90) return "pour2";
+    if (recipe.steps[2] && elapsed < recipe.drawdownAt) return "pour3";
+    if (!recipe.steps[2] && recipe.steps[1] &&
+        elapsed < recipe.drawdownAt) return "pour2";
+    return "drawdown";
+  }
+  function phaseStepIndex(){
+    if (!isBloomFlow() || !timer.started) return stepIndexAt(timer.elapsed);
+    var phase = timer.phase || bloomPhaseAt(timer.elapsed);
+    return phase === "bloom" ? 0
+      : phase === "pour2" ? Math.min(1, recipe.steps.length - 1)
+      : phase === "pour3" ? Math.min(2, recipe.steps.length - 1)
+      : recipe.steps.length; /* drawdown: the finish row */
+  }
+  function cumThrough(idx){
+    return recipe.steps.slice(0, idx + 1)
+      .reduce(function(a, st){ return a + st.amount; }, 0);
+  }
+
   function paintTimer(){
     var elapsed = timer.elapsed;
+    if (isBloomFlow() && timer.started && !timer.done)
+      timer.phase = bloomPhaseAt(elapsed);
     clockEl.textContent = fmtTime(elapsed);
     progressEl.style.width = Math.min(100, elapsed/recipe.finish*100) + "%";
 
-    var idx = stepIndexAt(elapsed);
+    var idx = isBloomFlow() && timer.started
+      ? phaseStepIndex() : stepIndexAt(elapsed);
     var items = document.querySelectorAll("#steps .step");
     items.forEach(function(li, i){
-      li.classList.toggle("active", (timer.running || elapsed > 0) && !timer.done && i===idx);
-      li.classList.toggle("done", timer.done || (idx>=0 && i<idx) || (timer.done && i===items.length-1));
+      li.classList.toggle("active",
+        timer.started && !timer.done && i === idx);
+      li.classList.toggle("done", timer.done || (idx >= 0 && i < idx));
     });
 
     if (timer.done){
-      statusEl.textContent = t("timerDone");
+      statusEl.textContent = t("timerDone") +
+        (timer.totalTime != null
+          ? " — " + t("totalTimeDone", { time: fmtTime(timer.totalTime) })
+          : "");
       nextEl.textContent = "";
-    } else if (!timer.running && !timer.started && elapsed === 0){
-      statusEl.textContent = t("timerReady");
-      nextEl.textContent = t("timerFirst", { name: recipe.steps[0].name, amt: recipe.steps[0].amount });
+    } else if (!timer.started && elapsed === 0){
+      if (isBloomFlow()){
+        statusEl.textContent = t("timerReadyBloom",
+          { amt: recipe.steps[0].amount });
+        nextEl.textContent = recipe.steps[1]
+          ? t("readyBloomNext", { name: recipe.steps[1].name,
+              amt: recipe.steps[1].amount, at: fmtTime(recipe.steps[1].at) })
+          : "";
+      } else {
+        statusEl.textContent = t("timerReady");
+        nextEl.textContent = t("timerFirst",
+          { name: recipe.steps[0].name, amt: recipe.steps[0].amount });
+      }
+    } else if (isBloomFlow()){
+      var left45 = Math.max(0, Math.ceil(45 - elapsed));
+      if (timer.phase === "bloom"){
+        statusEl.textContent = t("timerBloomStatus", { s: left45 });
+        nextEl.textContent = recipe.steps[1]
+          ? t("barNext", { name: recipe.steps[1].name,
+              at: fmtTime(recipe.steps[1].at), s: left45 }) : "";
+      } else if (timer.phase === "pour2" && recipe.steps[1]){
+        statusEl.textContent = t("timerStep", { name: recipe.steps[1].name,
+          amt: recipe.steps[1].amount, cum: cumThrough(1) });
+        nextEl.textContent = recipe.steps[2]
+          ? t("nextPourBeforeDry", { name: recipe.steps[2].name,
+              amt: recipe.steps[2].amount, at: fmtTime(recipe.steps[2].at) })
+          : t("nextDrawdownGuide", { from: fmtTime(recipe.finishFrom),
+              to: fmtTime(recipe.finish) });
+      } else if (timer.phase === "pour3" && recipe.steps[2]){
+        statusEl.textContent = t("timerPourBeforeDry",
+          { name: recipe.steps[2].name, amt: recipe.steps[2].amount,
+            cum: cumThrough(2) });
+        nextEl.textContent = t("nextDrawdownGuide",
+          { from: fmtTime(recipe.finishFrom), to: fmtTime(recipe.finish) });
+      } else {
+        statusEl.textContent = t("timerDrawdownAuto",
+          { to: fmtTime(recipe.finish) });
+        nextEl.textContent = t("drawdownGuide",
+          { from: fmtTime(recipe.finishFrom), to: fmtTime(recipe.finish) });
+      }
     } else if (idx < 0){
       statusEl.textContent = t("timerReady");
       nextEl.textContent = recipe.steps.length
@@ -1738,7 +2055,7 @@
         : "";
     } else {
       var step = recipe.steps[idx];
-      var cumulative = recipe.steps.slice(0, idx+1).reduce(function(a,s){return a+s.amount;},0);
+      var cumulative = cumThrough(idx);
       statusEl.textContent = t("timerStep", { name: step.name, amt: step.amount, cum: cumulative });
       var next = recipe.steps[idx+1];
       if (next){
@@ -1757,15 +2074,45 @@
 
   var brewBar = $("brew-bar"), brewBarClock = $("brew-bar-clock"),
       brewBarNext = $("brew-bar-next"), brewBarPause = $("brew-bar-pause");
+  /* Icon-first pause/resume: swap the glyph and the small label
+     under it (never textContent, which would wipe the icon), and
+     keep the accessible name matching the action on offer. */
+  function paintPauseButton(btn, allowStart){
+    if (!btn) return;
+    var label = timer.running ? t("pause")
+      : timer.started || !allowStart ? t("resume") : t("start");
+    btn.dataset.state = timer.running ? "running"
+      : timer.started ? "paused" : "ready";
+    var labelEl = btn.querySelector(".brew-action-label");
+    if (labelEl) labelEl.textContent = label;
+    btn.setAttribute("aria-label", label);
+  }
   function paintBrewBar(idx){
     var show = !timer.done && (timer.running || timer.started) && !brewModeOpen;
     brewBar.classList.toggle("show", show);
     brewBar.setAttribute("aria-hidden", show ? "false" : "true");
     if ("inert" in brewBar) brewBar.inert = !show;
     document.body.classList.toggle("brewing", show);
+    paintPauseButton(brewBarPause, false);
     if (!show) return;
     brewBarClock.textContent = fmtTime(timer.elapsed);
-    brewBarPause.textContent = timer.running ? t("pause") : t("resume");
+    if (isBloomFlow()){
+      if (timer.phase === "bloom" && recipe.steps[1]){
+        brewBarNext.textContent = t("barBloom", { name: recipe.steps[1].name,
+          at: fmtTime(recipe.steps[1].at),
+          s: Math.max(0, Math.ceil(45 - timer.elapsed)) });
+      } else if (timer.phase === "pour2" && recipe.steps[1]){
+        brewBarNext.textContent = t("barPourNow",
+          { name: recipe.steps[1].name, cum: cumThrough(1) });
+      } else if (timer.phase === "pour3" && recipe.steps[2]){
+        brewBarNext.textContent = t("barPourBeforeDry",
+          { name: recipe.steps[2].name, cum: cumThrough(2) });
+      } else {
+        brewBarNext.textContent = t("barDrawdownAuto",
+          { from: fmtTime(recipe.finishFrom), to: fmtTime(recipe.finish) });
+      }
+      return;
+    }
     var next = recipe.steps[idx + 1];
     if (idx < 0 && recipe.steps.length) next = recipe.steps[0];
     brewBarNext.textContent = next
@@ -1776,7 +2123,7 @@
                                   to: fmtTime(recipe.finish) })
         : t("barDrawdown", { at: fmtTime(recipe.finish) });
   }
-  brewBarPause.addEventListener("click", function(){ startBtn.click(); });
+  brewBarPause.addEventListener("click", function(){ toggleTimer(); });
   /* Mini-player pattern: tapping the minimized bar (its clock, the
      next-pour line, or the expand button) returns to the full-screen
      brew mode exactly where the timer left off — no restart, no
@@ -1803,7 +2150,10 @@
       bmBrewView = $("bm-brew-view"), bmRatingView = $("bm-rating-view"),
       bmBrewActions = $("bm-brew-actions"), bmRatingActions = $("bm-rating-actions"),
       bmRatingSummary = $("bm-rating-summary"), bmSuggestion = $("bm-suggestion"),
-      bmRatingStatus = $("bm-rating-status"), bmLive = $("bm-live");
+      bmRatingStatus = $("bm-rating-status"), bmLive = $("bm-live"),
+      bmDial = $("bm-dial"), bmRingSegments = $("bm-ring-segments"),
+      bmRingMarkers = $("bm-ring-markers"), bmRingHead = $("bm-ring-head"),
+      bmRingHeadGlow = $("bm-ring-head-glow"), bmRingHeadDot = $("bm-ring-head-dot");
   var brewModeOpener = null;
   var bmMarkerSignature = "";
   var bmLastAnnounced = null;
@@ -1825,36 +2175,224 @@
   }
   function buildBrewMarkers(){
     var signature = lang + "|" + recipe.finish + "|" +
+      (recipe.bloomFlow ? "bloom" + recipe.drawdownAt + "|" : "") +
       recipe.steps.map(function(s){ return s.at + ":" + s.name; }).join(",");
     if (signature === bmMarkerSignature) return;
     bmMarkerSignature = signature;
-    var markerPositions = recipe.steps.map(function(s){
-      return s.at / recipe.finish * 100;
-    }).concat([100]);
-    var crowded = recipe.steps.length > 5 || markerPositions.some(function(pos, i){
+    /* pours, then (auto recipe) the drawdown moment, then finish */
+    var items = recipe.steps.map(function(step, i){
+      return { kind:"step", index:i, at:step.at, content:String(i + 1),
+               label:(step.guide ? "~" : "") + fmtTime(step.at),
+               title:step.name + " · " +
+                 (step.prePour ? t("scheduleBeforeStart")
+                   : (step.guide ? "~" : "") + fmtTime(step.at)) };
+    });
+    if (recipe.bloomFlow && recipe.drawdownAt &&
+        recipe.drawdownAt < recipe.finish){
+      items.push({ kind:"drawdown", index:-1, at:recipe.drawdownAt,
+                   content:"↓", label:fmtTime(recipe.drawdownAt),
+                   title:t("brewModeDrawdownStep") + " · " +
+                     fmtTime(recipe.drawdownAt) });
+    }
+    items.push({ kind:"finish", index:-1, at:recipe.finish, content:"✓",
+                 label:fmtTime(recipe.finish),
+                 title:t("finishTitle") + " · " + finishLabel() });
+    var markerPositions = items.map(function(item){
+      return item.at / recipe.finish * 100;
+    });
+    var crowded = items.length > 6 || markerPositions.some(function(pos, i){
       return i > 0 && pos - markerPositions[i - 1] < 11;
     });
     bmProgress.classList.toggle("many", crowded);
     bmMarkers.innerHTML = "";
-    recipe.steps.forEach(function(step, i){
+    items.forEach(function(item){
       var marker = document.createElement("span");
       marker.className = "brew-mode-marker";
+      marker.dataset.kind = item.kind;
+      marker.dataset.index = item.index;
       marker.style.insetInlineStart =
-        Math.min(100, Math.max(0, step.at / recipe.finish * 100)) + "%";
+        Math.min(100, Math.max(0, item.at / recipe.finish * 100)) + "%";
       marker.setAttribute("aria-hidden", "true");
-      marker.title = step.name + " · " + fmtTime(step.at);
-      marker.innerHTML = (i + 1) +
-        '<span class="brew-mode-marker-label">' + fmtTime(step.at) + "</span>";
+      marker.title = item.title;
+      marker.innerHTML = item.content +
+        '<span class="brew-mode-marker-label">' + item.label + "</span>";
       bmMarkers.appendChild(marker);
     });
-    var finishMarker = document.createElement("span");
-    finishMarker.className = "brew-mode-marker";
-    finishMarker.style.insetInlineStart = "100%";
-    finishMarker.setAttribute("aria-hidden", "true");
-    finishMarker.title = t("finishTitle") + " · " + finishLabel();
-    finishMarker.innerHTML = "✓" +
-      '<span class="brew-mode-marker-label">' + fmtTime(recipe.finish) + "</span>";
-    bmMarkers.appendChild(finishMarker);
+  }
+  /* Interactive ring around the clock: one arc per phase between
+     pour moments, a dot at each pour, and a glowing head at the
+     tip. Painted from the same elapsed the clock shows, so pause,
+     resume, minimize and expand never make it jump. While the brew
+     screen is open and running, a rAF loop feeds it live elapsed
+     for a smooth fill; reduced motion keeps the stepped 200ms
+     timer paints instead. */
+  var bmRingSignature = "", bmRingParts = [], bmRingMarkerParts = [],
+      bmRingRaf = 0;
+  var BM_RING_R = 88;
+  function bmRingPoint(frac){
+    var angle = (frac * 360 - 90) * Math.PI / 180;
+    return [100 + BM_RING_R * Math.cos(angle),
+            100 + BM_RING_R * Math.sin(angle)];
+  }
+  function bmRingArc(fromFrac, toFrac){
+    var gap = 2 / 360;
+    var a = fromFrac + gap, b = toFrac - gap;
+    if (b <= a){ a = fromFrac; b = toFrac; }
+    var p1 = bmRingPoint(a), p2 = bmRingPoint(b);
+    return "M " + p1[0].toFixed(2) + " " + p1[1].toFixed(2) +
+      " A " + BM_RING_R + " " + BM_RING_R + " 0 " +
+      (b - a > 0.5 ? 1 : 0) + " 1 " +
+      p2[0].toFixed(2) + " " + p2[1].toFixed(2);
+  }
+  function buildBrewRing(){
+    if (!bmRingSegments || !recipe || !recipe.finish) return;
+    var signature = recipe.finish + "|" + (recipe.drawdownAt || "") +
+      "|" + (recipe.finishFrom || "") + "|" +
+      recipe.steps.map(function(s){ return s.at; }).join(",");
+    if (signature === bmRingSignature) return;
+    bmRingSignature = signature;
+    bmRingSegments.innerHTML = "";
+    bmRingMarkers.innerHTML = "";
+    bmRingParts = [];
+    bmRingMarkerParts = [];
+    /* one arc per phase: each pour, the drawdown, and the usual
+       finish window (2:45-3:00) in its own colour */
+    var boundSet = [0];
+    recipe.steps.forEach(function(s){ boundSet.push(s.at); });
+    if (recipe.drawdownAt) boundSet.push(recipe.drawdownAt);
+    if (recipe.finishFrom) boundSet.push(recipe.finishFrom);
+    var bounds = boundSet
+      .map(function(at){ return Math.min(recipe.finish, Math.max(0, at)); })
+      .filter(function(at, i, arr){
+        return at < recipe.finish && arr.indexOf(at) === i;
+      })
+      .sort(function(a, b){ return a - b; });
+    bounds.push(recipe.finish);
+    var svgNs = "http://www.w3.org/2000/svg";
+    for (var i = 0; i < bounds.length - 1; i++){
+      var start = bounds[i], end = bounds[i + 1];
+      if (end <= start) continue;
+      var d = bmRingArc(start / recipe.finish, end / recipe.finish);
+      var stageClass = " s" + ((i % 6) + 1);
+      var track = document.createElementNS(svgNs, "path");
+      track.setAttribute("class", "bm-ring-seg-track" + stageClass);
+      track.setAttribute("d", d);
+      var fill = document.createElementNS(svgNs, "path");
+      fill.setAttribute("class", "bm-ring-seg-fill" + stageClass);
+      fill.setAttribute("d", d);
+      fill.setAttribute("pathLength", "100");
+      fill.setAttribute("stroke-dasharray", "0 100");
+      bmRingSegments.appendChild(track);
+      bmRingSegments.appendChild(fill);
+      bmRingParts.push({ start:start, end:end, track:track, fill:fill });
+    }
+    /* a dot at every moment: pours (bigger), drawdown and the
+       finish-window opening (smaller), finish at the top; each
+       dot wears the colour of the phase it starts */
+    var moments = [];
+    recipe.steps.forEach(function(step){
+      if (step.at > 0 && step.at < recipe.finish)
+        moments.push({ at:step.at, r:5.5 });
+    });
+    if (recipe.drawdownAt && recipe.drawdownAt < recipe.finish)
+      moments.push({ at:recipe.drawdownAt, r:4.5 });
+    if (recipe.finishFrom && recipe.finishFrom < recipe.finish)
+      moments.push({ at:recipe.finishFrom, r:4.5 });
+    moments.forEach(function(moment){
+      var p = bmRingPoint(moment.at / recipe.finish);
+      var segIndex = Math.max(0, bounds.indexOf(moment.at));
+      var marker = document.createElementNS(svgNs, "circle");
+      marker.setAttribute("class",
+        "bm-ring-marker s" + ((segIndex % 6) + 1));
+      marker.setAttribute("cx", p[0].toFixed(2));
+      marker.setAttribute("cy", p[1].toFixed(2));
+      marker.setAttribute("r", moment.r);
+      bmRingMarkers.appendChild(marker);
+      bmRingMarkerParts.push({ at:moment.at, el:marker, r:moment.r });
+    });
+    var top = bmRingPoint(0);
+    var finishMarker = document.createElementNS(svgNs, "circle");
+    finishMarker.setAttribute("class",
+      "bm-ring-marker s" + (((bounds.length - 2) % 6) + 1));
+    finishMarker.setAttribute("cx", top[0].toFixed(2));
+    finishMarker.setAttribute("cy", top[1].toFixed(2));
+    finishMarker.setAttribute("r", "5.5");
+    bmRingMarkers.appendChild(finishMarker);
+    bmRingMarkerParts.push({ at:recipe.finish, el:finishMarker, r:5.5 });
+  }
+  function paintBrewRing(elapsed){
+    if (!bmDial || !recipe || !recipe.finish) return;
+    buildBrewRing();
+    var e = Math.min(recipe.finish, Math.max(0, elapsed));
+    var currentStage = 1;
+    bmRingParts.forEach(function(part, partIndex){
+      var f = part.end > part.start
+        ? Math.min(1, Math.max(0, (e - part.start) / (part.end - part.start)))
+        : 0;
+      part.fill.setAttribute("stroke-dasharray",
+        (f * 100).toFixed(2) + " 100");
+      var isCurrent = e >= part.start && e < part.end;
+      if (isCurrent) currentStage = (partIndex % 6) + 1;
+      part.track.classList.toggle("current",
+        timer.started && !timer.done && isCurrent);
+    });
+    if (timer.done && bmRingParts.length)
+      currentStage = ((bmRingParts.length - 1) % 6) + 1;
+    /* one stage colour drives the ring head, halo, scale card and
+       progress fill, so the whole screen shifts with each pour */
+    if (brewModeEl) brewModeEl.style.setProperty(
+      "--bm-stage", "var(--stage-" + currentStage + ")");
+    var nextAt = null;
+    if (isBloomFlow() && timer.started && !timer.done){
+      var phase = timer.phase || bloomPhaseAt(e);
+      nextAt = phase === "bloom" ? 45
+        : phase === "pour2" ? 90
+        : phase === "pour3" ? recipe.drawdownAt : recipe.finish;
+    } else {
+      recipe.steps.forEach(function(s){
+        if (nextAt === null && s.at > e) nextAt = s.at;
+      });
+      if (nextAt === null && e < recipe.finish) nextAt = recipe.finish;
+    }
+    bmRingMarkerParts.forEach(function(m){
+      m.el.classList.toggle("passed",
+        (timer.started || timer.done) && e >= m.at);
+      var isNext = timer.running && m.at === nextAt;
+      m.el.classList.toggle("next", isNext);
+      m.el.classList.toggle("soon", isNext && m.at - e <= 5);
+      m.el.setAttribute("r", isNext ? (m.r || 5.5) + 2 : (m.r || 5.5));
+    });
+    var showHead = timer.started && !timer.done && e > 0 &&
+      e < recipe.finish;
+    bmRingHead.style.opacity = showHead ? "1" : "0";
+    if (showHead){
+      var p = bmRingPoint(e / recipe.finish);
+      bmRingHeadGlow.setAttribute("cx", p[0].toFixed(2));
+      bmRingHeadGlow.setAttribute("cy", p[1].toFixed(2));
+      bmRingHeadDot.setAttribute("cx", p[0].toFixed(2));
+      bmRingHeadDot.setAttribute("cy", p[1].toFixed(2));
+    }
+    bmDial.dataset.state = timer.done ? "done"
+      : timer.running ? "running"
+      : timer.started ? "paused" : "ready";
+  }
+  function bmRingLoop(){
+    bmRingRaf = 0;
+    if (!brewModeOpen || !timer.running || !recipe) return;
+    var live = (Date.now() - timer.startAt) / 1000;
+    if (live < recipe.finish) paintBrewRing(live);
+    if (brewModeOpen && timer.running)
+      bmRingRaf = requestAnimationFrame(bmRingLoop);
+  }
+  function syncBrewRingMotion(){
+    var reduce = window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (brewModeOpen && timer.running && !reduce && !bmRingRaf){
+      bmRingRaf = requestAnimationFrame(bmRingLoop);
+    } else if ((!brewModeOpen || !timer.running || reduce) && bmRingRaf){
+      cancelAnimationFrame(bmRingRaf);
+      bmRingRaf = 0;
+    }
   }
   function paintBrewMode(idx){
     if (!brewModeEl || !recipe || !recipe.steps.length) return;
@@ -1869,11 +2407,13 @@
     bmClock.textContent = fmtTime(elapsed);
     var ofParts = t("brewModeOf", { finish: "\u0001" }).split("\u0001");
     bmOf.innerHTML = escapeHtml(ofParts[0]) +
-      '<span class="num" dir="ltr">' + escapeHtml(finishLabel()) + "</span>" +
+      '<span class="num" dir="ltr">' +
+      escapeHtml(finishLabel()) + "</span>" +
       escapeHtml(ofParts[1] || "");
     bmPaused.hidden = !(timer.started && !timer.running && !timer.done);
-    bmPauseBtn.textContent = timer.running ? t("pause")
-      : timer.started ? t("resume") : t("start");
+    var bmRestored = $("bm-restored");
+    if (bmRestored) bmRestored.hidden = !restoredBrew;
+    paintPauseButton(bmPauseBtn, true);
     bmEndBtn.disabled = !timer.started;
     bmBrewView.hidden = timer.done;
     bmRatingView.hidden = !timer.done;
@@ -1884,8 +2424,72 @@
 
     var total = recipe.steps.length;
     var nextStep = null, nextAt = null, nextIsPour = false;
+    var nextTextOverride = null, hideNextCount = false;
     if (timer.done){
       paintRating();
+    } else if (isBloomFlow() && !timer.started){
+      var bloomStep = recipe.steps[0];
+      bmStepCount.textContent = t("readyBloomStep");
+      bmCurrent.textContent = bloomStep.name;
+      bmInstruction.textContent = t("prepBloom", { amt: bloomStep.amount });
+      bmScaleLabel.textContent = t("brewModeScaleFirst");
+      bmScale.innerHTML = cumulativeAt(0) + " <small>" + escapeHtml(t("brewModeGram")) + "</small>";
+      nextTextOverride = recipe.steps[1]
+        ? t("readyBloomNext", { name: recipe.steps[1].name,
+            amt: recipe.steps[1].amount, at: fmtTime(recipe.steps[1].at) })
+        : t("nextDrawdownGuide", { from: fmtTime(recipe.finishFrom),
+            to: fmtTime(recipe.finish) });
+      hideNextCount = true;
+    } else if (isBloomFlow() && timer.phase === "bloom"){
+      bmStepCount.textContent = t("bloomDoneStep", { total: total });
+      bmCurrent.textContent = t("bloomWaiting");
+      bmInstruction.textContent = t("bloomWaitHint",
+        { s: Math.max(0, Math.ceil(45 - elapsed)) });
+      bmScaleLabel.textContent = t("scaleNow");
+      bmScale.innerHTML = cumulativeAt(0) + " <small>" + escapeHtml(t("brewModeGram")) + "</small>";
+      nextStep = recipe.steps[1] || null;
+      nextAt = nextStep ? nextStep.at : recipe.finish;
+      nextIsPour = !!nextStep;
+      if (!nextStep) nextTextOverride = t("nextDrawdownGuide",
+        { from: fmtTime(recipe.finishFrom), to: fmtTime(recipe.finish) });
+    } else if (isBloomFlow() && timer.phase === "pour2" && recipe.steps[1]){
+      var step2 = recipe.steps[1];
+      bmStepCount.textContent = t("brewModePourOf", { n: 2, total: total });
+      bmCurrent.textContent = step2.name;
+      bmInstruction.textContent = t("pourNowHint", { amt: step2.amount });
+      bmScaleLabel.textContent = t("brewModeScaleReach");
+      bmScale.innerHTML = cumulativeAt(1) + " <small>" + escapeHtml(t("brewModeGram")) + "</small>";
+      if (recipe.steps[2]){
+        nextTextOverride = t("nextPourBeforeDry", { name: recipe.steps[2].name,
+          amt: recipe.steps[2].amount, at: fmtTime(recipe.steps[2].at) });
+        nextAt = recipe.steps[2].at;
+        nextIsPour = true;
+      } else {
+        nextTextOverride = t("nextDrawdownGuide",
+          { from: fmtTime(recipe.finishFrom), to: fmtTime(recipe.finish) });
+        nextAt = recipe.drawdownAt;
+      }
+    } else if (isBloomFlow() && timer.phase === "pour3" && recipe.steps[2]){
+      var step3 = recipe.steps[2];
+      bmStepCount.textContent = t("brewModePourOf", { n: 3, total: total });
+      bmCurrent.textContent = step3.name;
+      bmInstruction.textContent = t("pourBeforeDryHint", { amt: step3.amount });
+      bmScaleLabel.textContent = t("brewModeScaleReach");
+      bmScale.innerHTML = cumulativeAt(2) + " <small>" + escapeHtml(t("brewModeGram")) + "</small>";
+      nextTextOverride = t("nextDrawdownGuide",
+        { from: fmtTime(recipe.finishFrom), to: fmtTime(recipe.finish) });
+      nextAt = recipe.drawdownAt;
+    } else if (isBloomFlow()){
+      bmStepCount.textContent = t("brewModeDrawdownStep");
+      bmCurrent.textContent = t("brewModeDrawdown");
+      bmInstruction.textContent = t("drawdownHint",
+          { to: fmtTime(recipe.finish) }) +
+        (recipe.ice > 0 ? " — " + t("finishIce") : "");
+      bmScaleLabel.textContent = t("brewModeScaleFinal");
+      bmScale.innerHTML = cumulativeAt(total - 1) + " <small>" + escapeHtml(t("brewModeGram")) + "</small>";
+      nextTextOverride = t("drawdownGuide",
+        { from: fmtTime(recipe.finishFrom), to: fmtTime(recipe.finish) });
+      nextAt = recipe.finish;
     } else if (idx < 0){
       var first = recipe.steps[0];
       bmStepCount.textContent = t("brewModeReadyStep", { total: total });
@@ -1894,7 +2498,7 @@
         ? t("brewModePourSoon", { s: Math.max(0, Math.ceil(first.at - elapsed)) })
         : t("timerReady");
       bmScaleLabel.textContent = t("brewModeScaleFirst");
-      bmScale.innerHTML = cumulativeAt(0) + " <small>" + escapeHtml(t("ml")) + "</small>";
+      bmScale.innerHTML = cumulativeAt(0) + " <small>" + escapeHtml(t("brewModeGram")) + "</small>";
       nextStep = first; nextAt = first.at; nextIsPour = true;
     } else if (idx < total - 1 || !timer.started){
       var step = recipe.steps[idx];
@@ -1903,7 +2507,7 @@
       bmInstruction.textContent = t("brewModePourNow", { amt: step.amount }) +
         (step.hint ? " — " + step.hint : "");
       bmScaleLabel.textContent = t("brewModeScaleReach");
-      bmScale.innerHTML = cumulativeAt(idx) + " <small>" + escapeHtml(t("ml")) + "</small>";
+      bmScale.innerHTML = cumulativeAt(idx) + " <small>" + escapeHtml(t("brewModeGram")) + "</small>";
       nextStep = recipe.steps[idx + 1] || null;
       nextAt = nextStep ? nextStep.at : recipe.finish;
       nextIsPour = !!nextStep;
@@ -1913,23 +2517,26 @@
       bmInstruction.textContent = t("brewModeDrawdown") +
         (recipe.ice > 0 ? " — " + t("finishIce") : "");
       bmScaleLabel.textContent = t("brewModeScaleFinal");
-      bmScale.innerHTML = cumulativeAt(total - 1) + " <small>" + escapeHtml(t("ml")) + "</small>";
+      bmScale.innerHTML = cumulativeAt(total - 1) + " <small>" + escapeHtml(t("brewModeGram")) + "</small>";
       nextAt = recipe.finish;
     }
 
     if (!timer.done){
-      var secondsLeft = Math.max(0, Math.ceil(nextAt - elapsed));
-      bmNextText.textContent = nextIsPour
+      var secondsLeft = nextAt == null ? 0
+        : Math.max(0, Math.ceil(nextAt - elapsed));
+      bmNextText.textContent = nextTextOverride != null ? nextTextOverride
+        : nextIsPour
         ? t("brewModeNextPour", { name: nextStep.name, amt: nextStep.amount,
                                   at: fmtTime(nextStep.at) })
         : recipe.finishFrom && recipe.finishFrom < recipe.finish
           ? t("brewModeNextFinishRange", { from: fmtTime(recipe.finishFrom),
                                            to: fmtTime(recipe.finish) })
           : t("brewModeNextFinish", { at: fmtTime(recipe.finish) });
-      bmNextCount.hidden = !timer.started;
+      bmNextCount.hidden = !timer.started || hideNextCount;
       bmNextSeconds.textContent = secondsLeft;
       bmNext.classList.toggle("soon",
-        timer.running && nextIsPour && secondsLeft <= 5);
+        timer.running && secondsLeft <= 5 && secondsLeft > 0 &&
+        (nextIsPour || isBloomFlow()));
     }
 
     buildBrewMarkers();
@@ -1938,17 +2545,30 @@
     bmProgress.setAttribute("aria-valuemax", recipe.finish);
     bmProgress.setAttribute("aria-valuenow", Math.floor(Math.min(elapsed, recipe.finish)));
     bmProgress.setAttribute("aria-valuetext", fmtTime(elapsed) + " / " + finishLabel());
-    Array.prototype.forEach.call(bmMarkers.children, function(marker, i){
-      var isFinish = i === total;
-      marker.classList.toggle("current",
-        !timer.done && timer.started &&
-        (isFinish ? idx === total - 1 : i === Math.max(idx, 0)));
-      marker.classList.toggle("done",
-        timer.done || (timer.started && !isFinish && i < idx));
+    paintBrewRing(elapsed);
+    syncBrewRingMotion();
+    Array.prototype.forEach.call(bmMarkers.children, function(marker){
+      var kind = marker.dataset.kind;
+      var index = Number(marker.dataset.index);
+      var current = false, done = timer.done;
+      if (!timer.done && timer.started){
+        if (isBloomFlow()){
+          current = kind === "step" ? index === idx
+            : kind === "drawdown" && timer.phase === "drawdown";
+          done = kind === "step" && index < idx;
+        } else {
+          current = kind === "finish" ? idx === total - 1
+            : index === Math.max(idx, 0);
+          done = kind !== "finish" && index < idx;
+        }
+      }
+      marker.classList.toggle("current", current);
+      marker.classList.toggle("done", done);
     });
 
     if (brewModeOpen && timer.started){
-      var announceKey = timer.done ? "done" : String(idx);
+      var announceKey = timer.done ? "done"
+        : isBloomFlow() ? "phase:" + timer.phase : String(idx);
       if (announceKey !== bmLastAnnounced){
         bmLastAnnounced = announceKey;
         bmLive.textContent = statusEl.textContent +
@@ -1967,6 +2587,12 @@
       ? beanRecipeSummary(snapshot) : "";
     bmRatingSummary.textContent = bean
       ? bean.name + (summary ? " • " + summary : "") : summary;
+    var ratingTotal = $("bm-rating-total");
+    if (ratingTotal){
+      ratingTotal.hidden = timer.totalTime == null;
+      ratingTotal.textContent = timer.totalTime == null ? ""
+        : t("totalTimeDone", { time: fmtTime(timer.totalTime) });
+    }
     document.querySelectorAll("[data-rating-taste]").forEach(function(btn){
       btn.setAttribute("aria-pressed",
         btn.dataset.ratingTaste === brewRating.taste ? "true" : "false");
@@ -1982,6 +2608,7 @@
     if (ratingSaving) return;
     brewRating.taste = taste;
     paintRating();
+    saveBrewState();
     var bean = brewRating.beanId ? findBean(brewRating.beanId) : null;
     if (!bean) return;
     var snapshot = brewRating.recipe || currentRecipeSnapshot();
@@ -2001,6 +2628,7 @@
       ratingSaving = false;
       brewRating.savedBrewId = brew.id;
       paintRating();
+      saveBrewState();
     }).catch(function(){
       ratingSaving = false;
       if (existing) existing.taste = previousTaste;
@@ -2030,6 +2658,7 @@
     if (!brewModeOpen) return;
     brewModeEl.hidden = true;
     brewModeOpen = false;
+    syncBrewRingMotion();
     document.body.classList.remove("brew-mode-open");
     statusEl.setAttribute("aria-live", "polite");
     bmLastAnnounced = null;
@@ -2042,7 +2671,9 @@
   }
   $("brew-mode-open").addEventListener("click", function(){ openBrewMode(this); });
   $("bm-minimize").addEventListener("click", function(){ closeBrewMode(true); });
-  bmPauseBtn.addEventListener("click", function(){ startBtn.click(); });
+  bmPauseBtn.addEventListener("click", function(){
+    if (isFreshStart()) openPrep(this); else toggleTimer();
+  });
   bmEndBtn.addEventListener("click", function(){
     closeBrewMode(false);
     resetTimer();
@@ -2050,10 +2681,9 @@
     startBtn.focus();
   });
   $("bm-again").addEventListener("click", function(){
-    var beanId = brewRating.beanId;
-    startBtn.click();
-    if (beanId) brewRating.beanId = beanId;
-    if (recipe) paintTimer();
+    pendingAgainBeanId = brewRating.beanId;
+    if (isFreshStart()) openPrep(this);
+    else toggleTimer();
   });
   $("bm-close-rating").addEventListener("click", function(){ closeBrewMode(true); });
   document.querySelectorAll("[data-rating-taste]").forEach(function(btn){
@@ -2078,44 +2708,77 @@
     }
   });
 
+  function finishBrew(){
+    /* automatic end: exactly the finish time (3:00 for the auto
+       recipe), even if the tab woke up a little late */
+    timer.elapsed = recipe.finish;
+    timer.totalTime = timer.elapsed;
+    timer.running = false;
+    timer.done = true;
+    timer.phase = null;
+    clearTimeout(timer.raf);
+    startBtn.textContent = t("restart");
+    releaseWakeLock();
+    playBeep("finish");
+    flashBrew("finish");
+    brewRating.recipe = currentRecipeSnapshot();
+    paintTimer();
+    saveBrewState();
+    /* Bring the quick taste rating up, even if brew mode was
+       minimized — unless another dialog is in the way. */
+    if (!document.querySelector("dialog[open]")) openBrewMode(startBtn);
+  }
   function tick(){
     if (!timer.running) return;
     clearTimeout(timer.raf);
     timer.elapsed = (Date.now() - timer.startAt)/1000;
     var idx = stepIndexAt(timer.elapsed);
-    /* Soft warning 5 seconds before each pour, clearer double tone
-       at pour time below. Crossing-based, so pausing/resuming or
-       returning to the tab never replays a warning out of turn. */
+    var prev = timer.prevElapsed;
+    /* Soft warning 5 seconds before each timed pour (0:45 and
+       about 1:30 in the auto recipe), clearer tone at pour time
+       below. Crossing-based, so pausing/resuming or returning to
+       the tab never replays a cue out of turn. */
     var warnIdx = idx + 1;
     if (warnIdx < recipe.steps.length){
       var warnStep = recipe.steps[warnIdx];
       if (warnStep.at > 6 && !timer.warned[warnIdx] &&
-          timer.prevElapsed < warnStep.at - 5 &&
+          prev < warnStep.at - 5 &&
           timer.elapsed >= warnStep.at - 5 && timer.elapsed < warnStep.at){
         timer.warned[warnIdx] = true;
         playBeep("warn");
       }
     }
-    timer.prevElapsed = timer.elapsed;
+    /* Gentle cues at the automatic transitions that are not pours:
+       drawdown begins (2:00) and the usual finish window opens
+       (2:45). The finish itself (3:00) gets the finish tone. */
+    if (isBloomFlow() && timer.elapsed < recipe.finish){
+      if (prev < recipe.drawdownAt && timer.elapsed >= recipe.drawdownAt){
+        playBeep("warn");
+        flashBrew("step");
+      } else if (recipe.finishFrom &&
+                 prev < recipe.finishFrom &&
+                 timer.elapsed >= recipe.finishFrom){
+        playBeep("warn");
+        flashBrew("step");
+      }
+    }
     if (timer.elapsed < recipe.finish && idx !== timer.lastStep && idx >= 0){
-      if (timer.lastStep >= 0 || timer.elapsed > 1) playBeep("step");
+      if (timer.lastStep >= 0 || timer.elapsed > 1){
+        playBeep("step");
+        flashBrew("step");
+      }
       timer.lastStep = idx;
     }
+    timer.prevElapsed = timer.elapsed;
     if (timer.elapsed >= recipe.finish){
-      timer.elapsed = recipe.finish;
-      timer.running = false;
-      timer.done = true;
-      startBtn.textContent = t("restart");
-      releaseWakeLock();
-      playBeep("finish");
-      brewRating.recipe = currentRecipeSnapshot();
-      paintTimer();
-      /* Bring the quick taste rating up, even if brew mode was
-         minimized — unless another dialog is in the way. */
-      if (!document.querySelector("dialog[open]")) openBrewMode(startBtn);
+      finishBrew();
       return;
     }
     paintTimer();
+    if (Math.floor(timer.elapsed) !== lastBrewSaveSecond){
+      lastBrewSaveSecond = Math.floor(timer.elapsed);
+      saveBrewState();
+    }
     timer.raf = setTimeout(tick, 200);
   }
 
@@ -2124,29 +2787,45 @@
     releaseWakeLock();
     timer.running = false; timer.started = false; timer.elapsed = 0; timer.lastStep = -1; timer.done = false;
     timer.warned = {}; timer.prevElapsed = 0;
+    timer.phase = null; timer.totalTime = null;
+    restoredBrew = false;
+    lastBrewSaveSecond = -1;
+    clearSavedBrew();
     startBtn.textContent = t("start");
     resetBtn.disabled = true;
     if (recipe) paintTimer();
   }
 
-  startBtn.addEventListener("click", function(){
+  function isFreshStart(){
+    return !timer.running && (timer.done || (!timer.started && timer.elapsed === 0));
+  }
+  function toggleTimer(){
     if (timer.done){ resetTimer(); }
     if (timer.running){
-      timer.elapsed = Math.min(recipe.finish, (Date.now() - timer.startAt) / 1000);
+      timer.elapsed = Math.min(recipe.finish,
+        (Date.now() - timer.startAt) / 1000);
       timer.prevElapsed = timer.elapsed;
       timer.running = false;
       clearTimeout(timer.raf);
       releaseWakeLock();
       startBtn.textContent = t("resume");
       paintTimer();
+      saveBrewState();
     } else {
       /* Play a real tone inside this tap so iOS unlocks audio for the
          step and finish beeps; on resume, unlock silently instead. */
       var fresh = timer.elapsed === 0;
       if (fresh){
         timer.warned = {};
+        timer.totalTime = null;
+        /* Bloom was poured before this tap: start the 45s count. */
+        timer.phase = isBloomFlow() ? "bloom" : null;
+        timer.lastStep = isBloomFlow() ? 0 : -1;
         timer.prevElapsed = 0;
+        restoredBrew = false;
         resetBrewRating(true);
+        if (pendingAgainBeanId) brewRating.beanId = pendingAgainBeanId;
+        pendingAgainBeanId = null;
       } else {
         timer.prevElapsed = timer.elapsed;
       }
@@ -2162,10 +2841,100 @@
       resetBtn.disabled = false;
       requestWakeLock();
       paintTimer();
+      saveBrewState();
       timer.raf = setTimeout(tick, 200);
       /* Starting a brew opens the full-screen brew mode; resuming a
          minimized brew stays where the user left it. */
       if (fresh) openBrewMode(startBtn);
+    }
+  }
+  startBtn.addEventListener("click", function(){
+    if (isFreshStart()) openPrep(this);
+    else toggleTimer();
+  });
+
+  /* ---------- quick prep checklist ----------
+     Before a fresh brew only: rinse the filter, ice in the server
+     (iced only, with the amount), tare the scale. Every item is a
+     big one-thumb toggle, and both start buttons work without
+     ticking anything — the list never blocks the brew. */
+  var prepEl = $("prep-checklist"), prepOpener = null;
+  function paintPrep(){
+    if (!recipe) return;
+    var iceItem = $("prep-ice");
+    iceItem.hidden = recipe.ice <= 0;
+    $("prep-ice-label").textContent = t("prepIce", { ice: recipe.ice });
+    var bloomBox = $("prep-bloom");
+    if (bloomBox){
+      bloomBox.hidden = !recipe.bloomFlow;
+      $("prep-bloom-label").textContent = recipe.bloomFlow
+        ? t("prepBloom", { amt: recipe.steps[0].amount }) : "";
+    }
+    $("prep-start").textContent = recipe.bloomFlow
+      ? t("prepBloomStart") : t("prepStart");
+    /* No skipping past the bloom: the start tap means it is poured. */
+    $("prep-skip").hidden = !!recipe.bloomFlow;
+  }
+  function openPrep(opener){
+    prepOpener = opener || document.activeElement;
+    paintPrep();
+    prepEl.querySelectorAll(".prep-item").forEach(function(item){
+      item.setAttribute("aria-pressed", "false");
+    });
+    prepEl.hidden = false;
+    document.body.classList.add("prep-open");
+    try { $("prep-title").focus({ preventScroll: true }); }
+    catch(e){ $("prep-title").focus(); }
+  }
+  function closePrep(restoreFocus){
+    if (prepEl.hidden) return;
+    prepEl.hidden = true;
+    document.body.classList.remove("prep-open");
+    if (restoreFocus && prepOpener && document.contains(prepOpener)){
+      try { prepOpener.focus({ preventScroll: true }); }
+      catch(e){ prepOpener.focus(); }
+    }
+    prepOpener = null;
+  }
+  function confirmPrep(){
+    closePrep(false);
+    toggleTimer();
+  }
+  prepEl.querySelectorAll(".prep-item").forEach(function(item){
+    item.addEventListener("click", function(){
+      item.setAttribute("aria-pressed",
+        item.getAttribute("aria-pressed") === "true" ? "false" : "true");
+    });
+  });
+  $("prep-start").addEventListener("click", confirmPrep);
+  $("prep-skip").addEventListener("click", confirmPrep);
+  $("prep-cancel").addEventListener("click", function(){
+    pendingAgainBeanId = null;
+    closePrep(true);
+  });
+  prepEl.addEventListener("click", function(event){
+    if (event.target === prepEl){
+      pendingAgainBeanId = null;
+      closePrep(true);
+    }
+  });
+  prepEl.addEventListener("keydown", function(event){
+    if (event.key === "Escape"){
+      event.preventDefault();
+      pendingAgainBeanId = null;
+      closePrep(true);
+      return;
+    }
+    if (event.key !== "Tab") return;
+    var focusable = Array.prototype.filter.call(
+      prepEl.querySelectorAll("button:not([hidden])"),
+      function(el){ return el.getClientRects().length > 0; });
+    if (!focusable.length) return;
+    var first = focusable[0], last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first){
+      event.preventDefault(); last.focus();
+    } else if (!event.shiftKey && document.activeElement === last){
+      event.preventDefault(); first.focus();
     }
   });
   resetBtn.addEventListener("click", function(){
@@ -2194,10 +2963,21 @@
     if (recipe.custom && recipe.temp) lines.push(t("copyTemp", { temp: recipe.temp }));
     recipe.steps.forEach(function(step){
       cumulative += step.amount;
-      lines.push(t("copyStep", { at: fmtTime(step.at), name: step.name,
-                                 amt: step.amount, cum: cumulative }));
+      if (recipe.bloomFlow && step.prePour){
+        lines.push(t("copyBloom", { name: step.name,
+                                    amt: step.amount, cum: cumulative }));
+      } else if (recipe.bloomFlow && step.guide){
+        lines.push(t("copyPourBeforeDry", { at: fmtTime(step.at),
+          name: step.name, amt: step.amount, cum: cumulative }));
+      } else {
+        lines.push(t("copyStep", { at: fmtTime(step.at), name: step.name,
+                                   amt: step.amount, cum: cumulative }));
+      }
     });
-    lines.push(recipe.finishFrom && recipe.finishFrom < recipe.finish
+    lines.push(recipe.bloomFlow && recipe.finishFrom
+      ? t("copyFinishAuto", { from: fmtTime(recipe.finishFrom),
+                                to: fmtTime(recipe.finish) })
+      : recipe.finishFrom && recipe.finishFrom < recipe.finish
       ? t("copyFinishRange", { from: fmtTime(recipe.finishFrom),
                                to: fmtTime(recipe.finish) })
       : t("copyFinish", { at: fmtTime(recipe.finish) }));
@@ -3033,6 +3813,7 @@
       try {
         localStorage.removeItem("rashfa-v1");
         localStorage.removeItem("rashfa-beans-v1");
+        localStorage.removeItem("rashfa-brew-v1");
         localStorage.removeItem("rashfa-install-dismissed");
       } catch(e){}
       if (deviceLang() !== lang) applyLanguage(deviceLang());
@@ -4420,6 +5201,7 @@
     updateBrewContext();
     paintInstall();
     if (typeof paintOnboard === "function") paintOnboard();
+    if (typeof paintPrep === "function") paintPrep();
     if (typeof paintRating === "function") paintRating();
     document.querySelectorAll(".ocr-badge.auto").forEach(function(badge){
       badge.textContent = t("ocrAutoBadge");
@@ -4597,6 +5379,9 @@
   }, { passive: true });
 
   document.getElementById("footer-year").textContent = new Date().getFullYear();
+  // A brew left running/paused/finished on this device takes over the
+  // recipe state, so the restored timer matches its own pours.
+  prepareRestoredBrew();
   // Restore last settings saved on this device.
   gramsInput.value = state.grams;
   gramsRange.value = Math.max(10, Math.min(50, state.grams));
@@ -4625,10 +5410,12 @@
   // the app hidden until now so nothing flashes underneath).
   document.documentElement.classList.remove("onboard-pending");
   if (!onboarded) openOnboarding();
+  activateRestoredBrew();
   loadBeans().then(function(){
     if (state.activeBeanId && findBean(state.activeBeanId)) selectedBeanId = state.activeBeanId;
     renderBeans();
     paintCup();
     updateBrewContext();
+    if (timer.started || timer.done) paintTimer();
   });
 })();

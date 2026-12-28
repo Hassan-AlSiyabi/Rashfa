@@ -2024,6 +2024,459 @@
     .onboard-dot::before{transition:none}
   }
 
+  /* ---------- phase 1: glanceable brew core ----------
+     The scale target is the biggest number on the brew screen; the
+     clock supports it. Controls sit in a sticky bottom bar within
+     one thumb's reach. Warm palette only, solid accent behind the
+     primary label so its contrast stays above 4.5:1 in both themes. */
+  .brew-mode-main{gap:4px}
+  .brew-mode-scale{order:0;margin-top:10px;padding:16px 18px 18px}
+  .brew-mode-scale-label{font-size:19px;color:var(--accent-strong)}
+  .brew-mode-scale-value{
+    font-size:clamp(84px,min(26vw,20vh),132px);line-height:1.02;
+  }
+  .brew-mode-clock-row{
+    display:flex;align-items:baseline;justify-content:center;gap:10px;
+    margin-top:12px;
+  }
+  .brew-mode-clock{font-size:clamp(42px,min(12vw,9vh),60px)}
+  .brew-mode-of{margin-top:0;font-size:16px}
+  .brew-mode-current{font-size:clamp(28px,min(8vw,6.5vh),40px);margin-top:6px}
+  .brew-mode-restored{
+    align-self:center;margin-top:8px;padding:6px 16px;border-radius:99px;
+    background:var(--accent-soft);color:var(--accent-strong);
+    font-weight:700;font-size:15px;
+  }
+  .brew-mode-restored[hidden]{display:none}
+  .brew-mode-actions{
+    position:sticky;z-index:7;
+    bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    padding:10px;border:1px solid color-mix(in srgb,var(--accent) 28%,var(--line));
+    border-radius:24px;
+    background:color-mix(in srgb,var(--surface) 92%,transparent);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    box-shadow:var(--shadow-sm);
+  }
+  .brew-mode-actions .btn{min-height:64px;font-size:18px;padding:10px 12px}
+  .brew-mode-actions .btn.primary{background:var(--accent)}
+  /* pour / finish flash: seen even with sound off, never blocks touch */
+  .brew-mode-flash{
+    position:fixed;inset:0;z-index:8;pointer-events:none;opacity:0;
+    box-shadow:inset 0 0 0 6px var(--accent),
+      inset 0 0 90px color-mix(in srgb,var(--accent) 55%,transparent);
+    background:color-mix(in srgb,var(--accent-soft) 45%,transparent);
+  }
+  .brew-mode-flash.flash-on{animation:brewFlash .9s ease-out both}
+  .brew-mode-flash.flash-finish{
+    box-shadow:inset 0 0 0 8px var(--good),
+      inset 0 0 110px color-mix(in srgb,var(--good) 50%,transparent);
+    background:color-mix(in srgb,var(--good) 18%,transparent);
+  }
+  .brew-mode-flash.flash-finish.flash-on{animation-duration:1.6s}
+  @keyframes brewFlash{
+    0%{opacity:0}18%{opacity:1}100%{opacity:0}
+  }
+  .brew-bar.flash-on{background:var(--accent-soft)}
+  @media (prefers-reduced-motion:reduce){
+    .brew-mode-flash.flash-on{animation:none;opacity:.55}
+  }
+  /* quick prep checklist before a fresh brew; always skippable */
+  .prep-checklist{
+    position:fixed;inset:0;z-index:96;display:flex;
+    align-items:flex-end;justify-content:center;
+    padding:calc(14px + env(safe-area-inset-top,0px)) 14px
+      calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:color-mix(in srgb,var(--bg) 72%,transparent);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    color:var(--ink);
+  }
+  .prep-checklist[hidden]{display:none!important}
+  body.prep-open{overflow:hidden}
+  .prep-panel{
+    width:min(560px,100%);max-height:100%;overflow-y:auto;
+    background:linear-gradient(170deg,var(--surface),
+      color-mix(in srgb,var(--accent-soft) 34%,var(--surface)));
+    border:1px solid color-mix(in srgb,var(--accent) 32%,var(--line));
+    border-radius:28px;box-shadow:var(--shadow);padding:22px;
+  }
+  .prep-panel h2{margin:0;font-size:26px;line-height:1.35}
+  .prep-sub{margin:6px 0 0;color:var(--muted);font-weight:600;line-height:1.7}
+  .prep-items{display:grid;gap:10px;margin-top:18px}
+  .prep-item{
+    display:flex;align-items:center;gap:12px;width:100%;text-align:start;
+    min-height:64px;padding:12px 16px;border-radius:18px;cursor:pointer;
+    border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+    font-size:17.5px;font-weight:700;line-height:1.5;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .prep-item .prep-check{
+    width:32px;height:32px;flex:0 0 auto;border-radius:50%;
+    display:grid;place-items:center;
+    border:2px solid color-mix(in srgb,var(--accent) 55%,var(--line));
+    color:transparent;background:var(--surface-2);
+  }
+  .prep-item .prep-check svg{width:18px;height:18px}
+  .prep-item[aria-pressed="true"]{
+    border-color:var(--accent);background:var(--accent-soft);color:var(--accent-strong);
+  }
+  .prep-item[aria-pressed="true"] .prep-check{
+    background:var(--accent);border-color:var(--accent);color:var(--on-accent);
+  }
+  .prep-item[hidden]{display:none}
+  .prep-actions{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+  .prep-actions .btn{min-height:64px;font-size:17.5px;border-radius:18px;padding:10px 18px}
+  .prep-actions .btn.primary{flex:1.5;background:var(--accent)}
+  .prep-actions .btn:not(.primary){flex:1}
+  .prep-cancel{
+    display:block;margin:8px auto 0;min-height:48px;padding:8px 18px;
+    border:0;background:transparent;color:var(--muted);
+    font-weight:700;font-size:15.5px;border-radius:99px;
+  }
+  .prep-checklist button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  @media (max-width:560px){
+    .brew-mode-actions{gap:8px;padding:8px}
+    .brew-mode-actions .btn{font-size:16.5px;padding-inline:8px}
+    .prep-panel{padding:20px 18px;border-radius:24px}
+    .prep-actions .btn{flex:1 1 100%}
+  }
+
+  /* ---------- icon-first brew controls + header menu ----------
+     Minimize/expand are icon-only circles tucked into a corner —
+     minimize at the inline-end corner of the brew top bar, expand
+     at the inline-end corner of the minimized bar, away from its
+     clock (aria-label carries the words). The bottom brew actions
+     are just two: gold pause/resume (widest) and soft clay-red
+     stop, each a big glyph over a small label so a wet thumb reads
+     shape + colour first. Every label/icon pair clears 4.5:1 in
+     both themes, and every target is at least 48px. */
+  :root{
+    --brew-pause-bg:linear-gradient(155deg,#eda85c,#dd943d);
+    --brew-pause-ink:#3a2210;
+    --brew-quiet-bg:#f2e7d7; --brew-quiet-ink:#7f400e;
+    --brew-quiet-line:color-mix(in srgb,var(--accent) 38%,var(--line));
+    --brew-stop-bg:#f6ddd2; --brew-stop-ink:#7c2d1b;
+    --brew-stop-line:#d99a82;
+  }
+  :root[data-theme="dark"]{
+    --brew-quiet-bg:#4c3624; --brew-quiet-ink:#f0c98a;
+    --brew-stop-bg:#5a2e22; --brew-stop-ink:#ffd9c9;
+    --brew-stop-line:#a85f47;
+  }
+  /* hamburger: bare lines sized to sit with the wordmark (30px
+     desktop / 26px phone), inside the same 48px touch target */
+  .menu-button svg{width:35px;height:35px}
+  @media (max-width:560px){
+    .menu-button{margin-inline-start:-12px}
+    .menu-button svg{width:32px;height:32px}
+  }
+  /* icon-only corner circles: minimize (brew top bar) and expand
+     (minimized bar). 48px touch target, small 22px glyph. The top
+     bar's inline-end padding shrinks so the circle sits snug in
+     its corner; logical properties flip the corner with language. */
+  .brew-mode-top{padding-inline:16px 6px}
+  .brew-mode-minimize,.brew-bar-expand{
+    width:48px;height:48px;min-width:48px;min-height:48px;padding:0;
+    border-radius:50%;justify-content:center;flex:0 0 auto;
+    border:1px solid var(--brew-quiet-line);
+    background:linear-gradient(165deg,var(--accent-soft),
+      color-mix(in srgb,var(--accent-soft) 45%,var(--surface)));
+    color:var(--brew-quiet-ink);
+    box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 16%,transparent);
+  }
+  .brew-mode-minimize svg,.brew-bar-expand svg{width:22px;height:22px;flex:0 0 auto}
+  .brew-mode-minimize:hover,.brew-bar-expand:hover{
+    border-color:var(--accent);color:var(--brew-quiet-ink)}
+  .brew-mode-minimize:active,.brew-bar-expand:active{transform:scale(.94)}
+  @media (prefers-reduced-motion:reduce){
+    .brew-mode-minimize:active,.brew-bar-expand:active{transform:none}
+  }
+  /* bottom brew actions: glyph over a small label */
+  .brew-action{
+    flex-direction:column;gap:3px;border-radius:20px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .brew-action .brew-action-icon{display:grid;place-items:center;line-height:0}
+  .brew-action .brew-action-icon svg{width:27px;height:27px}
+  .brew-action .brew-action-label{
+    font-size:13.5px;font-weight:700;line-height:1.35;white-space:nowrap}
+  .brew-action .icon-play{display:none}
+  .brew-action[data-state="paused"] .icon-play,
+  .brew-action[data-state="ready"] .icon-play{display:block}
+  .brew-action[data-state="paused"] .icon-pause,
+  .brew-action[data-state="ready"] .icon-pause{display:none}
+  .brew-mode-actions{gap:10px}
+  .brew-mode-actions .brew-action{flex:1;min-height:80px;padding:10px 8px}
+  .brew-mode-actions .brew-action-pause{flex:1.5}
+  .brew-action-pause{
+    background:var(--brew-pause-bg);border-color:transparent;
+    color:var(--brew-pause-ink);
+    box-shadow:0 12px 26px rgba(156,84,20,.32);
+  }
+  .brew-action-pause .brew-action-icon svg{width:32px;height:32px}
+  .brew-action-pause .brew-action-label{font-size:15px}
+  .brew-action-pause:hover:not(:disabled){color:var(--brew-pause-ink);border-color:transparent}
+  .brew-action-end{
+    background:var(--brew-stop-bg);border-color:var(--brew-stop-line);
+    color:var(--brew-stop-ink);
+  }
+  .brew-action-end:hover:not(:disabled){
+    border-color:var(--brew-stop-ink);color:var(--brew-stop-ink)}
+  /* the same actions, compact, in the minimized brew bar */
+  .brew-bar .brew-action{
+    min-height:60px;padding:7px 12px;border-radius:16px;gap:2px}
+  .brew-bar .brew-action-pause{min-width:84px}
+  .brew-bar .brew-action-end{min-width:66px}
+  .brew-bar .brew-action .brew-action-icon svg{width:23px;height:23px}
+  .brew-bar .brew-action .brew-action-label{font-size:12.5px}
+  @media (max-width:560px){
+    .brew-bar-expand{width:48px;height:48px;min-width:48px;min-height:48px;padding:0}
+    .brew-bar .brew-action{padding:6px 9px}
+    .brew-bar .brew-action-pause{min-width:76px}
+    .brew-bar .brew-action-end{min-width:60px}
+    .brew-mode-actions .brew-action{min-height:78px}
+    .brew-mode-actions .brew-action-label{font-size:13px}
+    .brew-mode-actions .brew-action-pause .brew-action-label{font-size:14.5px}
+  }
+
+  /* ---------- interactive timer ring ----------
+     A segmented gold ring around the brew clock: one arc per phase
+     (ready, each pour, drawdown), split by small gaps with a dot
+     marker at every pour moment. It fills smoothly with the timer,
+     a soft glowing head rides the tip, and the next pour's marker
+     grows (and gently pulses in the last 5 seconds). Purely visual:
+     pointer-events none, so it never blocks a tap or a scroll, and
+     the numbered progress track below stays the labelled readout. */
+  .brew-mode-dial{
+    position:relative;flex:0 0 auto;pointer-events:none;
+    width:clamp(158px,min(46vw,25vh),204px);aspect-ratio:1;
+    margin:14px auto 2px;
+  }
+  .brew-mode-ring{
+    position:absolute;inset:0;width:100%;height:100%;display:block;
+    overflow:visible;
+  }
+  .bm-ring-track{
+    fill:none;stroke-width:10;
+    stroke:color-mix(in srgb,var(--accent) 10%,var(--surface-2));
+  }
+  .bm-ring-seg-track{
+    fill:none;stroke-width:10;stroke-linecap:butt;
+    stroke:color-mix(in srgb,var(--accent) 24%,var(--surface-2));
+    transition:stroke .3s ease;
+  }
+  .bm-ring-seg-track.current{
+    stroke:color-mix(in srgb,var(--accent) 42%,var(--surface-2));
+  }
+  .bm-ring-seg-fill{
+    fill:none;stroke-width:10;stroke-linecap:butt;
+    stroke:url(#bm-ring-gradient);
+  }
+  .bm-ring-stop-a{stop-color:var(--gold)}
+  .bm-ring-stop-b{stop-color:var(--accent-strong)}
+  .bm-ring-marker{
+    fill:var(--surface);stroke:var(--accent);stroke-width:2;
+    transition:fill .25s ease;
+  }
+  .bm-ring-marker.passed{fill:var(--accent);stroke:var(--accent-strong)}
+  .bm-ring-marker.next{fill:var(--accent-soft)}
+  .bm-ring-marker.soon{
+    transform-box:fill-box;transform-origin:center;
+    animation:bmRingMarkerPulse 1s ease-in-out infinite;
+  }
+  @keyframes bmRingMarkerPulse{
+    0%,100%{transform:scale(1)}50%{transform:scale(1.35)}
+  }
+  #bm-ring-head{
+    opacity:0;transition:opacity .25s ease;
+    filter:drop-shadow(0 0 7px color-mix(in srgb,var(--accent) 65%,transparent));
+  }
+  .bm-ring-head-glow{fill:var(--accent);opacity:.28}
+  .bm-ring-head-dot{
+    fill:var(--accent-strong);stroke:var(--surface);stroke-width:2;
+  }
+  /* paused: the ring rests — dimmer fill, no glow */
+  .brew-mode-dial[data-state="paused"] .bm-ring-seg-fill{opacity:.55}
+  .brew-mode-dial[data-state="paused"] #bm-ring-head{filter:none}
+  .brew-mode-dial-center{
+    position:absolute;inset:0;padding:19%;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:1px;text-align:center;
+  }
+  .brew-mode-dial .brew-mode-clock{
+    font-size:clamp(40px,min(11vw,7vh),54px);line-height:1.05;
+  }
+  .brew-mode-dial .brew-mode-of{font-size:14.5px;line-height:1.4}
+  @media (prefers-reduced-motion:reduce){
+    .bm-ring-seg-track,.bm-ring-marker,#bm-ring-head{transition:none}
+    .bm-ring-marker.soon{animation:none}
+  }
+
+
+  /* ---------- brew screen rebalance: ring is the hero ----------
+     UI/UX Pro Max pass: one dominant visual (the stage-coloured
+     ring, ~80vw), the scale target demoted to a compact row under
+     it, and slimmer bottom actions that still clear a 48px touch
+     target. Each pour phase owns a warm stage colour; every stage
+     colour clears 4.5:1 on the surface in both themes (light
+     >=4.9:1, dark >=6.2:1), and stage is never carried by colour
+     alone — markers, the numbered track and the next-pour card
+     say the same thing in shape and words. */
+  :root{
+    --stage-1:#9c5414; --stage-2:#a63d1f; --stage-3:#8a3b4f;
+    --stage-4:#4f621f; --stage-5:#6d4a8f; --stage-6:#276f92;
+  }
+  :root[data-theme="dark"]{
+    --stage-1:#f0b45f; --stage-2:#f59a6b; --stage-3:#eda0b5;
+    --stage-4:#b5d97e; --stage-5:#cbb0ec; --stage-6:#8ac7e2;
+  }
+  .brew-mode{
+    --bm-stage:var(--stage-1);
+    padding-top:calc(10px + env(safe-area-inset-top,0px));
+    padding-bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  .brew-mode-inner{gap:10px}
+  .brew-mode-top{padding-block:6px;border-radius:18px}
+  .brew-mode-context{font-size:16px}
+  .brew-mode-context small{font-size:13px}
+  .brew-mode-main{gap:3px;padding-block:2px}
+  .brew-mode-step-count{font-size:15.5px;color:var(--bm-stage)}
+  .brew-mode-current{
+    font-size:clamp(25px,min(7vw,5.5vh),34px);margin-top:2px;line-height:1.25}
+  .brew-mode-instruction{font-size:16.5px;line-height:1.45}
+  /* the ring: clearly the biggest thing on screen */
+  .brew-mode-dial{
+    width:clamp(238px,min(80vw,38dvh),344px);
+    margin:8px auto 4px;
+  }
+  .brew-mode-dial::before{
+    content:"";position:absolute;inset:-7%;border-radius:50%;
+    pointer-events:none;
+    background:radial-gradient(circle,
+      color-mix(in srgb,var(--bm-stage) 20%,transparent) 0%,
+      color-mix(in srgb,var(--bm-stage) 8%,transparent) 55%,
+      transparent 72%);
+    transition:background .4s ease;
+  }
+  .brew-mode-dial[data-state="running"]::before{
+    animation:bmHaloPulse 2.6s ease-in-out infinite}
+  @keyframes bmHaloPulse{0%,100%{opacity:.75}50%{opacity:1}}
+  .bm-ring-track{stroke-width:11.5;
+    stroke:color-mix(in srgb,var(--accent) 8%,var(--surface-2))}
+  .s1{--seg:var(--stage-1)} .s2{--seg:var(--stage-2)}
+  .s3{--seg:var(--stage-3)} .s4{--seg:var(--stage-4)}
+  .s5{--seg:var(--stage-5)} .s6{--seg:var(--stage-6)}
+  .bm-ring-seg-track{stroke-width:11.5;
+    stroke:color-mix(in srgb,var(--seg,var(--accent)) 26%,var(--surface-2))}
+  .bm-ring-seg-track.current{
+    stroke:color-mix(in srgb,var(--seg,var(--accent)) 42%,var(--surface-2))}
+  .bm-ring-seg-fill{stroke-width:11.5;stroke-linecap:round;
+    stroke:var(--seg,var(--accent))}
+  .bm-ring-marker{fill:var(--surface);
+    stroke:var(--seg,var(--accent));stroke-width:2.5}
+  .bm-ring-marker.passed{fill:var(--seg,var(--accent));
+    stroke:var(--seg,var(--accent))}
+  .bm-ring-marker.next{
+    fill:color-mix(in srgb,var(--seg,var(--accent)) 28%,var(--surface))}
+  #bm-ring-head{
+    filter:drop-shadow(0 0 9px
+      color-mix(in srgb,var(--bm-stage) 75%,transparent))}
+  .bm-ring-head-glow{fill:var(--bm-stage);opacity:.35}
+  .bm-ring-head-dot{fill:var(--bm-stage);stroke:var(--surface);stroke-width:2.5}
+  .brew-mode-dial .brew-mode-clock{
+    font-size:clamp(52px,min(15vw,9vh),72px)}
+  .brew-mode-dial .brew-mode-of{font-size:15px}
+  /* scale target: one compact row, clear but no longer dominant */
+  .brew-mode-scale{
+    margin-top:6px;padding:9px 18px;border-radius:18px;
+    display:flex;align-items:baseline;justify-content:center;
+    flex-wrap:wrap;gap:4px 14px;
+    border:1.5px solid color-mix(in srgb,var(--bm-stage) 65%,var(--line));
+    background:color-mix(in srgb,var(--bm-stage) 7%,var(--surface));
+    transition:border-color .4s ease,background-color .4s ease;
+  }
+  .brew-mode-scale-label{font-size:16px;color:var(--muted)}
+  .brew-mode-scale-value{
+    font-size:clamp(40px,min(11vw,7vh),54px);line-height:1.1;
+    color:var(--bm-stage);transition:color .4s ease;
+  }
+  .brew-mode-paused{background:color-mix(in srgb,var(--bm-stage) 14%,var(--surface));
+    color:var(--bm-stage);margin-top:6px;font-size:15px}
+  /* next pour + numbered track: slimmer supporting rows */
+  .brew-mode-next{padding:9px 14px;min-height:56px;border-radius:16px;gap:10px}
+  .brew-mode-next.soon{border-color:var(--bm-stage);
+    background:color-mix(in srgb,var(--bm-stage) 10%,var(--surface))}
+  .brew-mode-next-text{font-size:16.5px;line-height:1.45}
+  .brew-mode-next-count{color:var(--bm-stage)}
+  .brew-mode-next-count b{font-size:28px}
+  .brew-mode-next-count span{font-size:12.5px}
+  .brew-mode-progress{padding:0 12px}
+  .brew-mode-track{height:8px}
+  .brew-mode-fill{background:var(--bm-stage);transition:width .3s linear,background-color .4s ease}
+  .brew-mode-marker{width:22px;height:22px;font-size:12px}
+  .brew-mode-marker.current{width:26px;height:26px;font-size:13.5px;
+    background:var(--bm-stage);border-color:var(--bm-stage)}
+  .brew-mode-marker-label{top:calc(100% + 7px);font-size:12px}
+  .brew-mode-progress-space{height:24px}
+  /* bottom actions: smaller and proportionate, touch stays >=48px */
+  .brew-mode-actions{gap:8px;padding:7px;border-radius:20px}
+  .brew-mode-actions .btn{min-height:56px;font-size:16.5px;padding:8px 12px}
+  .brew-mode-actions .brew-action{min-height:56px;padding:6px 8px;gap:1px;border-radius:15px}
+  .brew-mode-actions .brew-action-pause{flex:1.45}
+  .brew-action .brew-action-icon svg{width:21px;height:21px}
+  .brew-action-pause .brew-action-icon svg{width:24px;height:24px}
+  .brew-action .brew-action-label{font-size:12.5px}
+  .brew-action-pause .brew-action-label{font-size:14px}
+  /* minimized bar actions shrink to match */
+  .brew-bar .brew-action{min-height:52px;padding:5px 10px;border-radius:14px}
+  .brew-bar .brew-action .brew-action-icon svg{width:20px;height:20px}
+  .brew-bar .brew-action .brew-action-label{font-size:12px}
+  @media (max-width:560px){
+    .brew-mode-actions .brew-action{min-height:56px}
+    .brew-mode-actions .brew-action-label{font-size:12.5px}
+    .brew-mode-actions .brew-action-pause .brew-action-label{font-size:14px}
+    .brew-bar .brew-action-pause{min-width:70px}
+    .brew-bar .brew-action-end{min-width:56px}
+  }
+  /* short screens: protect the no-scroll balance */
+  @media (max-height:720px){
+    .brew-mode-dial{width:clamp(216px,min(76vw,34dvh),320px);margin-top:4px}
+    .brew-mode-current{font-size:clamp(23px,6.5vw,30px)}
+    .brew-mode-instruction{font-size:15.5px}
+    .brew-mode-scale{padding-block:7px}
+    .brew-mode-scale-value{font-size:clamp(36px,10vw,48px)}
+    .brew-mode-next{min-height:50px}
+    .brew-mode-marker-label{display:none}
+    .brew-mode-progress-space{height:12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .brew-mode-dial[data-state="running"]::before{animation:none}
+    .brew-mode-dial::before,.brew-mode-scale,.brew-mode-scale-value,
+    .brew-mode-fill{transition:none}
+  }
+
+  /* ---------- bloom-first flow: prep instruction ---------- */
+  .prep-bloom{
+    display:flex;gap:12px;align-items:flex-start;margin-top:14px;
+    padding:16px;border-radius:18px;
+    border:1.5px solid color-mix(in srgb,var(--accent) 55%,var(--line));
+    background:var(--accent-soft);color:var(--ink);
+  }
+  .prep-bloom[hidden]{display:none}
+  .prep-bloom svg{width:26px;height:26px;flex:0 0 auto;color:var(--accent-strong);margin-top:2px}
+  .prep-bloom p{margin:0;font-size:17px;font-weight:700;line-height:1.65}
+  .brew-action[hidden],.btn[hidden]{display:none!important}
+  .brew-mode-rating-total{
+    font-size:20px;font-weight:700;color:var(--accent-strong);
+    font-variant-numeric:tabular-nums;
+  }
+  .brew-mode-rating-total[hidden]{display:none}
+  /* edge marker labels (bloom at 0:00, finish at the guide end)
+     lean inward so they never clip at the track ends */
+  .brew-mode-marker:first-child .brew-mode-marker-label{transform:translateX(2%)}
+  .brew-mode-marker:last-child .brew-mode-marker-label{transform:translateX(84%)}
+  [dir="ltr"] .brew-mode-marker:first-child .brew-mode-marker-label{transform:translateX(-2%)}
+  [dir="ltr"] .brew-mode-marker:last-child .brew-mode-marker-label{transform:translateX(-84%)}
+
   /* ---------- touch safety ----------
      A closed overlay must never intercept taps or scrolling, even
      mid-transition or if a class/attribute is left behind: closed

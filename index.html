@@ -44,7 +44,7 @@
 <header class="site-header">
   <div class="header-inner">
     <button type="button" class="menu-button" id="menu-button" aria-label="فتح القائمة" data-i18n-aria="menuOpen" aria-expanded="false" aria-controls="app-drawer">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/></svg>
     </button>
     <div class="brand">
       <div class="brand-text">
@@ -768,47 +768,77 @@
   <div class="brew-bar-inner">
     <div class="brew-bar-clock" id="brew-bar-clock">0:00</div>
     <div class="brew-bar-next" id="brew-bar-next"></div>
+    <button type="button" class="btn brew-action brew-action-pause" id="brew-bar-pause" data-state="running" aria-label="إيقاف مؤقت">
+      <span class="brew-action-icon" aria-hidden="true">
+        <svg class="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M8 5v14M16 5v14"/></svg>
+        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M9 5.5v13l11-6.5z"/></svg>
+      </span>
+      <span class="brew-action-label">إيقاف مؤقت</span>
+    </button>
+    <button type="button" class="btn brew-action brew-action-end" id="brew-bar-stop" aria-label="إنهاء" data-i18n-aria="stopBrew">
+      <span class="brew-action-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"/></svg>
+      </span>
+      <span class="brew-action-label" data-i18n="stopBrew">إنهاء</span>
+    </button>
+    <!-- expand lives in the bar's corner (inline-end), away from the clock -->
     <button type="button" class="brew-bar-expand" id="brew-bar-expand"
             aria-label="تكبير شاشة التحضير والرجوع لوضع ملء الشاشة" data-i18n-aria="brewModeExpandAria">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg>
-      <span data-i18n="brewModeExpand">تكبير</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg>
     </button>
-    <button type="button" class="btn primary" id="brew-bar-pause">إيقاف مؤقت</button>
-    <button type="button" class="btn" id="brew-bar-stop" data-i18n="stopBrew">إنهاء</button>
   </div>
 </div>
 
 <!-- full-screen brew mode: clock, current pour, scale target, next pour -->
 <div class="brew-mode" id="brew-mode" role="dialog" aria-modal="true"
      aria-label="وضع التحضير" data-i18n-aria="brewModeTitle" hidden>
+  <div class="brew-mode-flash" id="bm-flash" aria-hidden="true"></div>
   <div class="brew-mode-inner">
     <div class="brew-mode-top">
       <div class="brew-mode-context" id="bm-context"></div>
       <button type="button" class="brew-mode-minimize" id="bm-minimize"
               aria-label="تصغير شاشة التحضير والرجوع للصفحة، المؤقت يكمل" data-i18n-aria="brewModeMinimizeAria">
-        <span class="bm-min-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6"/><path d="M20 10h-6V4"/><path d="m14 10 7-7"/><path d="m3 21 7-7"/></svg>
-        </span>
-        <span data-i18n="brewModeMinimize">تصغير</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6"/><path d="M20 10h-6V4"/><path d="m14 10 7-7"/><path d="m3 21 7-7"/></svg>
       </button>
     </div>
 
     <div class="brew-mode-main" id="bm-brew-view">
       <div class="brew-mode-step-count" id="bm-step-count"></div>
-      <div class="brew-mode-clock" id="bm-clock">0:00</div>
-      <div class="brew-mode-of" id="bm-of"></div>
       <div class="brew-mode-current" id="bm-current"></div>
       <div class="brew-mode-instruction" id="bm-instruction"></div>
-      <div class="brew-mode-paused" id="bm-paused" data-i18n="pause" hidden>إيقاف مؤقت</div>
+      <div class="brew-mode-dial" id="bm-dial" data-state="ready">
+        <svg class="brew-mode-ring" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="bm-ring-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" class="bm-ring-stop-a"></stop>
+              <stop offset="100%" class="bm-ring-stop-b"></stop>
+            </linearGradient>
+          </defs>
+          <circle class="bm-ring-track" cx="100" cy="100" r="88"></circle>
+          <g id="bm-ring-segments"></g>
+          <g id="bm-ring-markers"></g>
+          <g id="bm-ring-head">
+            <circle class="bm-ring-head-glow" id="bm-ring-head-glow" cx="100" cy="12" r="13"></circle>
+            <circle class="bm-ring-head-dot" id="bm-ring-head-dot" cx="100" cy="12" r="6.5"></circle>
+          </g>
+        </svg>
+        <div class="brew-mode-dial-center">
+          <div class="brew-mode-clock" id="bm-clock">0:00</div>
+          <div class="brew-mode-of" id="bm-of"></div>
+        </div>
+      </div>
       <div class="brew-mode-scale">
         <div class="brew-mode-scale-label" id="bm-scale-label"></div>
         <div class="brew-mode-scale-value" id="bm-scale"></div>
       </div>
+      <div class="brew-mode-paused" id="bm-paused" data-i18n="pause" hidden>إيقاف مؤقت</div>
+      <div class="brew-mode-restored" id="bm-restored" data-i18n="brewRestored" hidden>رجعنا مؤقتك من آخر مرة</div>
     </div>
 
     <div class="brew-mode-rating" id="bm-rating-view" hidden>
       <h2 id="bm-rating-title" tabindex="-1" data-i18n="timerDone">خلصت! قهوتك جاهزة</h2>
       <div class="brew-mode-rating-summary" id="bm-rating-summary"></div>
+      <div class="brew-mode-rating-total" id="bm-rating-total" hidden></div>
       <div class="brew-mode-rating-ask" data-i18n="ratingAsk">كيف الطعم؟</div>
       <div class="brew-mode-tastes" role="group" aria-label="كيف الطعم؟" data-i18n-aria="ratingAsk">
         <button type="button" data-rating-taste="sour" aria-pressed="false" data-i18n="tasteSour">حامض</button>
@@ -840,14 +870,57 @@
     </div>
 
     <div class="brew-mode-actions" id="bm-brew-actions">
-      <button type="button" class="btn primary" id="bm-pause">إيقاف مؤقت</button>
-      <button type="button" class="btn" id="bm-end" data-i18n="stopBrew">إنهاء</button>
+      <button type="button" class="btn brew-action brew-action-pause" id="bm-pause" data-state="running" aria-label="إيقاف مؤقت">
+        <span class="brew-action-icon" aria-hidden="true">
+          <svg class="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M8 5v14M16 5v14"/></svg>
+          <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M9 5.5v13l11-6.5z"/></svg>
+        </span>
+        <span class="brew-action-label">إيقاف مؤقت</span>
+      </button>
+      <button type="button" class="btn brew-action brew-action-end" id="bm-end" aria-label="إنهاء" data-i18n-aria="stopBrew">
+        <span class="brew-action-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"/></svg>
+        </span>
+        <span class="brew-action-label" data-i18n="stopBrew">إنهاء</span>
+      </button>
     </div>
     <div class="brew-mode-actions" id="bm-rating-actions" hidden>
       <button type="button" class="btn primary" id="bm-again" data-i18n="ratingAgain">حضّر مرة ثانية</button>
       <button type="button" class="btn" id="bm-close-rating" data-i18n="close">إغلاق</button>
     </div>
     <div class="brew-mode-live" id="bm-live" aria-live="polite"></div>
+  </div>
+</div>
+
+<!-- quick prep checklist: shown before a fresh brew, always skippable -->
+<div class="prep-checklist" id="prep-checklist" role="dialog" aria-modal="true"
+     aria-labelledby="prep-title" hidden>
+  <div class="prep-panel">
+    <h2 id="prep-title" tabindex="-1" data-i18n="prepTitle">قبل ما تبدأ</h2>
+    <p class="prep-sub" data-i18n="prepSub">جهّز كل شيء أولًا، وآخر خطوة صبة الترطيب قبل ما تضغط البدء.</p>
+    <div class="prep-items">
+      <button type="button" class="prep-item" id="prep-filter" aria-pressed="false">
+        <span class="prep-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></span>
+        <span data-i18n="prepFilter">اشطف الفلتر الورقي بماء ساخن</span>
+      </button>
+      <button type="button" class="prep-item" id="prep-ice" aria-pressed="false" hidden>
+        <span class="prep-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></span>
+        <span id="prep-ice-label"></span>
+      </button>
+      <button type="button" class="prep-item" id="prep-tare" aria-pressed="false">
+        <span class="prep-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></span>
+        <span data-i18n="prepTare">صفّر الميزان</span>
+      </button>
+    </div>
+    <div class="prep-bloom" id="prep-bloom">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c3.2 3.8 5.5 6.9 5.5 10a5.5 5.5 0 1 1-11 0c0-3.1 2.3-6.2 5.5-10z"/></svg>
+      <p id="prep-bloom-label"></p>
+    </div>
+    <div class="prep-actions">
+      <button type="button" class="btn primary" id="prep-start" data-i18n="prepStart">جاهز — ابدأ التحضير</button>
+      <button type="button" class="btn" id="prep-skip" data-i18n="prepSkip">تخطي وابدأ</button>
+    </div>
+    <button type="button" class="prep-cancel" id="prep-cancel" data-i18n="prepCancel">مو الحين</button>
   </div>
 </div>
 
