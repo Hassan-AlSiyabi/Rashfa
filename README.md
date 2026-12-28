@@ -6,7 +6,7 @@
 
 ## جرّبها
 
-https://hassan-alsiyabi.github.io/rashfa/
+https://hassan-alsiyabi.github.io/Rashfa/
 
 يمكن تثبيتها على الشاشة الرئيسية من متصفح سفاري أو كروم لتعمل كتطبيق، وتفتح مباشرة بدون تسجيل دخول.
 
@@ -39,7 +39,7 @@ Rashfa is a simple, professional web app for brewing V60 coffee accurately, with
 
 ## Try it
 
-https://hassan-alsiyabi.github.io/rashfa/
+https://hassan-alsiyabi.github.io/Rashfa/
 
 Install it on your home screen from Safari or Chrome to use it like an app. It opens directly, with no sign-in.
 
