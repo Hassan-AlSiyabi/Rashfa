@@ -1,4 +1,3 @@
-
   // Start in the device's mode; the toggle button overrides it for this visit.
   (function(){
     var saved = null;
@@ -41,8 +40,6 @@
       }, 6000);
     }
   })();
-
-
 (function(){
   "use strict";
 
@@ -301,10 +298,21 @@
       beanUploadPhoto: "ارفع صورة",
       beanManualNamePh: "أو اكتب اسم البن",
       beanManualAdd: "أضف يدويًا",
-      beansShelfTitle: "رفّك",
+      beansShelfTitle: "أكياسك",
       beansAll: "الكل {n}",
+      beansCropsTitle: "رفّ البُن",
+      beansCropsNone: "لا أكياس على الرف بعد",
+      beansCropsOne: "كيس واحد على الرف",
+      beansCropsTwo: "كيسان على الرف",
+      beansCropsFew: "{n} أكياس على الرف",
+      beansCropsMany: "{n} كيسًا على الرف",
+      beanAddCrop: "أضف كيس",
+      beanBrewFrom: "حضّر منه",
+      beanBrewFromAria: "حضّر من {name}",
+      beanOriginUnknown: "المنشأ غير محدد",
+      beanWeightUnknown: "الوزن غير محدد",
       beanNewBag: "كيس جديد",
-      beanNoRoastDate: "بدون تاريخ تحميص",
+      beanNoRoastDate: "بلا تاريخ تحميص",
       beansBack: "رجوع",
       beansNext: "التالي: كوبك",
       navHome: "الرئيسية",
@@ -324,7 +332,7 @@
       glassLevel: "نسبة Liquid Glass",
       glassLevelHint: "0 صلب تمامًا، وكل ما زادت النسبة صار الزجاج أوضح",
       beansEmptyTitle: "ما عندك أكياس محفوظة بعد",
-      beansEmptyText: "أضف أول كيس بن بصورته واسمه، واربطه بالوصفة الحالية أو عدّل الوصفة لاحقًا من بطاقته.",
+      beansEmptyText: "اضغط «أضف كيس» أو «كيس جديد» لتصوير أول كيس بن وحفظ اسمه وتفاصيله ووصفته.",
       beansNoResults: "لا توجد أكياس مطابقة لبحثك.",
       beanFormIntro: "الصورة والتفاصيل تبقى على هذا الجهاز فقط.",
       beanAddTitle: "أضف كيس بن",
@@ -800,8 +808,19 @@
       beanUploadPhoto: "Upload",
       beanManualNamePh: "or type the coffee name",
       beanManualAdd: "Add manually",
-      beansShelfTitle: "Your shelf",
+      beansShelfTitle: "Your bags",
       beansAll: "All {n}",
+      beansCropsTitle: "Bean shelf",
+      beansCropsNone: "No bags on the shelf yet",
+      beansCropsOne: "One bag on the shelf",
+      beansCropsTwo: "{n} bags on the shelf",
+      beansCropsFew: "{n} bags on the shelf",
+      beansCropsMany: "{n} bags on the shelf",
+      beanAddCrop: "Add a bag",
+      beanBrewFrom: "Brew with it",
+      beanBrewFromAria: "Brew with {name}",
+      beanOriginUnknown: "Origin not set",
+      beanWeightUnknown: "Weight not set",
       beanNewBag: "New bag",
       beanNoRoastDate: "No roast date",
       beansBack: "Back",
@@ -823,7 +842,7 @@
       glassLevel: "Liquid Glass level",
       glassLevelHint: "0 is fully solid; higher makes the glass clearer",
       beansEmptyTitle: "No coffee bags saved yet",
-      beansEmptyText: "Add your first bag with its photo and name, link the current recipe, or update its recipe later from its card.",
+      beansEmptyText: "Tap \u201cAdd a bag\u201d or \u201cNew bag\u201d to photograph your first coffee bag and save its name, details, and recipe.",
       beansNoResults: "No coffee bags match your search.",
       beanFormIntro: "The photo and details stay on this device only.",
       beanAddTitle: "Add a coffee bag",
@@ -1207,6 +1226,10 @@
             ? currentPage : (uiState.page || "home"),
           selectedBeanId: (typeof selectedBeanId !== "undefined")
             ? selectedBeanId : (uiState.selectedBeanId || null),
+          beanDetailOpen: (typeof beanDetailOpen !== "undefined")
+            ? !!beanDetailOpen : !!uiState.beanDetailOpen,
+          beanCaptureOpen: (typeof beanCaptureOpen !== "undefined")
+            ? !!beanCaptureOpen : !!uiState.beanCaptureOpen,
           beansSearch: document.getElementById("beans-search")
             ? document.getElementById("beans-search").value
             : (uiState.beansSearch || ""),
@@ -3307,6 +3330,10 @@
   var beansLoaded = false;
   var editingBeanId = null;
   var selectedBeanId = uiState.selectedBeanId || state.activeBeanId || null;
+  var beanDetailOpen = !!uiState.beanDetailOpen;
+  /* «صوّر كيس البن» stays hidden until «كيس جديد» / «أضف كيس» is pressed;
+     a refresh while it is open lands back on it, like the rest of the UI. */
+  var beanCaptureOpen = !!uiState.beanCaptureOpen;
   var beanPhotoData = "";
   var beanDbPromise = null;
 
@@ -4564,6 +4591,7 @@
     if (beanBtn){
       selectedBeanId = beanBtn.dataset.historyBean;
       state.activeBeanId = selectedBeanId;
+      beanDetailOpen = true;
       renderBeans();
       showPage("beans");
       saveState();
@@ -4689,15 +4717,18 @@
       '<div class="bean-photo">' + photo +
       (lastBrew && lastBrew.taste ? '<span class="bean-taste-badge">' + escapeHtml(tasteLabel(lastBrew.taste)) + '</span>' : '') +
       '</div><div class="bean-body">' +
-      '<h3 class="bean-title">' + escapeHtml(bean.name) + '</h3>' +
+      '<div class="bean-detail-head"><div class="bean-detail-heading">' +
+      '<h3 class="bean-title" tabindex="-1">' + escapeHtml(bean.name) + '</h3>' +
       (bean.roastery ? '<p class="bean-roastery">' + escapeHtml(bean.roastery) + '</p>' : '') +
+      '</div><button type="button" class="bean-detail-close" data-bean-action="close-detail" aria-label="' +
+      escapeHtml(t("close")) + '">×</button></div>' +
       (meta ? '<div class="bean-meta">' + meta + '</div>' : '') +
       (bean.notes ? '<p class="bean-notes">' + escapeHtml(bean.notes) + '</p>' : '') +
       recipeHtml +
       '<p class="bean-last">' + escapeHtml(lastBrew
         ? t("beanLastBrew", { date: formatBeanDate(lastBrew.date, true) })
         : t("beanNeverBrewed")) + '</p>' +
-      '<div class="bean-actions">' +
+      '<div class="bean-actions bean-actions-main">' +
       (bean.recipe ? '<button type="button" class="btn primary" data-bean-action="use">' + escapeHtml(t("beanUseRecipe")) + '</button>' : '') +
       '<button type="button" class="btn" data-bean-action="save-current">' + escapeHtml(t("beanSaveCurrent")) + '</button>' +
       '<button type="button" class="btn" data-bean-action="log">' + escapeHtml(t("beanLogBrew")) + '</button>' +
@@ -4713,42 +4744,78 @@
           (taste === "balanced" ? "true" : "false") + '">' + escapeHtml(tasteLabel(taste)) + '</button>';
       }).join("") + '</div>' +
       '<textarea class="mini-input" data-brew-note placeholder="' + escapeHtml(t("beanBrewNotePh")) + '"></textarea>' +
-      '<div class="bean-actions" style="margin-top:10px">' +
+      '<div class="bean-actions bean-actions-pair">' +
       '<button type="button" class="btn primary" data-bean-action="save-brew">' + escapeHtml(t("beanSaveBrew")) + '</button>' +
       '<button type="button" class="btn" data-bean-action="cancel-log">' + escapeHtml(t("cancel")) + '</button>' +
       '</div></div>' +
       '<div class="bean-history" data-bean-history><h3>' + escapeHtml(t("beanHistory")) + '</h3>' + history + '</div>' +
       '<div class="bean-delete-confirm" data-bean-delete hidden><p class="bean-last">' +
       escapeHtml(t("beanDeleteConfirm", { name: bean.name })) + '</p>' +
-      '<div class="bean-actions" style="margin-top:10px">' +
+      '<div class="bean-actions bean-actions-pair">' +
       '<button type="button" class="btn danger" data-bean-action="confirm-delete">' + escapeHtml(t("beanDeleteYes")) + '</button>' +
       '<button type="button" class="btn" data-bean-action="cancel-delete">' + escapeHtml(t("cancel")) + '</button>' +
       '</div></div>' +
       '</div></article>';
+  }
+  function beanRoastLabel(bean){
+    return bean.roastDate
+      ? t("beanRoastedOn", { date: formatBeanDate(bean.roastDate, false) })
+      : t("beanNoRoastDate");
   }
   function shelfCardHtml(bean){
     var lastBrew = bean.brews && bean.brews[0];
     var thumb = bean.photo
       ? '<img src="' + bean.photo + '" alt="">'
       : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l1 18H5z"/><path d="M6 3l1.2 4h9.6L18 3"/><path d="M12 10c-2 0-3.2 1.7-3.2 3.7S10 17.5 12 17.5s3.2-1.7 3.2-3.8S14 10 12 10z"/></svg>';
+    var open = bean.id === selectedBeanId && beanDetailOpen;
     return '<button type="button" class="shelf-card" data-shelf-bean="' + escapeHtml(bean.id) +
-      '" aria-pressed="' + (bean.id === selectedBeanId ? "true" : "false") + '">' +
+      '" aria-pressed="' + (bean.id === selectedBeanId ? "true" : "false") +
+      '" aria-expanded="' + (open ? "true" : "false") + '" aria-controls="beans-detail">' +
       '<span class="shelf-thumb">' + thumb + '</span>' +
       '<span class="shelf-copy"><b>' + escapeHtml(bean.name) + '</b><span>' +
-      escapeHtml(bean.roastDate
-        ? t("beanRoastedOn", { date: formatBeanDate(bean.roastDate, false) })
-        : t("beanNoRoastDate")) + '</span></span>' +
+      escapeHtml(beanRoastLabel(bean)) + '</span></span>' +
       (lastBrew && lastBrew.taste ? '<span class="shelf-taste">' + escapeHtml(tasteLabel(lastBrew.taste)) + '</span>' : '') +
       '</button>';
   }
+  function cropCardHtml(bean){
+    var open = bean.id === selectedBeanId && beanDetailOpen;
+    var label = String(bean.name || "").trim().split(/\s+/).slice(0, 2).join(" ").slice(0, 18);
+    var visual = bean.photo
+      ? '<img class="crop-photo" src="' + bean.photo + '" alt="">'
+      : '<span class="crop-bag" aria-hidden="true"><span class="crop-bag-label">' +
+        escapeHtml(label) + '<i></i></span></span>';
+    return '<article class="crop-card' + (bean.id === selectedBeanId ? ' is-selected' : '') + '">' +
+      '<button type="button" class="crop-open" data-crop-bean="' + escapeHtml(bean.id) +
+      '" aria-expanded="' + (open ? "true" : "false") + '" aria-controls="beans-detail">' +
+      '<span class="crop-roast"><i aria-hidden="true"></i>' + escapeHtml(beanRoastLabel(bean)) + '</span>' +
+      '<span class="crop-visual">' + visual + '</span>' +
+      '<span class="crop-name">' + escapeHtml(bean.name) + '</span>' +
+      '<span class="crop-origin">' + escapeHtml(bean.origin || bean.roastery || t("beanOriginUnknown")) + '</span>' +
+      '<span class="crop-divider" aria-hidden="true"></span>' +
+      '<span class="crop-weight">' + escapeHtml(bean.weight || t("beanWeightUnknown")) + '</span>' +
+      '</button>' +
+      '<button type="button" class="crop-brew" data-crop-brew="' + escapeHtml(bean.id) +
+      '" aria-label="' + escapeHtml(t("beanBrewFromAria", { name: bean.name })) + '">' +
+      escapeHtml(t("beanBrewFrom")) + '</button></article>';
+  }
+  function beansCropsCountText(n){
+    if (!n) return t("beansCropsNone");
+    if (n === 1) return t("beansCropsOne");
+    if (n === 2) return t("beansCropsTwo", { n: n });
+    if (n <= 10) return t("beansCropsFew", { n: n });
+    return t("beansCropsMany", { n: n });
+  }
   function renderBeans(){
-    var grid = $("beans-grid"), empty = $("beans-empty"), detail = $("beans-detail");
-    if (!grid || !empty || !detail) return;
+    var grid = $("beans-grid"), products = $("beans-products"),
+        empty = $("beans-empty"), detail = $("beans-detail");
+    if (!grid || !products || !empty || !detail) return;
     if (!beansLoaded){
       grid.innerHTML = "";
+      products.innerHTML = "";
       detail.innerHTML = "";
       empty.hidden = true;
       $("beans-count").textContent = "";
+      $("beans-crops-count").textContent = "";
       $("beans-next").disabled = true;
       return;
     }
@@ -4760,17 +4827,25 @@
       return [bean.name, bean.roastery, bean.origin, bean.flavorNotes, bean.process, bean.weight]
         .join(" ").toLowerCase().indexOf(query) >= 0;
     });
-    if (!visible.some(function(bean){ return bean.id === selectedBeanId; }))
+    if (!visible.some(function(bean){ return bean.id === selectedBeanId; })){
       selectedBeanId = visible.length ? visible[0].id : null;
+      if (query) beanDetailOpen = false;
+    }
     var selected = selectedBeanId ? findBean(selectedBeanId) : null;
     $("beans-count").textContent = t("beansAll", { n: beans.length });
+    $("beans-crops-count").textContent = beansCropsCountText(beans.length);
     empty.hidden = beans.length > 0;
     grid.innerHTML = visible.map(shelfCardHtml).join("") +
-      '<button type="button" class="shelf-new" id="bean-add-shelf"><span class="plus" aria-hidden="true">+</span><span>' +
-      escapeHtml(t("beanNewBag")) + '</span></button>' +
-      (beans.length && !visible.length
-        ? '<div class="beans-empty"><p>' + escapeHtml(t("beansNoResults")) + '</p></div>' : "");
-    detail.innerHTML = selected ? beanCardHtml(selected) : "";
+      '<button type="button" class="shelf-new" id="bean-add-shelf" aria-expanded="' +
+      (beanCaptureOpen ? "true" : "false") + '" aria-controls="bean-capture-card"><span>' +
+      escapeHtml(t("beanNewBag")) + '</span><span class="plus" aria-hidden="true">+</span></button>';
+    products.innerHTML = visible.length
+      ? visible.map(cropCardHtml).join("")
+      : (beans.length
+        ? '<div class="beans-empty beans-no-results"><p>' + escapeHtml(t("beansNoResults")) + '</p></div>'
+        : "");
+    detail.innerHTML = selected && beanDetailOpen ? beanCardHtml(selected) : "";
+    detail.hidden = !(selected && beanDetailOpen);
     $("beans-next").disabled = !selected;
     if (typeof paintCup === "function") paintCup();
     var dialog = $("bean-dialog");
@@ -4778,6 +4853,23 @@
       $("bean-form-title").textContent = editingBeanId ? t("beanEditTitle") : t("beanAddTitle");
       $("bean-current-recipe").textContent =
         t("beanCurrentRecipe", { summary: beanRecipeSummary(currentRecipeSnapshot()) });
+    }
+  }
+  function toggleBeanDetail(id){
+    if (selectedBeanId === id && beanDetailOpen){
+      beanDetailOpen = false;
+      renderBeans();
+      saveState();
+      return;
+    }
+    selectedBeanId = id;
+    beanDetailOpen = true;
+    renderBeans();
+    saveState();
+    var detail = $("beans-detail");
+    if (detail && !detail.hidden){
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      detail.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
     }
   }
   function findBean(id){
@@ -4928,11 +5020,46 @@
     showPage("brew");
   }
 
+  function paintBeanCapture(){
+    var card = $("bean-capture-card");
+    if (!card) return;
+    card.hidden = !beanCaptureOpen;
+    var expanded = beanCaptureOpen ? "true" : "false";
+    var add = $("bean-add-crop");
+    if (add) add.setAttribute("aria-expanded", expanded);
+    var shelfNew = $("bean-add-shelf");
+    if (shelfNew) shelfNew.setAttribute("aria-expanded", expanded);
+  }
+  function setBeanCaptureOpen(open, options){
+    beanCaptureOpen = !!open;
+    paintBeanCapture();
+    saveState();
+    if (!beanCaptureOpen || (options && options.scroll === false)) return;
+    var card = $("bean-capture-card");
+    if (!card) return;
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    card.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    var title = $("bean-capture-title");
+    if (title) title.focus({ preventScroll: true });
+  }
+  function openBeanCapture(){ setBeanCaptureOpen(true); }
+  function closeBeanCapture(){
+    setBeanCaptureOpen(false);
+    var add = $("bean-add-crop");
+    if (!add) return;
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    add.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+    add.focus({ preventScroll: true });
+  }
+  paintBeanCapture();
   function openManualBeanForm(){
     openBeanForm(null, { name: ($("beans-search").value || "").trim() });
   }
   $("bean-manual-add").addEventListener("click", openManualBeanForm);
+  $("bean-add-crop").addEventListener("click", openBeanCapture);
+  $("bean-capture-close").addEventListener("click", closeBeanCapture);
   $("beans-search").addEventListener("input", function(){
+    beanDetailOpen = false;
     renderBeans();
     saveState();
   });
@@ -4944,14 +5071,27 @@
   });
   $("beans-grid").addEventListener("click", function(event){
     if (event.target.closest("#bean-add-shelf")){
-      openBeanForm(null);
+      openBeanCapture();
       return;
     }
     var shelfCard = event.target.closest("[data-shelf-bean]");
     if (!shelfCard) return;
-    selectedBeanId = shelfCard.dataset.shelfBean;
-    renderBeans();
-    saveState();
+    toggleBeanDetail(shelfCard.dataset.shelfBean);
+  });
+  $("beans-products").addEventListener("click", function(event){
+    var brewBtn = event.target.closest("[data-crop-brew]");
+    if (brewBtn){
+      var bean = findBean(brewBtn.dataset.cropBrew);
+      if (!bean) return;
+      selectedBeanId = bean.id;
+      state.activeBeanId = bean.id;
+      if (bean.recipe) applyBeanRecipe(bean);
+      else openCupPage(bean);
+      saveState();
+      return;
+    }
+    var cropCard = event.target.closest("[data-crop-bean]");
+    if (cropCard) toggleBeanDetail(cropCard.dataset.cropBean);
   });
   document.querySelectorAll("[data-bean-step]").forEach(function(button){
     button.addEventListener("click", function(){
@@ -4965,6 +5105,7 @@
   $("beans-next").addEventListener("click", function(){ openCupPage(); });
   $("mobile-capture").addEventListener("click", function(){
     showPage("beans");
+    openBeanCapture();
     setTimeout(function(){ $("bean-capture-photo").click(); }, 60);
   });
   var mobileSettingsToggle = $("mobile-settings-toggle");
@@ -5049,8 +5190,10 @@
     else beans.unshift(bean);
     selectedBeanId = bean.id;
     state.activeBeanId = bean.id;
+    beanDetailOpen = !!existing;
     saveBeansAndRender(t(existing ? "beanUpdated" : "beanSaved", { name: name }))
       .then(function(){
+        if (!existing) setBeanCaptureOpen(false, { scroll: false });
         closeBeanForm();
         if (!existing) openCupPage(bean);
         else showPage("beans");
@@ -5074,7 +5217,12 @@
     var bean = card ? findBean(card.dataset.beanCard) : null;
     if (!bean) return;
     var action = button.dataset.beanAction;
-    if (action === "use") applyBeanRecipe(bean);
+    if (action === "close-detail"){
+      beanDetailOpen = false;
+      renderBeans();
+      saveState();
+    }
+    else if (action === "use") applyBeanRecipe(bean);
     else if (action === "edit") openBeanForm(bean);
     else if (action === "save-current"){
       bean.recipe = currentRecipeSnapshot();
@@ -5096,6 +5244,7 @@
     } else if (action === "confirm-delete"){
       if (typeof cancelPendingDeletesForBean === "function")
         cancelPendingDeletesForBean(bean.id);
+      beanDetailOpen = false;
       beans = beans.filter(function(item){ return item.id !== bean.id; });
       brewHistory = brewHistory.filter(function(entry){
         return entry.beanId !== bean.id;
@@ -5279,6 +5428,9 @@
       brewHistory = [];
       uiState = { scroll:{}, drafts:{} };
       selectedBeanId = null;
+      beanDetailOpen = false;
+      beanCaptureOpen = false;
+      paintBeanCapture();
       langMode = "auto";
       onboarded = false; // cleared device = first visit again next time
       state.grams = 20; state.mode = "hot"; state.ratio = 15; state.sound = true;

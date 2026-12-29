@@ -16,15 +16,15 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f1e7" />
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#312114" />
 
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
 <!-- Installable on the home screen (PWA): manifest for Chrome/Android,
      touch icons + standalone metas for iPhone/iPad Safari. -->
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
-<link rel="apple-touch-icon" sizes="167x167" href="icons/apple-touch-icon-167.png">
-<link rel="apple-touch-icon" sizes="152x152" href="icons/apple-touch-icon-152.png">
-<link rel="apple-touch-icon" sizes="120x120" href="icons/apple-touch-icon-120.png">
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png" />
+<link rel="apple-touch-icon" sizes="167x167" href="icons/apple-touch-icon-167.png" />
+<link rel="apple-touch-icon" sizes="152x152" href="icons/apple-touch-icon-152.png" />
+<link rel="apple-touch-icon" sizes="120x120" href="icons/apple-touch-icon-120.png" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="رَشفة" />
@@ -435,10 +435,13 @@
   <!-- ===== bean library: photos and details stay on this device ===== -->
   <section class="card beans-section" id="beans" aria-label="أكياس البن" data-i18n-aria="beansTitle">
     <div class="beans-head">
-      <div>
-        <h2 data-i18n="beansTitle">أكياس البن</h2>
-        <p data-i18n="beansIntro">صوّر كيس البن واحفظ اسمه وتفاصيله والوصفة التي ضبطت معه، عشان ترجع له بعد فترة وتعرف كيف حضّرته آخر مرة.</p>
+      <div class="beans-head-copy">
+        <h2 data-i18n="beansCropsTitle">رفّ البُن</h2>
+        <p id="beans-crops-count" role="status" aria-live="polite"></p>
       </div>
+      <button type="button" class="beans-add-crop" id="bean-add-crop" aria-expanded="false" aria-controls="bean-capture-card">
+        <span aria-hidden="true">+</span><span data-i18n="beanAddCrop">أضف كيس</span>
+      </button>
     </div>
 
     <ol class="beans-steps" aria-label="خطوات التحضير" data-i18n-aria="beansStepsAria">
@@ -448,11 +451,31 @@
       <li><button type="button" class="beans-step" data-bean-step="cup"><b data-i18n="beansStepCup">4 الكوب</b><span data-i18n="beansStepCupSub">الوصفة والمؤقت</span></button></li>
     </ol>
 
-    <div class="bean-capture-card">
+    <div class="beans-shelf-head">
+      <h3 data-i18n="beansShelfTitle">أكياسك</h3>
+      <span id="beans-count"></span>
+    </div>
+    <div class="beans-grid" id="beans-grid"></div>
+    <div class="beans-detail" id="beans-detail"></div>
+
+    <h3 class="sr-only" data-i18n="beansCropsTitle">رفّ البُن</h3>
+    <div class="beans-products" id="beans-products"></div>
+    <div class="beans-empty" id="beans-empty">
+      <h3 data-i18n="beansEmptyTitle">ما عندك أكياس محفوظة بعد</h3>
+      <p data-i18n="beansEmptyText">اضغط «أضف كيس» أو «كيس جديد» لتصوير أول كيس بن وحفظ اسمه وتفاصيله ووصفته.</p>
+    </div>
+
+    <div class="bean-capture-card" id="bean-capture-card" hidden>
       <div class="bean-capture-main">
         <div class="bean-capture-copy">
-          <p class="step-count" data-i18n="beansStepOf">الخطوة 3 من 4</p>
-          <h3 data-i18n="beanSnapTitle">صوّر كيس البن</h3>
+          <div class="bean-capture-top">
+            <p class="step-count" data-i18n="beansStepOf">الخطوة 3 من 4</p>
+            <button type="button" class="bean-capture-close" id="bean-capture-close">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              <span data-i18n="beansBack">رجوع</span>
+            </button>
+          </div>
+          <h3 id="bean-capture-title" tabindex="-1" data-i18n="beanSnapTitle">صوّر كيس البن</h3>
           <p data-i18n="beanSnapText">أضف صورة الكيس، ثم أكّد اسمه والمحمصة وتاريخ التحميص بنفسك قبل الحفظ.</p>
         </div>
         <div class="bean-scan-frame" aria-hidden="true">
@@ -486,17 +509,6 @@
 
     <p class="beans-privacy"><b data-i18n="beansPrivacyTitle">خاص على جهازك:</b> <span data-i18n="beansPrivacy">الصور والتفاصيل وسجل التحضيرات محفوظة في متصفح هذا الجهاز فقط، ولا تُرفع إلى خادم ولا تتزامن بين الأجهزة. إذا مسحت بيانات المتصفح ستنحذف.</span></p>
     <p class="beans-status" id="beans-status" role="status" aria-live="polite"></p>
-
-    <div class="beans-shelf-head">
-      <h3 data-i18n="beansShelfTitle">رفّك</h3>
-      <span id="beans-count"></span>
-    </div>
-    <div class="beans-grid" id="beans-grid"></div>
-    <div class="beans-empty" id="beans-empty">
-      <h3 data-i18n="beansEmptyTitle">ما عندك أكياس محفوظة بعد</h3>
-      <p data-i18n="beansEmptyText">أضف أول كيس بن بصورته واسمه، واربطه بالوصفة الحالية أو عدّل الوصفة لاحقًا من بطاقته.</p>
-    </div>
-    <div class="beans-detail" id="beans-detail"></div>
 
     <div class="beans-flow">
       <button type="button" id="beans-back" data-i18n="beansBack">رجوع</button>
