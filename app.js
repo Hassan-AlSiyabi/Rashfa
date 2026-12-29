@@ -7,6 +7,13 @@
       : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
     document.documentElement.dataset.theme = dark ? "dark" : "light";
     document.documentElement.style.colorScheme = dark ? "dark" : "light";
+    // Liquid Glass preview: on unless the user turned it off (drawer/settings).
+    // The level (0-100, default 70 = the original preview strength) drives
+    // --glass-amt, which every glass fill/blur/edge scales from; 0 is solid.
+    document.documentElement.dataset.glass = (saved && saved.glass === false) ? "off" : "on";
+    var glassLevel = saved && isFinite(Number(saved.glassLevel))
+      ? Math.max(0, Math.min(100, Number(saved.glassLevel))) : 70;
+    document.documentElement.style.setProperty("--glass-amt", String(glassLevel / 100));
     // Language: a manual choice (langMode "ar"/"en") wins; otherwise
     // ("auto", or no recorded choice yet) follow the phone's language.
     var deviceLang = ((navigator.languages && navigator.languages[0]) || navigator.language || "")
@@ -250,12 +257,27 @@
       brewModeSeconds: "ثانية",
       brewModeContextRecipe: "{g} جرام بُن • {mode} • {total} مل",
       ratingAsk: "كيف الطعم؟",
+      summaryBean: "البُن",
+      summaryRecipe: "الوصفة",
+      summaryAutoRecipe: "وصفة رشفة",
+      summaryCustomRecipe: "وصفة مخصصة",
+      summaryAmount: "كمية البُن",
+      summaryGrams: "{g} جرام",
+      summaryWater: "الماء",
+      summaryWaterMl: "{total} مل",
+      summaryWaterSplit: "{hot} مل ساخن • {ice} جرام ثلج",
+      summaryType: "النوع",
+      summaryHot: "ساخنة",
+      summaryIced: "باردة بالثلج",
+      summaryFinishRange: "مدى الانتهاء",
+      summaryRatio: "النسبة",
+      summaryTotal: "الوقت الإجمالي",
       ratingAgain: "حضّر مرة ثانية",
       ratingSourTip: "اقتراح للمرة الجاية: طحنة أنعم شوي أو ماء أسخن درجتين — جرّبه إن حبيت، ما نفرضه عليك.",
       ratingBalancedTip: "ممتاز — نفس الوصفة ضبطت معك، خلك عليها المرة الجاية.",
       ratingBitterTip: "اقتراح للمرة الجاية: طحنة أخشن شوي أو ماء أبرد درجتين — جرّبه إن حبيت، ما نفرضه عليك.",
-      ratingSaved: "انحفظ التقييم مع «{name}» ووصفة هذا الكوب.",
-      ratingNoBean: "ما انحفظ التقييم — ما اخترت كيس بن لهذا الكوب. اختر كيسك من أكياس البن عشان ينحفظ معه.",
+      ratingSaved: "انحفظت التحضيرة مع «{name}» في سجل التحضيرات.",
+      ratingNoBean: "انحفظت التحضيرة في سجل التحضيرات (بدون كيس بن).",
       ratingSaveError: "تعذّر حفظ التقييم على هذا الجهاز.",
       navBeans: "أكياس البن",
       beansTitle: "أكياس البن",
@@ -295,6 +317,12 @@
       settingsLanguage: "اللغة",
       langDevice: "لغة الجهاز",
       settingsTheme: "المظهر",
+      glassTitle: "Liquid Glass",
+      glassHint: "معاينة: زجاج شفاف بتمويه وحواف مضيئة",
+      glassOn: "يعمل",
+      glassOff: "موقوف",
+      glassLevel: "نسبة Liquid Glass",
+      glassLevelHint: "0 صلب تمامًا، وكل ما زادت النسبة صار الزجاج أوضح",
       beansEmptyTitle: "ما عندك أكياس محفوظة بعد",
       beansEmptyText: "أضف أول كيس بن بصورته واسمه، واربطه بالوصفة الحالية أو عدّل الوصفة لاحقًا من بطاقته.",
       beansNoResults: "لا توجد أكياس مطابقة لبحثك.",
@@ -337,7 +365,62 @@
       beanRecipeApplied: "تم تجهيز وصفة «{name}» في الحاسبة والمؤقت.",
       beanLogBrew: "سجّل تحضيرة",
       beanHistory: "سجل التحضيرات",
-      beanHistoryEmpty: "لا توجد تحضيرات مسجلة بعد.",
+      beanHistoryEmpty: "لا توجد تحضيرات مسجلة بعد — أول تحضيرة تخلصها بتنحفظ هنا تلقائيًا.",
+      historySub: "كل تحضيرة تخلصها تنحفظ هنا تلقائيًا مع كيس البن ووصفتها وتقييم الطعم. السجل محفوظ على هذا الجهاز والمتصفح فقط، فما يظهر في متصفح أو رابط ثاني.",
+      historyEmpty: "لا توجد تحضيرات محفوظة بعد في هذا المتصفح. حضّر قهوتك وأول ما يخلص المؤقت بتنحفظ التحضيرة هنا تلقائيًا، حتى بدون كيس بن أو تقييم طعم.",
+      historyCount: "{n} تحضيرة",
+      historyNoBean: "تحضيرة بدون كيس بن",
+      historyOpenBean: "افتح كيس البن",
+      favoritesTitle: "المفضلة",
+      favoritesSub: "التحضيرات والوصفات اللي علّمتها كمفضلة، محفوظة على هذا الجهاز.",
+      favoritesEmpty: "لا توجد عناصر في المفضلة بعد. اسحب أي بطاقة يمينًا بالكامل لإضافتها، أو اضغط أيقونة النجمة أعلى البطاقة.",
+      favoritesCount: "{n} في المفضلة",
+      favoritesDrawerAria: "المفضلة، {n} عنصر",
+      swipeHint: "اسحب البطاقة يمينًا بالكامل لإضافتها للمفضلة، ويسارًا بالكامل للحذف — أو استخدم الأيقونات أعلى البطاقة.",
+      swipeTipLabel: "Tips",
+      entryEditAria: "تعديل التحضيرة",
+      entryDeleteAria: "حذف التحضيرة",
+      entryFavoriteAddAria: "إضافة إلى المفضلة",
+      entryFavoriteRemoveAria: "إزالة من المفضلة",
+      entryEdit: "تعديل",
+      entryFavorite: "مفضلة",
+      entryFavorited: "بالمفضلة",
+      entryDelete: "حذف",
+      entryActionsAria: "إجراءات التحضيرة",
+      entryBrew: "حضّر هذه الوصفة",
+      entryBrewAria: "حضّر هذه الوصفة: {title}",
+      entryBrewBusy: "عندك تحضيرة جارية الحين — خلّصها أو انهِها أولًا، وبعدها حضّر هذه الوصفة.",
+      entryAddedFavorite: "أُضيفت «{title}» إلى المفضلة.",
+      entryAlreadyFavorite: "«{title}» موجودة في المفضلة أصلًا.",
+      entryRemovedFavorite: "أُزيلت «{title}» من المفضلة.",
+      entryEditTitle: "تعديل التحضيرة",
+      entryEditSub: "عدّل بيانات التحضيرة ووصفتها، وبتنحفظ على هذا الجهاز.",
+      entryFieldTitle: "عنوان التحضيرة / الوصفة",
+      entryFieldDate: "تاريخ ووقت التحضير",
+      entryFieldTotal: "الوقت الإجمالي (دقيقة:ثانية)",
+      entryFieldNote: "ملاحظة",
+      entryFieldFavorite: "في قائمة المفضلة",
+      entryRecipeTitle: "بيانات الوصفة",
+      entrySave: "احفظ التعديلات",
+      entrySaved: "انحفظت تعديلات «{title}».",
+      entryEditError: "شيّك على القيم: جرامات البُن والماء والصبات والأوقات (دقيقة:ثانية) لازم تكون صحيحة.",
+      entryDeleteTitle: "حذف التحضيرة؟",
+      entryDeleteConfirm: "هل تريد حذف «{title}» من سجل التحضيرات والمفضلة؟",
+      entryDeleteSub: "إذا أكّدت، بيبدأ عدّ تنازلي 5 ثوانٍ تقدر تتراجع فيه قبل الحذف النهائي.",
+      entryDeleteYes: "نعم، احذف",
+      entryDeleteCountdown: "سيُحذف «{title}» خلال {seconds} ثوانٍ…",
+      entryDeletePending: "جارٍ حذف «{title}». اضغط تراجع للإلغاء.",
+      entryUndo: "تراجع",
+      entryDeleted: "انحذفت «{title}».",
+      entryDeleteUndone: "تم التراجع، وبقيت «{title}» كما هي.",
+      historyTotal: "الوقت الإجمالي: {time}",
+      summaryFinish: "الانتهاء",
+      historyPours: "الصبات",
+      historyPourCol: "الصبة",
+      historyPourTime: "الوقت",
+      historyPourAmount: "الكمية",
+      historyPourScale: "الميزان",
+      tasteNone: "بدون تقييم",
       beanEdit: "تعديل",
       beanDelete: "حذف",
       beanDeleteConfirm: "تحذف «{name}» وصورته وسجل تحضيراته من هذا الجهاز؟",
@@ -673,12 +756,27 @@
       brewModeSeconds: "seconds",
       brewModeContextRecipe: "{g} g coffee • {mode} • {total} ml",
       ratingAsk: "How does it taste?",
+      summaryBean: "Coffee",
+      summaryRecipe: "Recipe",
+      summaryAutoRecipe: "Rashfa recipe",
+      summaryCustomRecipe: "Custom recipe",
+      summaryAmount: "Coffee amount",
+      summaryGrams: "{g} g",
+      summaryWater: "Water",
+      summaryWaterMl: "{total} ml",
+      summaryWaterSplit: "{hot} ml hot • {ice} g ice",
+      summaryType: "Type",
+      summaryHot: "Hot",
+      summaryIced: "Iced",
+      summaryFinishRange: "Finish window",
+      summaryRatio: "Ratio",
+      summaryTotal: "Total time",
       ratingAgain: "Brew again",
       ratingSourTip: "For next time, try a slightly finer grind or water a couple of degrees hotter — only if you like; nothing is forced.",
       ratingBalancedTip: "Lovely — this recipe worked. Keep it the same next time.",
       ratingBitterTip: "For next time, try a slightly coarser grind or water a couple of degrees cooler — only if you like; nothing is forced.",
-      ratingSaved: "Saved with “{name}” and this cup's recipe.",
-      ratingNoBean: "Not saved — no coffee bag was chosen for this cup. Pick your bag in Bean library to save ratings with it.",
+      ratingSaved: "This brew is saved with “{name}” in your brew history.",
+      ratingNoBean: "This brew is saved in your brew history (without a coffee bag).",
       ratingSaveError: "The rating could not be saved on this device.",
       navBeans: "Bean library",
       beansTitle: "Bean library",
@@ -718,6 +816,12 @@
       settingsLanguage: "Language",
       langDevice: "Device language",
       settingsTheme: "Appearance",
+      glassTitle: "Liquid Glass",
+      glassHint: "Preview: translucent glass, blur, lit edges",
+      glassOn: "On",
+      glassOff: "Off",
+      glassLevel: "Liquid Glass level",
+      glassLevelHint: "0 is fully solid; higher makes the glass clearer",
       beansEmptyTitle: "No coffee bags saved yet",
       beansEmptyText: "Add your first bag with its photo and name, link the current recipe, or update its recipe later from its card.",
       beansNoResults: "No coffee bags match your search.",
@@ -760,7 +864,62 @@
       beanRecipeApplied: "The recipe for “{name}” is ready in the calculator and timer.",
       beanLogBrew: "Log a brew",
       beanHistory: "Brew history",
-      beanHistoryEmpty: "No brews logged yet.",
+      beanHistoryEmpty: "No brews logged yet — your next finished brew will be saved here automatically.",
+      historySub: "Every brew you finish is saved here automatically with its coffee bag, recipe, and taste rating. The history lives only in this device and browser, so it does not appear in another browser or link.",
+      historyEmpty: "No brews are saved in this browser yet. Brew your coffee and the moment the timer finishes, the brew is saved here automatically — even without a coffee bag or a taste rating.",
+      historyCount: "{n} brews",
+      historyNoBean: "Brew without a coffee bag",
+      historyOpenBean: "Open the coffee bag",
+      favoritesTitle: "Favorites",
+      favoritesSub: "Brews and recipes you marked as favorites, saved on this device.",
+      favoritesEmpty: "Nothing in Favorites yet. Swipe any card fully right to add it, or tap the star icon at the top of the card.",
+      favoritesCount: "{n} in Favorites",
+      favoritesDrawerAria: "Favorites, {n} items",
+      swipeHint: "Swipe a card fully right to add it to Favorites, or fully left to delete — or use the icons at the top of each card.",
+      swipeTipLabel: "Tip",
+      entryEditAria: "Edit brew",
+      entryDeleteAria: "Delete brew",
+      entryFavoriteAddAria: "Add to Favorites",
+      entryFavoriteRemoveAria: "Remove from Favorites",
+      entryEdit: "Edit",
+      entryFavorite: "Favorite",
+      entryFavorited: "Favorited",
+      entryDelete: "Delete",
+      entryActionsAria: "Brew actions",
+      entryBrew: "Brew this recipe",
+      entryBrewAria: "Brew this recipe: {title}",
+      entryBrewBusy: "A brew is already in progress — finish or end it first, then brew this recipe.",
+      entryAddedFavorite: "“{title}” was added to Favorites.",
+      entryAlreadyFavorite: "“{title}” is already in Favorites.",
+      entryRemovedFavorite: "“{title}” was removed from Favorites.",
+      entryEditTitle: "Edit brew",
+      entryEditSub: "Edit this brew and its recipe; changes save on this device.",
+      entryFieldTitle: "Brew / recipe title",
+      entryFieldDate: "Brew date and time",
+      entryFieldTotal: "Total time (minutes:seconds)",
+      entryFieldNote: "Note",
+      entryFieldFavorite: "In the Favorites list",
+      entryRecipeTitle: "Recipe details",
+      entrySave: "Save changes",
+      entrySaved: "Changes to “{title}” were saved.",
+      entryEditError: "Check the values: coffee grams, water, pours, and times (minutes:seconds) must be valid.",
+      entryDeleteTitle: "Delete this brew?",
+      entryDeleteConfirm: "Delete “{title}” from your brew history and Favorites?",
+      entryDeleteSub: "If you confirm, a 5-second countdown starts and you can undo before it is deleted for good.",
+      entryDeleteYes: "Yes, delete",
+      entryDeleteCountdown: "“{title}” will be deleted in {seconds} seconds…",
+      entryDeletePending: "Deleting “{title}”. Tap Undo to cancel.",
+      entryUndo: "Undo",
+      entryDeleted: "“{title}” was deleted.",
+      entryDeleteUndone: "Undone — “{title}” is still here.",
+      historyTotal: "Total time: {time}",
+      summaryFinish: "Finish",
+      historyPours: "Pours",
+      historyPourCol: "Pour",
+      historyPourTime: "Time",
+      historyPourAmount: "Amount",
+      historyPourScale: "Scale",
+      tasteNone: "Not rated",
       beanEdit: "Edit",
       beanDelete: "Delete",
       beanDeleteConfirm: "Delete “{name}”, its photo, and its brew history from this device?",
@@ -991,7 +1150,7 @@
       taste: CUP_TASTES.indexOf(raw.taste) >= 0 ? raw.taste : "balanced"
     };
   }
-  var state = { grams: 20, mode: "hot", ratio: 15, sound: true,
+  var state = { grams: 20, mode: "hot", ratio: 15, sound: true, glass: true, glassLevel: 70,
                 customEnabled: false, custom: null,
                 cup: sanitizeCup(null), activeBeanId: null };
   if (savedState){
@@ -999,12 +1158,24 @@
     if (savedState.mode === "hot" || savedState.mode === "iced") state.mode = savedState.mode;
     if ([14,15,16].indexOf(Number(savedState.ratio)) >= 0) state.ratio = Number(savedState.ratio);
     if (typeof savedState.sound === "boolean") state.sound = savedState.sound;
+    if (typeof savedState.glass === "boolean") state.glass = savedState.glass;
+    if (isFinite(Number(savedState.glassLevel)))
+      state.glassLevel = Math.max(0, Math.min(100, Math.round(Number(savedState.glassLevel))));
     state.custom = sanitizeCustom(savedState.custom);
     state.customEnabled = !!state.custom && !!savedState.customEnabled;
     if (savedState.theme === "dark" || savedState.theme === "light") themeChosen = true;
     state.cup = sanitizeCup(savedState.cup);
     if (typeof savedState.activeBeanId === "string") state.activeBeanId = savedState.activeBeanId;
   }
+  /* Where the user left the app: current page, chosen bag, search text,
+     scroll spot, half-typed inputs, open dialogs. Saved with the rest of
+     the state so a refresh (or reopening) lands exactly where they were,
+     even where the URL hash does not survive the refresh. */
+  var uiState = savedState && savedState.ui && typeof savedState.ui === "object"
+    && !Array.isArray(savedState.ui) ? savedState.ui : {};
+  if (!uiState.scroll || typeof uiState.scroll !== "object") uiState.scroll = {};
+  if (!uiState.drafts || typeof uiState.drafts !== "object") uiState.drafts = {};
+  var initDone = false;
   // A custom recipe saved under the old naming called the bloom out
   // separately and numbered the pours after it from 1; renumber those
   // default names so the bloom is pour 1 there too. Names the user
@@ -1028,8 +1199,26 @@
       var data = {
         lang: lang, langMode: langMode, onboarded: onboarded,
         grams: state.grams, mode: state.mode, ratio: state.ratio,
-        sound: state.sound, customEnabled: state.customEnabled,
-        custom: state.custom, cup: state.cup, activeBeanId: state.activeBeanId
+        sound: state.sound, glass: state.glass, glassLevel: state.glassLevel,
+        customEnabled: state.customEnabled,
+        custom: state.custom, cup: state.cup, activeBeanId: state.activeBeanId,
+        ui: {
+          page: (typeof currentPage !== "undefined" && currentPage)
+            ? currentPage : (uiState.page || "home"),
+          selectedBeanId: (typeof selectedBeanId !== "undefined")
+            ? selectedBeanId : (uiState.selectedBeanId || null),
+          beansSearch: document.getElementById("beans-search")
+            ? document.getElementById("beans-search").value
+            : (uiState.beansSearch || ""),
+          brewModeOpen: (typeof brewModeOpen !== "undefined")
+            ? !!brewModeOpen : !!uiState.brewModeOpen,
+          scroll: uiState.scroll || {},
+          drafts: uiState.drafts || {},
+          beanForm: uiState.beanForm || null,
+          prep: uiState.prep || null,
+          onboardIndex: (typeof onboardIndex !== "undefined")
+            ? onboardIndex : (uiState.onboardIndex || 0)
+        }
       };
       // Only persist a theme the user actually picked. Saving the
       // device-derived theme would stop the page following the device
@@ -1312,12 +1501,15 @@
     if (!isFinite(v)) return;
     v = Math.max(5, Math.min(100, v));
     state.grams = v;
-    if (!fromInput) gramsInput.value = v;
+    if (!fromInput){ gramsInput.value = v; delete uiState.drafts.grams; }
     gramsRange.value = Math.max(10, Math.min(50, v));
     render();
   }
   gramsInput.addEventListener("input", function(){ setGrams(gramsInput.value, true); });
-  gramsInput.addEventListener("blur", function(){ gramsInput.value = state.grams; });
+  gramsInput.addEventListener("blur", function(){
+    gramsInput.value = state.grams;
+    delete uiState.drafts.grams;
+  });
   gramsRange.addEventListener("input", function(){ setGrams(gramsRange.value, false); });
   document.querySelectorAll("#presets .chip").forEach(function(chip){
     chip.addEventListener("click", function(){ setGrams(chip.dataset.grams, false); });
@@ -1359,6 +1551,10 @@
   function fillCustomForm(){
     var c = state.custom;
     if (!c) return;
+    if (initDone) Object.keys(uiState.drafts).forEach(function(key){
+      if (key.indexOf("c-") === 0 || key.indexOf("pour-") === 0)
+        delete uiState.drafts[key];
+    });
     $("c-name").value = c.name;
     $("c-grams").value = c.grams;
     $("c-temp").value = c.temp == null ? "" : c.temp;
@@ -1628,6 +1824,9 @@
           ? Math.max(0, (Date.now() - timer.startAt) / 1000) : timer.elapsed,
         lastStep: timer.lastStep,
         phase: timer.phase, totalTime: timer.totalTime,
+        brewModeOpen: !!brewModeOpen,
+        sessionId: (typeof brewRating !== "undefined" && brewRating)
+          ? brewRating.sessionId : null,
         beanId: (typeof brewRating !== "undefined" && brewRating)
           ? brewRating.beanId : null,
         taste: (typeof brewRating !== "undefined" && brewRating)
@@ -1699,6 +1898,8 @@
       if (elapsed >= step.at - 5) timer.warned[i] = true;
     });
     brewRating = {
+      sessionId: typeof data.sessionId === "string" && data.sessionId
+        ? data.sessionId : "brew-" + Math.round(startAt),
       taste: ["sour","balanced","bitter"].indexOf(data.taste) >= 0
         ? data.taste : null,
       savedBrewId: typeof data.savedBrewId === "string" ? data.savedBrewId : null,
@@ -1707,6 +1908,9 @@
         ? currentRecipeSnapshot() : null
     };
     restoredBrew = true;
+    /* A brew that finished while away (or before this update) is
+       recorded in the history now, taste or no taste. */
+    if (done && typeof recordFinishedBrew === "function") recordFinishedBrew();
     startBtn.textContent = done ? t("restart")
       : timer.running ? t("pause") : t("resume");
     resetBtn.disabled = false;
@@ -1716,7 +1920,9 @@
       requestWakeLock();
       timer.raf = setTimeout(tick, 200);
     }
-    if (onboarded) openBrewMode(startBtn);
+    /* Reopen the big brew screen only if it was open at refresh;
+       a minimized brew stays minimized. */
+    if (onboarded && data.brewModeOpen !== false) openBrewMode(startBtn);
   }
   /* Visual pour/finish cue: shows even when sound is off. */
   function flashBrew(kind){
@@ -2156,11 +2362,11 @@
   var brewModeOpener = null;
   var bmMarkerSignature = "";
   var bmLastAnnounced = null;
-  var brewRating = { taste:null, savedBrewId:null, beanId:null, recipe:null };
+  var brewRating = { sessionId:null, taste:null, savedBrewId:null, beanId:null, recipe:null };
   var ratingSaving = false;
 
   function resetBrewRating(captureBean){
-    brewRating = { taste:null, savedBrewId:null,
+    brewRating = { sessionId:null, taste:null, savedBrewId:null,
                    beanId: captureBean ? state.activeBeanId : null, recipe:null };
     paintRating();
   }
@@ -2397,12 +2603,16 @@
     if (!brewModeEl || !recipe || !recipe.steps.length) return;
     var elapsed = timer.elapsed;
     var bean = brewModeBean();
-    bmContext.innerHTML = escapeHtml(bean ? t("brewContextBean", { name: bean.name })
-                                          : t("brewModeTitle")) +
-      "<small>" + escapeHtml(t("brewModeContextRecipe", {
-        g: recipe.grams, total: recipe.total,
-        mode: recipe.ice > 0 ? t("modeIced") : t("modeHot")
-      })) + "</small>";
+    /* once done, the summary card below carries the bean and recipe,
+       so the top bar keeps only its title and stops repeating them */
+    bmContext.innerHTML = timer.done
+      ? escapeHtml(t("brewModeTitle"))
+      : escapeHtml(bean ? t("brewContextBean", { name: bean.name })
+                        : t("brewModeTitle")) +
+        "<small>" + escapeHtml(t("brewModeContextRecipe", {
+          g: recipe.grams, total: recipe.total,
+          mode: recipe.ice > 0 ? t("modeIced") : t("modeHot")
+        })) + "</small>";
     bmClock.textContent = fmtTime(elapsed);
     var ofParts = t("brewModeOf", { finish: "\u0001" }).split("\u0001");
     bmOf.innerHTML = escapeHtml(ofParts[0]) +
@@ -2582,15 +2792,50 @@
     var snapshot = brewRating.recipe ||
       (recipe && typeof currentRecipeSnapshot === "function"
         ? currentRecipeSnapshot() : null);
-    var summary = snapshot && typeof beanRecipeSummary === "function"
-      ? beanRecipeSummary(snapshot) : "";
-    bmRatingSummary.textContent = bean
-      ? bean.name + (summary ? " • " + summary : "") : summary;
-    var ratingTotal = $("bm-rating-total");
-    if (ratingTotal){
-      ratingTotal.hidden = timer.totalTime == null;
-      ratingTotal.textContent = timer.totalTime == null ? ""
-        : t("totalTimeDone", { time: fmtTime(timer.totalTime) });
+    if (snapshot){
+      var iced = snapshot.mode === "iced" || snapshot.ice > 0;
+      var cell = function(label, value, sub, cls){
+        return '<div class="brew-mode-summary-cell' + (cls ? " " + cls : "") +
+          '"><dt>' + escapeHtml(label) + "</dt><dd>" + value +
+          (sub ? "<small>" + escapeHtml(sub) + "</small>" : "") +
+          "</dd></div>";
+      };
+      var cells =
+        cell(t("summaryAmount"),
+             escapeHtml(t("summaryGrams", { g: snapshot.grams }))) +
+        cell(t("summaryWater"),
+             escapeHtml(t("summaryWaterMl", { total: snapshot.total })),
+             iced ? t("summaryWaterSplit",
+                      { hot: snapshot.hot, ice: snapshot.ice }) : "");
+      var hasRange = snapshot.finishFrom &&
+        snapshot.finishFrom < snapshot.finish;
+      cells += cell(t("summaryType"),
+                    escapeHtml(iced ? t("summaryIced") : t("summaryHot")),
+                    "", (iced ? "is-iced" : "") +
+                      (!hasRange && !snapshot.ratio ? " wide" : ""));
+      if (hasRange)
+        cells += cell(t("summaryFinishRange"),
+          '<span dir="ltr">' + fmtTime(snapshot.finishFrom) +
+          " – " + fmtTime(snapshot.finish) + "</span>");
+      else if (snapshot.ratio)
+        cells += cell(t("summaryRatio"),
+          '<span dir="ltr">1:' + escapeHtml(snapshot.ratio) + "</span>");
+      bmRatingSummary.innerHTML =
+        '<div class="brew-mode-summary-head"><span>' +
+          escapeHtml(bean ? t("summaryBean") : t("summaryRecipe")) +
+          "</span><b>" +
+          escapeHtml(bean ? bean.name
+            : t(snapshot.source === "custom"
+                ? "summaryCustomRecipe" : "summaryAutoRecipe")) +
+          '</b></div><dl class="brew-mode-summary-grid">' + cells + "</dl>" +
+        (timer.totalTime == null ? ""
+          : '<div class="brew-mode-summary-total"><span>' +
+            escapeHtml(t("summaryTotal")) + "</span><b>" +
+            fmtTime(timer.totalTime) + "</b></div>");
+      bmRatingSummary.hidden = false;
+    } else {
+      bmRatingSummary.innerHTML = "";
+      bmRatingSummary.hidden = true;
     }
     document.querySelectorAll("[data-rating-taste]").forEach(function(btn){
       btn.setAttribute("aria-pressed",
@@ -2601,43 +2846,18 @@
       : brewRating.taste === "balanced" ? t("ratingBalancedTip") : "";
     bmRatingStatus.textContent = brewRating.savedBrewId && bean
       ? t("ratingSaved", { name: bean.name })
-      : brewRating.taste && !bean ? t("ratingNoBean") : "";
+      : brewRating.savedBrewId ? t("ratingNoBean") : "";
   }
   function saveRating(taste){
-    if (ratingSaving) return;
     brewRating.taste = taste;
+    /* The brew is recorded in the history either way; with a bag it is
+       also linked into that bag's own history. */
+    var entry = typeof recordFinishedBrew === "function"
+      ? recordFinishedBrew() : null;
     paintRating();
     saveBrewState();
-    var bean = brewRating.beanId ? findBean(brewRating.beanId) : null;
-    if (!bean) return;
-    var snapshot = brewRating.recipe || currentRecipeSnapshot();
-    var existing = brewRating.savedBrewId
-      ? bean.brews.filter(function(b){ return b.id === brewRating.savedBrewId; })[0]
-      : null;
-    var previousTaste = existing ? existing.taste : null;
-    var previousLast = bean.lastBrewedAt, previousUpdated = bean.updatedAt;
-    var brew = existing || { id: beanId(), date: Date.now(), taste: taste,
-                             note: "", recipe: snapshot };
-    if (existing) existing.taste = taste;
-    else bean.brews.unshift(brew);
-    bean.lastBrewedAt = brew.date;
-    bean.updatedAt = Date.now();
-    ratingSaving = true;
-    saveBeansAndRender(t("beanBrewSaved", { name: bean.name })).then(function(){
-      ratingSaving = false;
-      brewRating.savedBrewId = brew.id;
-      paintRating();
-      saveBrewState();
-    }).catch(function(){
-      ratingSaving = false;
-      if (existing) existing.taste = previousTaste;
-      else bean.brews = bean.brews.filter(function(b){ return b.id !== brew.id; });
-      bean.lastBrewedAt = previousLast;
-      bean.updatedAt = previousUpdated;
-      renderBeans();
-      paintRating();
+    if (!entry || !lastHistorySaveOk)
       bmRatingStatus.textContent = t("ratingSaveError");
-    });
   }
   function openBrewMode(opener){
     if (!brewModeOpen){
@@ -2649,6 +2869,8 @@
       bmLastAnnounced = null;
     }
     if (recipe) paintTimer();
+    if (typeof saveBrewState === "function") saveBrewState();
+    saveState();
     var focusTarget = timer.done ? $("bm-rating-title") : bmPauseBtn;
     try { focusTarget.focus({ preventScroll: true }); }
     catch(e){ focusTarget.focus(); }
@@ -2667,6 +2889,8 @@
       catch(e){ brewModeOpener.focus(); }
     }
     brewModeOpener = null;
+    if (typeof saveBrewState === "function") saveBrewState();
+    saveState();
   }
   $("brew-mode-open").addEventListener("click", function(){ openBrewMode(this); });
   $("bm-minimize").addEventListener("click", function(){ closeBrewMode(true); });
@@ -2721,6 +2945,9 @@
     playBeep("finish");
     flashBrew("finish");
     brewRating.recipe = currentRecipeSnapshot();
+    /* Record the finished brew in the history right away, even if the
+       taste rating is never tapped and no bag was chosen. */
+    if (typeof recordFinishedBrew === "function") recordFinishedBrew();
     paintTimer();
     saveBrewState();
     /* Bring the quick taste rating up, even if brew mode was
@@ -2823,6 +3050,7 @@
         timer.prevElapsed = 0;
         restoredBrew = false;
         resetBrewRating(true);
+        brewRating.sessionId = beanId();
         if (pendingAgainBeanId) brewRating.beanId = pendingAgainBeanId;
         pendingAgainBeanId = null;
       } else {
@@ -2874,12 +3102,17 @@
     /* No skipping past the bloom: the start tap means it is poured. */
     $("prep-skip").hidden = !!recipe.bloomFlow;
   }
-  function openPrep(opener){
+  function openPrep(opener, options){
     prepOpener = opener || document.activeElement;
     paintPrep();
-    prepEl.querySelectorAll(".prep-item").forEach(function(item){
-      item.setAttribute("aria-pressed", "false");
+    var checked = options && options.restore && uiState.prep
+      ? (uiState.prep.checked || []) : [];
+    prepEl.querySelectorAll(".prep-item").forEach(function(item, i){
+      item.setAttribute("aria-pressed",
+        checked.indexOf(i) >= 0 ? "true" : "false");
     });
+    uiState.prep = { open:true, checked:checked.slice() };
+    saveState();
     prepEl.hidden = false;
     document.body.classList.add("prep-open");
     try { $("prep-title").focus({ preventScroll: true }); }
@@ -2887,6 +3120,8 @@
   }
   function closePrep(restoreFocus){
     if (prepEl.hidden) return;
+    uiState.prep = { open:false, checked:[] };
+    saveState();
     prepEl.hidden = true;
     document.body.classList.remove("prep-open");
     if (restoreFocus && prepOpener && document.contains(prepOpener)){
@@ -2899,10 +3134,17 @@
     closePrep(false);
     toggleTimer();
   }
-  prepEl.querySelectorAll(".prep-item").forEach(function(item){
+  prepEl.querySelectorAll(".prep-item").forEach(function(item, i){
     item.addEventListener("click", function(){
-      item.setAttribute("aria-pressed",
-        item.getAttribute("aria-pressed") === "true" ? "false" : "true");
+      var on = item.getAttribute("aria-pressed") !== "true";
+      item.setAttribute("aria-pressed", on ? "true" : "false");
+      var checked = uiState.prep && uiState.prep.checked
+        ? uiState.prep.checked.slice() : [];
+      var at = checked.indexOf(i);
+      if (on && at < 0) checked.push(i);
+      if (!on && at >= 0) checked.splice(at, 1);
+      uiState.prep = { open:true, checked:checked };
+      saveState();
     });
   });
   $("prep-start").addEventListener("click", confirmPrep);
@@ -3005,6 +3247,40 @@
     }
   });
 
+  function paintGlass(){
+    document.documentElement.dataset.glass = state.glass ? "on" : "off";
+    document.documentElement.style.setProperty("--glass-amt", String(state.glassLevel / 100));
+    document.querySelectorAll("[data-glass-toggle]").forEach(function(btn){
+      btn.setAttribute("aria-pressed", state.glass ? "true" : "false");
+      btn.textContent = state.glass ? t("glassOn") : t("glassOff");
+    });
+    document.querySelectorAll("[data-glass-level]").forEach(function(input){
+      if (Number(input.value) !== state.glassLevel) input.value = state.glassLevel;
+      input.disabled = !state.glass;
+      input.setAttribute("aria-valuetext", state.glassLevel + "%");
+      var row = input.closest(".glass-level-row");
+      if (row) row.classList.toggle("is-off", !state.glass);
+    });
+    document.querySelectorAll("[data-glass-level-value]").forEach(function(out){
+      out.textContent = state.glassLevel + "%";
+    });
+  }
+  document.querySelectorAll("[data-glass-toggle]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.glass = !state.glass;
+      paintGlass();
+      saveState();
+    });
+  });
+  document.querySelectorAll("[data-glass-level]").forEach(function(input){
+    input.addEventListener("input", function(){
+      state.glassLevel = Math.max(0, Math.min(100, Math.round(Number(input.value) || 0)));
+      paintGlass();
+      saveState();
+    });
+  });
+  paintGlass();
+
   var soundBtn = $("sound-toggle");
   function paintSound(){
     soundBtn.setAttribute("aria-pressed", state.sound ? "true" : "false");
@@ -3030,7 +3306,7 @@
   var beans = [];
   var beansLoaded = false;
   var editingBeanId = null;
-  var selectedBeanId = null;
+  var selectedBeanId = uiState.selectedBeanId || state.activeBeanId || null;
   var beanPhotoData = "";
   var beanDbPromise = null;
 
@@ -3051,6 +3327,7 @@
     if (!steps.length) return null;
     var lastAt = steps.reduce(function(max, step){ return Math.max(max, step.at); }, 0);
     return {
+      name: typeof raw.name === "string" ? raw.name : "",
       source: raw.source === "auto" ? "auto" : "custom",
       lang: raw.lang === "en" ? "en" : "ar",
       grams: clampNum(raw.grams, 1, 200, 20),
@@ -3075,8 +3352,12 @@
       return {
         id: typeof brew.id === "string" ? brew.id : beanId(),
         date: Number(brew.date) || Date.now(),
-        taste: ["sour", "balanced", "bitter"].indexOf(brew.taste) >= 0 ? brew.taste : "balanced",
+        taste: ["sour", "balanced", "bitter"].indexOf(brew.taste) >= 0 ? brew.taste : null,
+        title: typeof brew.title === "string" ? brew.title : "",
+        favorite: brew.favorite === true,
         note: typeof brew.note === "string" ? brew.note : "",
+        totalTime: isFinite(Number(brew.totalTime)) && Number(brew.totalTime) > 0
+          ? Number(brew.totalTime) : null,
         recipe: sanitizeBeanRecipe(brew.recipe)
       };
     }).sort(function(a,b){ return b.date - a.date; }) : [];
@@ -3121,6 +3402,45 @@
       return Array.isArray(parsed) ? parsed.map(sanitizeBean).filter(Boolean) : [];
     } catch(e){ return []; }
   }
+  /* Bags may exist in more than one store on this device: IndexedDB,
+     the older localStorage copy, or a key from an older version.
+     Merge them all (union of brew history per bag) instead of letting
+     one store shadow the others, and never delete the old copy. */
+  function mergeBeanLists(primary, secondary){
+    var byId = {}, order = [];
+    function add(bean){
+      var existing = byId[bean.id];
+      if (!existing){ byId[bean.id] = bean; order.push(bean.id); return; }
+      var newer = (bean.updatedAt || 0) >= (existing.updatedAt || 0)
+        ? bean : existing;
+      var older = newer === bean ? existing : bean;
+      var brewsById = {};
+      older.brews.forEach(function(brew){ brewsById[brew.id] = brew; });
+      newer.brews.forEach(function(brew){
+        var cur = brewsById[brew.id];
+        if (!cur){ brewsById[brew.id] = brew; return; }
+        if (!brew.taste && cur.taste) brew.taste = cur.taste;
+        if (!brew.title && cur.title) brew.title = cur.title;
+        if (!brew.note && cur.note) brew.note = cur.note;
+        if (!brew.recipe && cur.recipe) brew.recipe = cur.recipe;
+        if (!brew.totalTime && cur.totalTime) brew.totalTime = cur.totalTime;
+        brewsById[brew.id] = brew;
+      });
+      newer.brews = Object.keys(brewsById).map(function(k){
+        return brewsById[k];
+      }).sort(function(a,b){ return b.date - a.date; });
+      if (!newer.photo && older.photo) newer.photo = older.photo;
+      if (!newer.recipe && older.recipe) newer.recipe = older.recipe;
+      if (!newer.cupProfile && older.cupProfile)
+        newer.cupProfile = older.cupProfile;
+      newer.lastBrewedAt = newer.brews.length ? newer.brews[0].date
+        : (newer.lastBrewedAt || older.lastBrewedAt || null);
+      byId[bean.id] = newer;
+    }
+    (secondary || []).forEach(add);
+    (primary || []).forEach(add);
+    return order.map(function(id){ return byId[id]; });
+  }
   function loadBeans(){
     return openBeanDb().then(function(db){
       return new Promise(function(resolve, reject){
@@ -3130,21 +3450,16 @@
         request.onerror = function(){ reject(request.error); };
       });
     }).then(function(rows){
-      beans = rows.map(sanitizeBean).filter(Boolean);
-      if (!beans.length){
-        var localBeans = readBeansFromLocal();
-        if (localBeans.length){
-          beans = localBeans;
-          return persistBeans().then(function(){
-            try { localStorage.removeItem("rashfa-beans-v1"); } catch(e){}
-          });
-        }
-      }
+      beans = mergeBeanLists(
+        rows.map(sanitizeBean).filter(Boolean),
+        mergeBeanLists(readBeansFromLocal(), legacyStoredData().beans));
+      return persistBeans().catch(function(){});
     }).catch(function(){
-      beans = readBeansFromLocal();
+      beans = mergeBeanLists(readBeansFromLocal(), legacyStoredData().beans);
     }).then(function(){
       beansLoaded = true;
       renderBeans();
+      syncBrewHistory();
     });
   }
   function persistBeans(){
@@ -3158,10 +3473,1115 @@
         tx.onerror = function(){ reject(tx.error); };
         tx.onabort = function(){ reject(tx.error); };
       });
+    }).then(function(){
+      /* Keep a second copy in localStorage so the bags and their brew
+         history survive even if IndexedDB is cleared on its own.
+         Best effort: photos may exceed the localStorage quota. */
+      try { localStorage.setItem("rashfa-beans-v1", JSON.stringify(beans)); }
+      catch(e){}
     }).catch(function(){
       localStorage.setItem("rashfa-beans-v1", JSON.stringify(beans));
     });
   }
+  /* ---------- brew history ----------
+     Every finished brew is recorded here (rashfa-brews-v1), linked to
+     its coffee bag when one was chosen, and shown on the My Recipes
+     page. Entries that only exist inside a bag, in an older storage
+     key, or in a finished-but-unrated brew are recovered into this
+     list on load; nothing old is deleted. */
+  var BREWS_KEY = "rashfa-brews-v1";
+  var brewHistory = [];
+  var lastHistorySaveOk = true;
+  function sanitizeBrewEntry(raw){
+    if (!raw || typeof raw !== "object") return null;
+    var date = Number(raw.date) || Number(raw.savedAt) || 0;
+    if (!date) return null;
+    return {
+      id: typeof raw.id === "string" && raw.id ? raw.id
+        : "brew-" + Math.round(date),
+      date: date,
+      beanId: typeof raw.beanId === "string" ? raw.beanId : null,
+      beanName: typeof raw.beanName === "string" ? raw.beanName : "",
+      taste: ["sour","balanced","bitter"].indexOf(raw.taste) >= 0
+        ? raw.taste : null,
+      title: typeof raw.title === "string" ? raw.title : "",
+      favorite: raw.favorite === true,
+      note: typeof raw.note === "string" ? raw.note : "",
+      totalTime: isFinite(Number(raw.totalTime)) && Number(raw.totalTime) > 0
+        ? Number(raw.totalTime) : null,
+      recipe: sanitizeBeanRecipe(raw.recipe)
+    };
+  }
+  function loadBrewHistory(){
+    try {
+      var parsed = JSON.parse(localStorage.getItem(BREWS_KEY) || "[]");
+      brewHistory = Array.isArray(parsed)
+        ? parsed.map(sanitizeBrewEntry).filter(Boolean) : [];
+    } catch(e){ brewHistory = []; }
+    return brewHistory;
+  }
+  function persistBrewHistory(){
+    try {
+      localStorage.setItem(BREWS_KEY, JSON.stringify(brewHistory));
+      lastHistorySaveOk = true;
+    } catch(e){ lastHistorySaveOk = false; }
+    return lastHistorySaveOk;
+  }
+  /* Older versions / other stores on this same origin may hold bags or
+     brews under different rashfa* keys. Read them all, delete none.
+     (Data saved on a different origin — e.g. the installed GitHub
+     Pages app vs this preview — is a separate store the browser will
+     not let this page read.) */
+  function legacyStoredData(){
+    var beansFound = [], brewsFound = [];
+    var known = { "rashfa-v1":1, "rashfa-beans-v1":1, "rashfa-brew-v1":1,
+                  "rashfa-brews-v1":1, "rashfa-install-dismissed":1,
+                  "rashfa-draft-photo":1 };
+    function collect(node, depth){
+      if (!node || depth > 3) return;
+      if (Array.isArray(node)){
+        node.forEach(function(item){ collect(item, depth + 1); });
+        return;
+      }
+      if (typeof node !== "object") return;
+      if (Array.isArray(node.brews) && typeof node.name === "string"){
+        var bean = sanitizeBean(node);
+        if (bean) beansFound.push(bean);
+        return;
+      }
+      if ((node.date || node.savedAt) && (node.taste || node.recipe)){
+        var entry = sanitizeBrewEntry(node);
+        if (entry) brewsFound.push(entry);
+        return;
+      }
+      ["beans","brews","history","brewHistory","entries"].forEach(function(k){
+        if (Array.isArray(node[k])) collect(node[k], depth + 1);
+      });
+    }
+    try {
+      for (var i = 0; i < localStorage.length; i++){
+        var key = localStorage.key(i);
+        if (!key || known[key]
+            || key.toLowerCase().indexOf("rashfa") < 0) continue;
+        var parsed = null;
+        try { parsed = JSON.parse(localStorage.getItem(key) || "null"); }
+        catch(e){ continue; }
+        collect(parsed, 0);
+      }
+    } catch(e){}
+    return { beans: beansFound, brews: brewsFound };
+  }
+  function mergeBrewEntries(lists){
+    var byId = {};
+    lists.forEach(function(list){
+      (list || []).forEach(function(entry){
+        if (!entry) return;
+        var cur = byId[entry.id];
+        if (!cur){ byId[entry.id] = entry; return; }
+        if (!cur.taste && entry.taste) cur.taste = entry.taste;
+        if (!cur.title && entry.title) cur.title = entry.title;
+        if (entry.favorite) cur.favorite = true;
+        if (!cur.note && entry.note) cur.note = entry.note;
+        if (!cur.recipe && entry.recipe) cur.recipe = entry.recipe;
+        if (!cur.beanId && entry.beanId) cur.beanId = entry.beanId;
+        if (!cur.beanName && entry.beanName) cur.beanName = entry.beanName;
+        if (!cur.totalTime && entry.totalTime)
+          cur.totalTime = entry.totalTime;
+      });
+    });
+    return Object.keys(byId).map(function(k){ return byId[k]; })
+      .sort(function(a,b){ return b.date - a.date; });
+  }
+  function syncEntryToBean(entry, bean, skipPersist){
+    var existing = bean.brews.filter(function(b){
+      return b.id === entry.id;
+    })[0];
+    var changed = false;
+    if (existing){
+      /* The history entry is authoritative (edits, favorite toggles);
+         gaps were already filled from the bag copy during the merge,
+         so overwriting here cannot lose older data. */
+      var fields = {
+        date: entry.date,
+        taste: entry.taste || null,
+        title: entry.title || "",
+        favorite: entry.favorite === true,
+        note: entry.note || "",
+        totalTime: entry.totalTime || null,
+        recipe: entry.recipe || existing.recipe || null
+      };
+      Object.keys(fields).forEach(function(k){
+        if (existing[k] !== fields[k]){ existing[k] = fields[k]; changed = true; }
+      });
+    } else {
+      bean.brews.unshift({ id: entry.id, date: entry.date,
+        taste: entry.taste || null, title: entry.title || "",
+        favorite: entry.favorite === true, note: entry.note || "",
+        totalTime: entry.totalTime || null,
+        recipe: entry.recipe || null });
+      changed = true;
+    }
+    if (changed){
+      bean.brews.sort(function(a,b){ return b.date - a.date; });
+      bean.lastBrewedAt = bean.brews.length ? bean.brews[0].date : null;
+      if (!skipPersist)
+        persistBeans().then(function(){ renderBeans(); })
+          .catch(function(){});
+    }
+    return changed;
+  }
+  function syncBrewHistory(){
+    var fromBeans = [];
+    beans.forEach(function(bean){
+      bean.brews.forEach(function(brew){
+        fromBeans.push({ id: brew.id, date: brew.date, beanId: bean.id,
+          beanName: bean.name, taste: brew.taste || null,
+          title: brew.title || "", favorite: brew.favorite === true,
+          note: brew.note || "", totalTime: brew.totalTime || null,
+          recipe: brew.recipe || null });
+      });
+    });
+    /* A finished brew saved by the timer but never rated/recorded
+       (older versions only kept it here for 12 hours). */
+    var fromTimer = [];
+    try {
+      var saved = JSON.parse(localStorage.getItem("rashfa-brew-v1") || "null");
+      if (saved && saved.done && (saved.taste || saved.savedBrewId)){
+        var recovered = sanitizeBrewEntry({
+          id: saved.savedBrewId || saved.sessionId
+            || ("brew-" + Math.round(Number(saved.startAt) || saved.savedAt)),
+          date: Number(saved.savedAt) || Date.now(),
+          beanId: saved.beanId || null,
+          taste: saved.taste || null,
+          totalTime: saved.totalTime || null,
+          recipe: null
+        });
+        if (recovered) fromTimer.push(recovered);
+      }
+    } catch(e){}
+    brewHistory = mergeBrewEntries([brewHistory, fromBeans,
+      legacyStoredData().brews, fromTimer]);
+    var beansChanged = false;
+    brewHistory.forEach(function(entry){
+      if (!entry.beanId) return;
+      var bean = findBean(entry.beanId);
+      if (!bean) return;
+      if (!entry.beanName) entry.beanName = bean.name;
+      if (syncEntryToBean(entry, bean, true)) beansChanged = true;
+    });
+    persistBrewHistory();
+    if (beansChanged && beansLoaded){
+      persistBeans().then(function(){ renderBeans(); })
+        .catch(function(){});
+    }
+    renderHistory();
+  }
+  function recordFinishedBrew(){
+    if (typeof brewRating === "undefined" || !brewRating) return null;
+    var id = brewRating.sessionId || brewRating.savedBrewId
+      || ("brew-" + Date.now().toString(36));
+    brewRating.sessionId = id;
+    var bean = brewRating.beanId ? findBean(brewRating.beanId) : null;
+    var snapshot = brewRating.recipe
+      || (recipe ? currentRecipeSnapshot() : null);
+    var existing = brewHistory.filter(function(e){
+      return e.id === id;
+    })[0];
+    var entry = existing || {
+      id: id, date: Date.now(),
+      beanId: brewRating.beanId || null,
+      beanName: bean ? bean.name : "",
+      taste: brewRating.taste || null, title: "", favorite: false, note: "",
+      totalTime: timer.totalTime || null, recipe: snapshot
+    };
+    if (existing){
+      if (brewRating.taste) existing.taste = brewRating.taste;
+      if (snapshot && !existing.recipe) existing.recipe = snapshot;
+      if (timer.totalTime) existing.totalTime = timer.totalTime;
+      if (bean){ existing.beanId = bean.id; existing.beanName = bean.name; }
+    } else {
+      brewHistory.unshift(entry);
+      brewHistory.sort(function(a,b){ return b.date - a.date; });
+    }
+    brewRating.savedBrewId = id;
+    persistBrewHistory();
+    if (bean) syncEntryToBean(entry, bean, false);
+    renderHistory();
+    return entry;
+  }
+  /* One finished brew as a tidy card: title + taste badge, clear date,
+     a labelled info grid (coffee, water, type, finish, total time) and
+     the pours as a small table (pour, time, amount, scale target) so
+     numbers never wrap or flip inside a long RTL line. Shared by the
+     brew-history list and each bean bag's own history. */
+  function brewEntryHtml(entry, opts){
+    opts = opts || {};
+    var recipeData = entry.recipe || null;
+    var iced = !!(recipeData
+      && (recipeData.mode === "iced" || recipeData.ice > 0));
+    var badge = '<span class="history-taste is-'
+      + (entry.taste || "none") + '">'
+      + escapeHtml(tasteLabel(entry.taste)) + "</span>";
+    var dateText = escapeHtml(formatBeanDate(entry.date, true));
+    var titleBlock = opts.title
+      ? '<div class="history-entry-title">'
+        + (opts.label ? "<small>" + escapeHtml(opts.label) + "</small>" : "")
+        + "<b>" + escapeHtml(opts.title) + "</b></div>"
+      : '<div class="history-entry-title">'
+        + (entry.title ? "<b>" + escapeHtml(entry.title) + "</b>"
+            + '<small>' + dateText + "</small>"
+          : '<b class="is-date">' + dateText + "</b>")
+        + "</div>";
+    var dateHtml = opts.title
+      ? '<p class="history-date">'
+        + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'
+        + "<span>" + dateText + "</span></p>"
+      : "";
+    var grid = "";
+    if (recipeData){
+      var cell = function(label, value, sub, cls){
+        return '<div class="history-cell' + (cls ? " " + cls : "")
+          + '"><dt>' + escapeHtml(label) + "</dt><dd>" + value
+          + (sub ? "<small>" + escapeHtml(sub) + "</small>" : "")
+          + "</dd></div>";
+      };
+      var hasRange = recipeData.finishFrom
+        && recipeData.finishFrom < recipeData.finish;
+      grid = '<dl class="history-grid">'
+        + cell(t("summaryAmount"),
+            escapeHtml(t("summaryGrams", { g: recipeData.grams })))
+        + cell(t("summaryWater"),
+            escapeHtml(t("summaryWaterMl", { total: recipeData.total })),
+            iced ? t("summaryWaterSplit",
+                     { hot: recipeData.hot, ice: recipeData.ice }) : "")
+        + cell(t("summaryType"),
+            escapeHtml(iced ? t("summaryIced") : t("summaryHot")),
+            "", iced ? "is-iced" : "")
+        + cell(hasRange ? t("summaryFinishRange") : t("summaryFinish"),
+            '<span dir="ltr">' + escapeHtml(beanRecipeFinish(recipeData))
+            + "</span>")
+        + "</dl>";
+    }
+    var total = entry.totalTime
+      ? '<div class="history-total"><span>'
+        + escapeHtml(t("summaryTotal")) + "</span><b>"
+        + fmtTime(entry.totalTime) + "</b></div>"
+      : "";
+    var pours = "";
+    if (recipeData && recipeData.steps && recipeData.steps.length){
+      var scale = 0;
+      var rows = recipeData.steps.map(function(step, index){
+        scale += Number(step.amount) || 0;
+        var name = translateDefaultName(step.name || "",
+          recipeData.lang || lang, lang)
+          || (t("historyPourCol") + " " + (index + 1));
+        return "<tr><td>" + escapeHtml(name) + "</td>"
+          + '<td><span dir="ltr">' + fmtTime(step.at) + "</span></td>"
+          + "<td><bdi>" + escapeHtml(step.amount) + " "
+          + escapeHtml(t("ml")) + "</bdi></td>"
+          + '<td class="history-scale"><bdi>' + escapeHtml(scale) + " "
+          + escapeHtml(t("ml")) + "</bdi></td></tr>";
+      }).join("");
+      pours = '<h3 class="history-pours-title">'
+        + escapeHtml(t("historyPours")) + "</h3>"
+        + '<div class="history-pours-wrap"><table class="history-pours">'
+        + "<thead><tr><th>" + escapeHtml(t("historyPourCol")) + "</th>"
+        + "<th>" + escapeHtml(t("historyPourTime")) + "</th>"
+        + "<th>" + escapeHtml(t("historyPourAmount")) + "</th>"
+        + "<th>" + escapeHtml(t("historyPourScale")) + "</th></tr></thead>"
+        + "<tbody>" + rows + "</tbody></table></div>";
+    }
+    var editIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
+    var starIcon = '<svg viewBox="0 0 24 24" fill="' + (entry.favorite ? "currentColor" : "none") + '" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>';
+    var trashIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg>';
+    var xIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    var favLabel = t(entry.favorite
+      ? "entryFavoriteRemoveAria" : "entryFavoriteAddAria");
+    /* Icon-only buttons: no visible words, the name lives in
+       aria-label (and title for desktop hover). */
+    var actionBtn = function(cls, action, icon, label, extra){
+      return '<button type="button" class="' + cls + '" data-entry-action="'
+        + action + '" data-entry-id="' + escapeHtml(entry.id) + '"'
+        + ' aria-label="' + escapeHtml(label) + '"'
+        + ' title="' + escapeHtml(label) + '"'
+        + (extra || "") + ">" + icon + "</button>";
+    };
+    /* Swipe feedback panels (visual only, never tapped, icon
+       only): a full swipe right adds to Favorites, a full swipe
+       left opens the delete confirmation. Edit is not a swipe
+       action — it stays on the top-corner icon cluster. */
+    var swipePanels =
+      '<div class="swipe-actions is-left" aria-hidden="true">'
+      + '<div class="swipe-action is-favorite'
+      + (entry.favorite ? " is-on" : "") + '">' + starIcon
+      + '</div></div><div class="swipe-actions is-right" aria-hidden="true">'
+      + '<div class="swipe-action is-delete">' + trashIcon
+      + "</div></div>";
+    /* Top-corner cluster: star, pencil, then the circular X at
+       the extreme corner (last in DOM = corner side in RTL
+       and LTR alike). */
+    var visibleActions =
+      '<div class="entry-actions" role="group" aria-label="'
+      + escapeHtml(t("entryActionsAria")) + '">'
+      + actionBtn("entry-action is-favorite", "favorite", starIcon,
+          favLabel, ' aria-pressed="' + (entry.favorite ? "true" : "false") + '"')
+      + actionBtn("entry-action is-edit", "edit", editIcon,
+          t("entryEditAria"))
+      + actionBtn("entry-action is-delete", "delete", xIcon,
+          t("entryDeleteAria"))
+      + "</div>";
+    /* Direct brew button: prepares this card's exact recipe (and its
+       coffee bag, when it has one) and opens the brew screen ready —
+       the timer itself only starts from the bloom/prep step there.
+       Cards with no saved recipe have nothing to follow, so no button. */
+    var brewIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5z"/></svg>';
+    var brewBtn = recipeData
+      ? '<button type="button" class="btn primary entry-brew-btn"'
+        + ' data-entry-action="brew" data-entry-id="'
+        + escapeHtml(entry.id) + '" aria-label="'
+        + escapeHtml(t("entryBrewAria", {
+            title: opts.title || entryDisplayTitle(entry) })) + '">'
+        + brewIcon + "<span>" + escapeHtml(t("entryBrew"))
+        + "</span></button>"
+      : "";
+    return '<li class="history-entry swipe-item" data-entry-id="'
+      + escapeHtml(entry.id) + '">' + swipePanels
+      + '<div class="swipe-content">'
+      + '<div class="history-entry-head">' + titleBlock + visibleActions
+      + '</div><div class="history-entry-meta">' + dateHtml + badge + "</div>"
+      + grid + total + pours
+      + (entry.note ? '<p class="history-note">'
+          + escapeHtml(entry.note) + "</p>" : "")
+      + brewBtn
+      + (opts.bean ? '<button type="button" class="history-open" '
+          + 'data-history-bean="' + escapeHtml(opts.bean.id) + '">'
+          + escapeHtml(t("historyOpenBean")) + "</button>" : "")
+      + "</div></li>";
+  }
+  function entryCardHtml(entry){
+    var bean = entry.beanId ? findBean(entry.beanId) : null;
+    var beanName = entry.beanName || (bean ? bean.name : "");
+    var title = entry.title || beanName
+      || (entry.recipe && entry.recipe.name)
+      || (entry.recipe
+        ? t(entry.recipe.source === "custom"
+            ? "summaryCustomRecipe" : "summaryAutoRecipe")
+        : t("historyNoBean"));
+    return brewEntryHtml(entry, {
+      title: title,
+      label: entry.title ? t("summaryRecipe")
+        : beanName ? t("summaryBean")
+        : entry.recipe ? t("summaryRecipe") : "",
+      bean: bean
+    });
+  }
+  function renderHistory(){
+    var box = $("history-list");
+    if (!box) return;
+    var visible = brewHistory.filter(function(entry){
+      return !(typeof isPendingDelete === "function"
+        && isPendingDelete(entry.id));
+    });
+    var favorites = visible.filter(function(entry){ return entry.favorite; });
+    /* the drawer's «المفضلة» item always carries the live counter */
+    var drawerCount = $("drawer-favorites-count");
+    if (drawerCount) drawerCount.textContent = String(favorites.length);
+    var drawerFavLink = $("drawer-favorites-link");
+    if (drawerFavLink)
+      drawerFavLink.setAttribute("aria-label",
+        t("favoritesDrawerAria", { n: favorites.length }));
+    var favBox = $("favorites-list");
+    if (favBox){
+      var favCount = $("favorites-count");
+      if (favCount) favCount.textContent = favorites.length
+        ? t("favoritesCount", { n: favorites.length }) : "";
+      favBox.innerHTML = favorites.length
+        ? '<ul class="bean-history-list history-list favorites-list">'
+          + favorites.map(entryCardHtml).join("") + "</ul>"
+        : '<p class="history-empty">' + escapeHtml(t("favoritesEmpty")) + "</p>";
+    }
+    var count = $("history-count");
+    if (count) count.textContent = visible.length
+      ? t("historyCount", { n: visible.length }) : "";
+    if (!visible.length){
+      box.innerHTML = '<p class="history-empty">'
+        + escapeHtml(t("historyEmpty")) + "</p>";
+      return;
+    }
+    box.innerHTML = '<ul class="bean-history-list history-list">'
+      + visible.map(entryCardHtml).join("") + "</ul>";
+  }
+  /* ---------- entry actions: swipe, edit, favorite, delete ----------
+     A full swipe right adds the entry to Favorites at once; a
+     full swipe left opens the delete confirmation at once — same
+     physical directions in RTL and LTR, no second tap. Edit is
+     only on the top-corner icon cluster of each entry, which also
+     keeps Favorite/Delete for anyone who does not swipe and is
+     the keyboard/AT path (the swipe panels are aria-hidden
+     feedback only). Delete asks for confirmation first, then
+     runs a 5-second countdown toast with Undo; the entry is only
+     removed from storage when it expires. */
+  var pendingDeletes = {}; // entry id -> { entry, title, beanId, endsAt, timer, el }
+  var editingEntryId = null;
+  var deletingEntryId = null;
+  var suppressEntryClickUntil = 0;
+
+  function isPendingDelete(id){ return !!pendingDeletes[id]; }
+  function findEntry(id){
+    return brewHistory.filter(function(e){ return e.id === id; })[0] || null;
+  }
+  function entryDisplayTitle(entry){
+    if (!entry) return "";
+    if (entry.title) return entry.title;
+    var bean = entry.beanId ? findBean(entry.beanId) : null;
+    if (entry.beanName) return entry.beanName;
+    if (bean) return bean.name;
+    if (entry.recipe && entry.recipe.name) return entry.recipe.name;
+    if (entry.recipe)
+      return t(entry.recipe.source === "custom"
+        ? "summaryCustomRecipe" : "summaryAutoRecipe");
+    return t("historyNoBean");
+  }
+  function persistEntryChange(entry){
+    persistBrewHistory();
+    if (entry && entry.beanId){
+      var bean = findBean(entry.beanId);
+      if (bean && syncEntryToBean(entry, bean, true)){
+        bean.updatedAt = Date.now();
+        persistBeans().then(function(){ renderBeans(); })
+          .catch(function(){});
+      }
+    }
+    renderHistory();
+    renderBeans();
+  }
+
+  /* ----- toasts ----- */
+  function showToast(message){
+    var stack = $("toast-stack");
+    if (!stack) return null;
+    var el = document.createElement("div");
+    el.className = "toast";
+    el.setAttribute("role", "status");
+    var text = document.createElement("span");
+    text.className = "toast-text";
+    text.textContent = message;
+    el.appendChild(text);
+    stack.appendChild(el);
+    setTimeout(function(){
+      if (el.parentNode) el.parentNode.removeChild(el);
+    }, 2800);
+    return el;
+  }
+
+  /* ----- favorite ----- */
+  function toggleEntryFavorite(entry){
+    entry.favorite = !entry.favorite;
+    persistEntryChange(entry);
+    showToast(t(entry.favorite ? "entryAddedFavorite" : "entryRemovedFavorite",
+      { title: entryDisplayTitle(entry) }));
+  }
+  /* Full swipe right only ever adds — swiping an entry that is
+     already a favorite keeps it there (removing stays on the
+     visible Favorite button). */
+  function addEntryFavorite(entry){
+    if (entry.favorite){
+      showToast(t("entryAlreadyFavorite",
+        { title: entryDisplayTitle(entry) }));
+      return;
+    }
+    entry.favorite = true;
+    persistEntryChange(entry);
+    showToast(t("entryAddedFavorite",
+      { title: entryDisplayTitle(entry) }));
+  }
+
+  /* ----- brew this recipe, straight from the card -----
+     Prepares the card's exact coffee amount, water, hot/iced type,
+     and pours — plus its coffee bag when it has one (no bag means
+     the brew is captured without one, never under a stale bag) —
+     then opens the full-screen brew ready at 0:00. The timer does
+     not start here: for the auto recipe the ready screen shows the
+     bloom pour first, and the count only begins from the usual
+     prep/bloom step. A brew already in progress is never discarded
+     silently; it opens instead, with a note to finish it first. */
+  function brewEntryRecipe(entry){
+    var data = entry && entry.recipe;
+    if (!data || !data.steps || !data.steps.length) return;
+    if (timer.started && !timer.done){
+      showToast(t("entryBrewBusy"));
+      openBrewMode(startBtn);
+      return;
+    }
+    var bean = entry.beanId ? findBean(entry.beanId) : null;
+    /* An untouched auto recipe goes back through the auto flow, so
+       the bloom-first timing (pour, then start the 45s count) is
+       exactly as it was. If the entry was edited so its pours or
+       water no longer match the auto math, it is applied as a
+       custom recipe instead, keeping every pour as shown. */
+    var useAuto = false;
+    if (data.source === "auto" && [14, 15, 16].indexOf(data.ratio) >= 0
+        && data.grams >= 5 && data.grams <= 100){
+      var prev = { grams: state.grams, mode: state.mode,
+                   ratio: state.ratio };
+      state.grams = Math.round(data.grams * 10) / 10;
+      state.mode = data.mode === "iced" ? "iced" : "hot";
+      state.ratio = data.ratio;
+      var auto = computeAuto();
+      useAuto = auto.total === data.total && auto.hot === data.hot
+        && auto.ice === data.ice && auto.finish === data.finish
+        && auto.steps.length === data.steps.length
+        && auto.steps.every(function(step, i){
+             var saved = data.steps[i];
+             return step.amount === saved.amount && step.at === saved.at
+               && step.name === translateDefaultName(saved.name,
+                    data.lang || lang, lang);
+           });
+      if (!useAuto){
+        state.grams = prev.grams;
+        state.mode = prev.mode;
+        state.ratio = prev.ratio;
+      }
+    }
+    if (useAuto){
+      setSource(false);
+    } else {
+      state.grams = Math.max(5, Math.min(100,
+        Math.round(data.grams * 10) / 10));
+      state.mode = data.ice > 0 ? "iced" : "hot";
+      if ([14, 15, 16].indexOf(data.ratio) >= 0) state.ratio = data.ratio;
+      state.custom = {
+        name: entry.title || data.name || (bean ? bean.name : ""),
+        grams: data.grams,
+        hot: data.hot,
+        ice: data.ice,
+        temp: data.temp,
+        grind: translateDefaultName(data.grind, data.lang || lang, lang),
+        finish: data.finish,
+        notes: entry.note || "",
+        steps: data.steps.map(function(step){
+          return {
+            name: translateDefaultName(step.name, data.lang || lang, lang),
+            amount: step.amount,
+            at: step.at
+          };
+        })
+      };
+      fillCustomForm();
+      setSource(true);
+    }
+    gramsInput.value = state.grams;
+    gramsRange.value = Math.max(10, Math.min(50, state.grams));
+    paintMode();
+    paintRatio();
+    state.cup.mode = state.mode;
+    state.activeBeanId = bean ? bean.id : null;
+    selectedBeanId = bean ? bean.id : null;
+    pendingAgainBeanId = null;
+    resetBrewRating(false);
+    updateBrewContext();
+    saveState();
+    showPage("brew", { keepSource: true });
+    openBrewMode(startBtn);
+  }
+  /* A bag's own history card carries the same entry id; if the
+     history list has not merged it yet, build the entry from the
+     bag so its brew button still works. */
+  function findBeanBrewEntry(id){
+    var found = null;
+    (typeof beans !== "undefined" ? beans : []).forEach(function(bean){
+      if (found) return;
+      (bean.brews || []).forEach(function(brew){
+        if (!found && brew.id === id)
+          found = { id: brew.id, beanId: bean.id, beanName: bean.name,
+                    title: brew.title || "", note: brew.note || "",
+                    recipe: brew.recipe || null };
+      });
+    });
+    return found;
+  }
+
+  /* ----- delete: confirm dialog, then 5s undo countdown ----- */
+  function openDeleteConfirm(entry){
+    deletingEntryId = entry.id;
+    $("entry-delete-text").textContent =
+      t("entryDeleteConfirm", { title: entryDisplayTitle(entry) });
+    var dialog = $("entry-delete-dialog");
+    if (typeof dialog.showModal === "function") dialog.showModal();
+    else dialog.setAttribute("open", "");
+    setTimeout(function(){ $("entry-delete-cancel").focus(); }, 50);
+  }
+  function closeDeleteConfirm(){
+    deletingEntryId = null;
+    var dialog = $("entry-delete-dialog");
+    if (dialog.open && typeof dialog.close === "function") dialog.close();
+    else dialog.removeAttribute("open");
+  }
+  function startPendingDelete(entry){
+    if (!entry || pendingDeletes[entry.id]) return;
+    var title = entryDisplayTitle(entry);
+    var stack = $("toast-stack");
+    var el = document.createElement("div");
+    el.className = "toast is-delete";
+    el.setAttribute("role", "status");
+    var sr = document.createElement("span");
+    sr.className = "sr-only";
+    sr.textContent = t("entryDeletePending", { title: title });
+    var text = document.createElement("span");
+    text.className = "toast-text";
+    text.setAttribute("aria-hidden", "true");
+    var undo = document.createElement("button");
+    undo.type = "button";
+    undo.className = "toast-undo";
+    undo.textContent = t("entryUndo");
+    var progress = document.createElement("span");
+    progress.className = "toast-progress";
+    progress.setAttribute("aria-hidden", "true");
+    el.appendChild(sr);
+    el.appendChild(text);
+    el.appendChild(undo);
+    el.appendChild(progress);
+    if (stack) stack.appendChild(el);
+    var pending = {
+      entry: entry, title: title, beanId: entry.beanId || null,
+      endsAt: Date.now() + 5000, el: el, timer: null, lastSecond: -1
+    };
+    pendingDeletes[entry.id] = pending;
+    undo.addEventListener("click", function(){
+      undoPendingDelete(entry.id);
+    });
+    function tick(){
+      var remaining = pending.endsAt - Date.now();
+      if (remaining <= 0){ finalizePendingDelete(entry.id); return; }
+      var seconds = Math.ceil(remaining / 1000);
+      if (seconds !== pending.lastSecond){
+        pending.lastSecond = seconds;
+        text.textContent = t("entryDeleteCountdown",
+          { title: title, seconds: seconds });
+        undo.textContent = t("entryUndo");
+      }
+      progress.style.transform =
+        "scaleX(" + Math.max(0, remaining / 5000) + ")";
+    }
+    tick();
+    pending.timer = setInterval(tick, 100);
+    /* Hide it everywhere right away; storage is untouched until the
+       countdown expires, so Undo (or a refresh) brings it back. */
+    renderHistory();
+    renderBeans();
+    undo.focus();
+  }
+  function clearPendingToast(pending){
+    if (pending.timer) clearInterval(pending.timer);
+    if (pending.el && pending.el.parentNode)
+      pending.el.parentNode.removeChild(pending.el);
+  }
+  function undoPendingDelete(id){
+    var pending = pendingDeletes[id];
+    if (!pending) return;
+    clearPendingToast(pending);
+    delete pendingDeletes[id];
+    renderHistory();
+    renderBeans();
+    showToast(t("entryDeleteUndone", { title: pending.title }));
+  }
+  function finalizePendingDelete(id){
+    var pending = pendingDeletes[id];
+    if (!pending) return;
+    clearPendingToast(pending);
+    delete pendingDeletes[id];
+    brewHistory = brewHistory.filter(function(e){ return e.id !== id; });
+    var beansChanged = false;
+    beans.forEach(function(bean){
+      var before = bean.brews.length;
+      bean.brews = bean.brews.filter(function(b){ return b.id !== id; });
+      if (bean.brews.length !== before){
+        beansChanged = true;
+        bean.lastBrewedAt = bean.brews.length ? bean.brews[0].date : null;
+        bean.updatedAt = Date.now();
+      }
+    });
+    persistBrewHistory();
+    renderHistory();
+    renderBeans();
+    if (beansChanged)
+      persistBeans().then(function(){ renderBeans(); }).catch(function(){});
+    showToast(t("entryDeleted", { title: pending.title }));
+  }
+  function cancelAllPendingDeletes(){
+    Object.keys(pendingDeletes).forEach(function(id){
+      clearPendingToast(pendingDeletes[id]);
+      delete pendingDeletes[id];
+    });
+    var stack = $("toast-stack");
+    if (stack) stack.innerHTML = "";
+  }
+  function cancelPendingDeletesForBean(beanId){
+    Object.keys(pendingDeletes).forEach(function(id){
+      if (pendingDeletes[id].beanId === beanId){
+        clearPendingToast(pendingDeletes[id]);
+        delete pendingDeletes[id];
+      }
+    });
+  }
+  $("entry-delete-yes").addEventListener("click", function(){
+    var entry = deletingEntryId ? findEntry(deletingEntryId) : null;
+    closeDeleteConfirm();
+    if (entry) startPendingDelete(entry);
+  });
+  $("entry-delete-cancel").addEventListener("click", closeDeleteConfirm);
+  $("entry-delete-close").addEventListener("click", closeDeleteConfirm);
+  $("entry-delete-dialog").addEventListener("click", function(event){
+    if (event.target === this) closeDeleteConfirm();
+  });
+
+  /* ----- edit dialog ----- */
+  function entryPourRowHtml(step){
+    return '<div class="pour-row" data-entry-pour>'
+      + '<input class="mini-input" data-pour-name type="text" autocomplete="off"'
+      + ' aria-label="' + escapeHtml(t("poursHeadName")) + '" value="'
+      + escapeHtml(step.name || "") + '">'
+      + '<input class="mini-input" data-pour-amount type="number" inputmode="numeric"'
+      + ' min="0" max="3000" step="1" aria-label="'
+      + escapeHtml(t("poursHeadAmount")) + '" value="'
+      + escapeHtml(step.amount) + '">'
+      + '<input class="mini-input pour-time" data-pour-at type="text" inputmode="numeric"'
+      + ' dir="ltr" aria-label="' + escapeHtml(t("poursHeadTime")) + '" value="'
+      + fmtTime(step.at) + '">'
+      + '<button type="button" class="pour-del" data-entry-pour-del'
+      + ' aria-label="' + escapeHtml(t("entryDelete")) + '">×</button></div>';
+  }
+  function paintEntryPourDeleteButtons(){
+    var rows = $("entry-pours").querySelectorAll("[data-entry-pour]");
+    rows.forEach(function(row){
+      row.querySelector("[data-entry-pour-del]").disabled = rows.length <= 1;
+    });
+  }
+  function toDatetimeLocalValue(ts){
+    var d = new Date(ts);
+    if (isNaN(d.getTime())) d = new Date();
+    function pad(n){ return (n < 10 ? "0" : "") + n; }
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate())
+      + "T" + pad(d.getHours()) + ":" + pad(d.getMinutes());
+  }
+  function openEntryEdit(entry){
+    editingEntryId = entry.id;
+    $("entry-title").value = entry.title
+      || (!entry.beanName && entry.recipe && entry.recipe.name) || "";
+    $("entry-title").placeholder = entryDisplayTitle(entry);
+    $("entry-date").value = toDatetimeLocalValue(entry.date);
+    $("entry-taste").value = entry.taste || "";
+    $("entry-total").value = entry.totalTime ? fmtTime(entry.totalTime) : "";
+    $("entry-note").value = entry.note || "";
+    $("entry-favorite").checked = entry.favorite === true;
+    var recipeData = entry.recipe || null;
+    $("entry-recipe-box").hidden = !recipeData;
+    if (recipeData){
+      $("entry-grams").value = recipeData.grams;
+      $("entry-temp").value = recipeData.temp == null ? "" : recipeData.temp;
+      $("entry-hot").value = recipeData.hot;
+      $("entry-ice").value = recipeData.ice;
+      $("entry-grind").value = recipeData.grind || "";
+      $("entry-finish").value = fmtTime(recipeData.finish);
+      $("entry-pours").innerHTML = recipeData.steps.map(entryPourRowHtml).join("");
+      paintEntryPourDeleteButtons();
+    }
+    $("entry-form-error").textContent = "";
+    var dialog = $("entry-edit-dialog");
+    if (typeof dialog.showModal === "function") dialog.showModal();
+    else dialog.setAttribute("open", "");
+    setTimeout(function(){ $("entry-title").focus(); }, 50);
+  }
+  function closeEntryEdit(){
+    editingEntryId = null;
+    var dialog = $("entry-edit-dialog");
+    if (dialog.open && typeof dialog.close === "function") dialog.close();
+    else dialog.removeAttribute("open");
+  }
+  $("entry-edit-close").addEventListener("click", closeEntryEdit);
+  $("entry-edit-cancel").addEventListener("click", closeEntryEdit);
+  $("entry-edit-dialog").addEventListener("click", function(event){
+    if (event.target === this) closeEntryEdit();
+  });
+  $("entry-add-pour").addEventListener("click", function(){
+    var rows = $("entry-pours").querySelectorAll("[data-entry-pour]");
+    var lastAt = 0;
+    if (rows.length){
+      var parsed = parseTime(rows[rows.length - 1]
+        .querySelector("[data-pour-at]").value);
+      if (parsed != null) lastAt = parsed;
+    }
+    var wrap = document.createElement("div");
+    wrap.innerHTML = entryPourRowHtml({
+      name: t("pourN", { n: rows.length + 1 }), amount: 0, at: lastAt + 45
+    });
+    $("entry-pours").appendChild(wrap.firstChild);
+    paintEntryPourDeleteButtons();
+  });
+  $("entry-pours").addEventListener("click", function(event){
+    var del = event.target.closest("[data-entry-pour-del]");
+    if (!del || del.disabled) return;
+    var row = del.closest("[data-entry-pour]");
+    if (row) row.parentNode.removeChild(row);
+    paintEntryPourDeleteButtons();
+  });
+  $("entry-edit-form").addEventListener("submit", function(event){
+    event.preventDefault();
+    var entry = editingEntryId ? findEntry(editingEntryId) : null;
+    if (!entry){ closeEntryEdit(); return; }
+    var error = $("entry-form-error");
+    var totalText = $("entry-total").value.trim();
+    var totalTime = totalText ? parseTime(totalText) : null;
+    if (totalText && (totalTime == null || totalTime <= 0)){
+      error.textContent = t("entryEditError");
+      return;
+    }
+    var newRecipe = entry.recipe || null;
+    if (entry.recipe){
+      var grams = Number($("entry-grams").value);
+      var hot = Number($("entry-hot").value);
+      var ice = Number($("entry-ice").value);
+      var tempText = $("entry-temp").value.trim();
+      var temp = tempText ? Number(tempText) : null;
+      var finish = parseTime($("entry-finish").value);
+      var steps = [];
+      var stepsOk = true;
+      $("entry-pours").querySelectorAll("[data-entry-pour]")
+        .forEach(function(row, index){
+          var amount = Number(row.querySelector("[data-pour-amount]").value);
+          var at = parseTime(row.querySelector("[data-pour-at]").value);
+          if (!isFinite(amount) || amount < 0 || at == null) stepsOk = false;
+          steps.push({
+            name: row.querySelector("[data-pour-name]").value.trim()
+              || t("pourN", { n: index + 1 }),
+            amount: Math.round(amount) || 0,
+            at: at == null ? index * 45 : at
+          });
+        });
+      if (!(grams > 0) || !isFinite(hot) || hot < 0
+          || !isFinite(ice) || ice < 0
+          || (temp != null && (!isFinite(temp) || temp < 70 || temp > 100))
+          || finish == null || finish <= 0 || !steps.length || !stepsOk){
+        error.textContent = t("entryEditError");
+        return;
+      }
+      steps.sort(function(a, b){ return a.at - b.at; });
+      newRecipe = sanitizeBeanRecipe({
+        name: $("entry-title").value.trim(),
+        source: entry.recipe.source,
+        lang: entry.recipe.lang || lang,
+        grams: grams,
+        total: Math.round(hot) + Math.round(ice),
+        hot: Math.round(hot),
+        ice: Math.round(ice),
+        ratio: grams > 0
+          ? Math.round((hot + ice) / grams * 10) / 10 : null,
+        mode: ice > 0 ? "iced" : "hot",
+        temp: temp == null ? null : Math.round(temp),
+        grind: $("entry-grind").value.trim(),
+        finish: finish,
+        finishFrom: entry.recipe.finishFrom
+          && entry.recipe.finishFrom < finish
+          ? entry.recipe.finishFrom : null,
+        steps: steps,
+        savedAt: Date.now()
+      });
+      if (!newRecipe){
+        error.textContent = t("entryEditError");
+        return;
+      }
+    }
+    var dateValue = $("entry-date").value;
+    var parsedDate = dateValue ? new Date(dateValue).getTime() : NaN;
+    entry.title = $("entry-title").value.trim();
+    if (isFinite(parsedDate) && parsedDate > 0) entry.date = parsedDate;
+    entry.taste = ["sour", "balanced", "bitter"]
+      .indexOf($("entry-taste").value) >= 0 ? $("entry-taste").value : null;
+    entry.totalTime = totalTime;
+    entry.note = $("entry-note").value.trim();
+    entry.favorite = $("entry-favorite").checked;
+    entry.recipe = newRecipe;
+    brewHistory.sort(function(a, b){ return b.date - a.date; });
+    var title = entryDisplayTitle(entry);
+    closeEntryEdit();
+    persistEntryChange(entry);
+    showToast(t("entrySaved", { title: title }));
+  });
+
+  /* ----- swipe gesture (pointer events; vertical scroll stays native) -----
+     Full swipe right = add to Favorites immediately on release.
+     Full swipe left = open the delete confirmation immediately
+     on release (then the usual confirm + 5-second undo countdown).
+     A short swipe just slides back. Only the panel for the
+     current direction is shown, sized to the revealed strip, and
+     the card itself turns opaque while swiping, so no action
+     ever ghosts faintly through the card. */
+  var swipeState = null;
+  var SWIPE_COMMIT = 84;   // px of travel that arms the action
+  var SWIPE_SOFT_CAP = 150; // resistance starts past here
+  function paintSwipe(item, offset, keepDirection){
+    var content = item.querySelector(".swipe-content");
+    if (!content) return;
+    content.style.transform = offset
+      ? "translateX(" + offset + "px)" : "";
+    if (offset > 0){
+      item.classList.add("is-swipe-right");
+      item.classList.remove("is-swipe-left");
+    } else if (offset < 0){
+      item.classList.add("is-swipe-left");
+      item.classList.remove("is-swipe-right");
+    } else if (!keepDirection){
+      item.classList.remove("is-swipe-right", "is-swipe-left");
+    }
+    item.classList.toggle("is-armed", Math.abs(offset) >= SWIPE_COMMIT);
+    var leftPanel = item.querySelector(".swipe-actions.is-left");
+    var rightPanel = item.querySelector(".swipe-actions.is-right");
+    if (leftPanel)
+      leftPanel.style.width = offset > 0 ? offset + "px" : "0px";
+    if (rightPanel)
+      rightPanel.style.width = offset < 0 ? (-offset) + "px" : "0px";
+  }
+  function closeSwipe(item){
+    if (!item) return;
+    if (item._swipeClearTimer) clearTimeout(item._swipeClearTimer);
+    paintSwipe(item, 0, true);
+    /* Keep the direction class (and the opaque card) until the
+       slide-back finishes, then reset the panels completely. */
+    item._swipeClearTimer = setTimeout(function(){
+      item._swipeClearTimer = null;
+      item.classList.remove("is-swipe-right", "is-swipe-left", "is-armed");
+      item.querySelectorAll(".swipe-actions").forEach(function(panel){
+        panel.style.width = "";
+      });
+    }, 340);
+  }
+  function closeAllSwipes(except){
+    document.querySelectorAll(
+      ".swipe-item.is-swipe-right, .swipe-item.is-swipe-left"
+    ).forEach(function(item){
+      if (item !== except) closeSwipe(item);
+    });
+  }
+  document.addEventListener("pointerdown", function(event){
+    if (event.button != null && event.button > 0) return;
+    if (event.target.closest(".swipe-actions, .entry-dialog, .toast-stack"))
+      return;
+    var content = event.target.closest(".swipe-content");
+    if (!content){ closeAllSwipes(null); return; }
+    if (event.target.closest("button, a, input, textarea, select, label"))
+      return;
+    var item = content.closest(".swipe-item");
+    if (!item) return;
+    closeAllSwipes(item);
+    if (item._swipeClearTimer){
+      clearTimeout(item._swipeClearTimer);
+      item._swipeClearTimer = null;
+    }
+    swipeState = {
+      pointerId: event.pointerId,
+      item: item,
+      content: content,
+      startX: event.clientX,
+      startY: event.clientY,
+      offset: 0,
+      axis: null,
+      moved: false,
+      lastX: event.clientX,
+      lastT: Date.now(),
+      velocity: 0
+    };
+  });
+  document.addEventListener("pointermove", function(event){
+    var st = swipeState;
+    if (!st || event.pointerId !== st.pointerId) return;
+    var dx = event.clientX - st.startX;
+    var dy = event.clientY - st.startY;
+    if (!st.axis){
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 8) return;
+      /* Clearly vertical: hand the gesture back to page scrolling. */
+      if (Math.abs(dy) > Math.abs(dx) * 1.15){ swipeState = null; return; }
+      st.axis = "x";
+      st.item.classList.add("is-swiping");
+      try { st.content.setPointerCapture(event.pointerId); } catch(e){}
+    }
+    event.preventDefault();
+    st.moved = true;
+    var now = Date.now();
+    if (now > st.lastT){
+      st.velocity = (event.clientX - st.lastX) / (now - st.lastT);
+      st.lastX = event.clientX;
+      st.lastT = now;
+    }
+    var offset = dx;
+    if (Math.abs(dx) > SWIPE_SOFT_CAP)
+      offset = Math.sign(dx)
+        * (SWIPE_SOFT_CAP + (Math.abs(dx) - SWIPE_SOFT_CAP) * 0.25);
+    st.offset = offset;
+    paintSwipe(st.item, offset);
+  }, { passive: false });
+  function endSwipe(event, cancelled){
+    var st = swipeState;
+    if (!st || event.pointerId !== st.pointerId) return;
+    swipeState = null;
+    st.item.classList.remove("is-swiping");
+    if (st.axis !== "x") return;
+    suppressEntryClickUntil = Date.now() + 350;
+    var entry = findEntry(st.item.dataset.entryId);
+    /* A fast move followed by holding still is not a flick. */
+    if (Date.now() - st.lastT > 120) st.velocity = 0;
+    var fullRight = !cancelled && (st.offset >= SWIPE_COMMIT
+      || (st.velocity > 0.6 && st.offset >= 44));
+    var fullLeft = !cancelled && (st.offset <= -SWIPE_COMMIT
+      || (st.velocity < -0.6 && st.offset <= -44));
+    closeSwipe(st.item);
+    if (!entry) return;
+    /* The action fires on release of a full swipe — no extra tap.
+       Favorite adds straight away; delete opens its confirmation
+       (confirming then starts the 5-second undo countdown). */
+    if (fullRight) addEntryFavorite(entry);
+    else if (fullLeft) openDeleteConfirm(entry);
+  }
+  document.addEventListener("pointerup", function(event){
+    endSwipe(event, false);
+  });
+  document.addEventListener("pointercancel", function(event){
+    endSwipe(event, true);
+  });
+  document.addEventListener("keydown", function(event){
+    if (event.key === "Escape") closeAllSwipes(null);
+  });
+  window.addEventListener("resize", function(){ closeAllSwipes(null); });
+
+  /* ----- entry action buttons (top-corner icon cluster) ----- */
+  document.addEventListener("click", function(event){
+    if (Date.now() < suppressEntryClickUntil
+        && event.target.closest(".swipe-content")){
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+    var beanBtn = event.target.closest("[data-history-bean]");
+    if (beanBtn){
+      selectedBeanId = beanBtn.dataset.historyBean;
+      state.activeBeanId = selectedBeanId;
+      renderBeans();
+      showPage("beans");
+      saveState();
+      return;
+    }
+    var btn = event.target.closest("[data-entry-action]");
+    if (!btn) return;
+    var action = btn.dataset.entryAction;
+    var entry = findEntry(btn.dataset.entryId)
+      || (action === "brew" ? findBeanBrewEntry(btn.dataset.entryId) : null);
+    if (!entry) return;
+    var item = btn.closest(".swipe-item");
+    if (item) closeSwipe(item);
+    if (action === "brew") brewEntryRecipe(entry);
+    else if (action === "edit") openEntryEdit(entry);
+    else if (action === "favorite") toggleEntryFavorite(entry);
+    else if (action === "delete") openDeleteConfirm(entry);
+  }, true);
   function setBeansStatus(message, isError){
     var el = $("beans-status");
     el.textContent = message || "";
@@ -3170,6 +4590,7 @@
   function currentRecipeSnapshot(){
     if (!recipe) recipe = compute();
     return {
+      name: recipe.name || "",
       source: state.customEnabled ? "custom" : "auto",
       lang: lang,
       grams: recipe.grams,
@@ -3233,7 +4654,8 @@
   }
   function tasteLabel(taste){
     return taste === "sour" ? t("tasteSour")
-      : taste === "bitter" ? t("tasteBitter") : t("tasteBalanced");
+      : taste === "bitter" ? t("tasteBitter")
+      : taste === "balanced" ? t("tasteBalanced") : t("tasteNone");
   }
   function beanCardHtml(bean){
     var lastBrew = bean.brews && bean.brews[0];
@@ -3255,19 +4677,17 @@
         escapeHtml(beanRecipeDetails(bean.recipe)) +
         '<div class="bean-pours">' + escapeHtml(beanPoursSummary(bean.recipe)) + '</div></div>'
       : '<div class="bean-recipe">' + escapeHtml(t("beanNoRecipe")) + '</div>';
-    var history = bean.brews.length
-      ? '<ul class="bean-history-list">' + bean.brews.slice(0, 8).map(function(brew){
-          return '<li><div class="bean-history-top"><span>' +
-            escapeHtml(formatBeanDate(brew.date, true)) + '</span><span>' +
-            escapeHtml(tasteLabel(brew.taste)) + '</span></div>' +
-            (brew.recipe ? '<p>' + escapeHtml(beanRecipeSummary(brew.recipe)) + '<br>' +
-              escapeHtml(beanPoursSummary(brew.recipe)) + '</p>' : '') +
-            (brew.note ? '<p>' + escapeHtml(brew.note) + '</p>' : '') + '</li>';
+    var visibleBrews = bean.brews.filter(function(brew){
+      return !(typeof isPendingDelete === "function" && isPendingDelete(brew.id));
+    });
+    var history = visibleBrews.length
+      ? '<ul class="bean-history-list">' + visibleBrews.map(function(brew){
+          return brewEntryHtml(brew, {});
         }).join("") + '</ul>'
       : '<p class="bean-last">' + escapeHtml(t("beanHistoryEmpty")) + '</p>';
     return '<article class="bean-card" data-bean-card="' + escapeHtml(bean.id) + '">' +
       '<div class="bean-photo">' + photo +
-      (lastBrew ? '<span class="bean-taste-badge">' + escapeHtml(tasteLabel(lastBrew.taste)) + '</span>' : '') +
+      (lastBrew && lastBrew.taste ? '<span class="bean-taste-badge">' + escapeHtml(tasteLabel(lastBrew.taste)) + '</span>' : '') +
       '</div><div class="bean-body">' +
       '<h3 class="bean-title">' + escapeHtml(bean.name) + '</h3>' +
       (bean.roastery ? '<p class="bean-roastery">' + escapeHtml(bean.roastery) + '</p>' : '') +
@@ -3281,7 +4701,8 @@
       (bean.recipe ? '<button type="button" class="btn primary" data-bean-action="use">' + escapeHtml(t("beanUseRecipe")) + '</button>' : '') +
       '<button type="button" class="btn" data-bean-action="save-current">' + escapeHtml(t("beanSaveCurrent")) + '</button>' +
       '<button type="button" class="btn" data-bean-action="log">' + escapeHtml(t("beanLogBrew")) + '</button>' +
-      '<button type="button" class="btn" data-bean-action="history">' + escapeHtml(t("beanHistory")) + '</button>' +
+      '<button type="button" class="btn" data-bean-action="history" aria-expanded="true">' + escapeHtml(t("beanHistory"))
+        + (bean.brews.length ? " (" + bean.brews.length + ")" : "") + '</button>' +
       '<button type="button" class="btn" data-bean-action="edit">' + escapeHtml(t("beanEdit")) + '</button>' +
       '<button type="button" class="btn danger" data-bean-action="delete">' + escapeHtml(t("beanDelete")) + '</button>' +
       '</div>' +
@@ -3296,7 +4717,7 @@
       '<button type="button" class="btn primary" data-bean-action="save-brew">' + escapeHtml(t("beanSaveBrew")) + '</button>' +
       '<button type="button" class="btn" data-bean-action="cancel-log">' + escapeHtml(t("cancel")) + '</button>' +
       '</div></div>' +
-      '<div class="bean-history" data-bean-history hidden><h3>' + escapeHtml(t("beanHistory")) + '</h3>' + history + '</div>' +
+      '<div class="bean-history" data-bean-history><h3>' + escapeHtml(t("beanHistory")) + '</h3>' + history + '</div>' +
       '<div class="bean-delete-confirm" data-bean-delete hidden><p class="bean-last">' +
       escapeHtml(t("beanDeleteConfirm", { name: bean.name })) + '</p>' +
       '<div class="bean-actions" style="margin-top:10px">' +
@@ -3317,7 +4738,7 @@
       escapeHtml(bean.roastDate
         ? t("beanRoastedOn", { date: formatBeanDate(bean.roastDate, false) })
         : t("beanNoRoastDate")) + '</span></span>' +
-      (lastBrew ? '<span class="shelf-taste">' + escapeHtml(tasteLabel(lastBrew.taste)) + '</span>' : '') +
+      (lastBrew && lastBrew.taste ? '<span class="shelf-taste">' + escapeHtml(tasteLabel(lastBrew.taste)) + '</span>' : '') +
       '</button>';
   }
   function renderBeans(){
@@ -3373,6 +4794,16 @@
     });
   }
   function setBeanPhotoPreview(){
+    /* Keep the chosen photo with the form draft so a refresh mid-form
+       does not lose it. Separate key: a big photo must never block
+       saving the rest of the state. */
+    if (uiState.beanForm && uiState.beanForm.open){
+      try {
+        if (beanPhotoData)
+          localStorage.setItem("rashfa-draft-photo", beanPhotoData);
+        else localStorage.removeItem("rashfa-draft-photo");
+      } catch(e){}
+    }
     var preview = $("bean-photo-preview");
     preview.innerHTML = beanPhotoData
       ? '<img src="' + beanPhotoData + '" alt="">'
@@ -3380,9 +4811,17 @@
         escapeHtml(t("beanNoPhoto")) + '</div></div>';
     $("bean-remove-photo").hidden = !beanPhotoData;
   }
-  function openBeanForm(bean, preset){
+  var BEAN_FORM_FIELDS = ["bean-name","bean-roastery","bean-origin",
+    "bean-process","bean-roast-date","bean-weight","bean-flavor",
+    "bean-notes","bean-link-recipe"];
+  function openBeanForm(bean, preset, options){
     preset = preset || {};
     editingBeanId = bean ? bean.id : null;
+    uiState.beanForm = { open:true, editingId:editingBeanId };
+    if (!options || !options.restore){
+      BEAN_FORM_FIELDS.forEach(function(id){ delete uiState.drafts[id]; });
+      try { localStorage.removeItem("rashfa-draft-photo"); } catch(e){}
+    }
     beanPhotoData = bean ? bean.photo : (preset.photo || "");
     $("bean-form-title").textContent = bean ? t("beanEditTitle") : t("beanAddTitle");
     $("bean-name").value = bean ? bean.name : (preset.name || "");
@@ -3403,9 +4842,14 @@
     var dialog = $("bean-dialog");
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "");
+    saveState();
     setTimeout(function(){ $("bean-name").focus(); }, 50);
   }
   function closeBeanForm(){
+    uiState.beanForm = { open:false, editingId:null };
+    BEAN_FORM_FIELDS.forEach(function(id){ delete uiState.drafts[id]; });
+    try { localStorage.removeItem("rashfa-draft-photo"); } catch(e){}
+    saveState();
     var dialog = $("bean-dialog");
     if (dialog.open && typeof dialog.close === "function") dialog.close();
     else dialog.removeAttribute("open");
@@ -3488,7 +4932,10 @@
     openBeanForm(null, { name: ($("beans-search").value || "").trim() });
   }
   $("bean-manual-add").addEventListener("click", openManualBeanForm);
-  $("beans-search").addEventListener("input", renderBeans);
+  $("beans-search").addEventListener("input", function(){
+    renderBeans();
+    saveState();
+  });
   $("beans-search").addEventListener("keydown", function(event){
     if (event.key === "Enter"){
       event.preventDefault();
@@ -3504,6 +4951,7 @@
     if (!shelfCard) return;
     selectedBeanId = shelfCard.dataset.shelfBean;
     renderBeans();
+    saveState();
   });
   document.querySelectorAll("[data-bean-step]").forEach(function(button){
     button.addEventListener("click", function(){
@@ -3528,6 +4976,15 @@
     });
   }
   $("bean-close").addEventListener("click", closeBeanForm);
+  /* Esc closes the dialog natively: remember it is closed so a refresh
+     does not reopen it (the typed draft stays for the restore path
+     only if the form was still open). */
+  $("bean-dialog").addEventListener("close", function(){
+    if (uiState.beanForm && uiState.beanForm.open){
+      uiState.beanForm = { open:false, editingId:null };
+      saveState();
+    }
+  });
   $("bean-cancel").addEventListener("click", closeBeanForm);
   $("bean-dialog").addEventListener("click", function(event){
     if (event.target === this) closeBeanForm();
@@ -3631,12 +5088,20 @@
     } else if (action === "history"){
       var history = card.querySelector("[data-bean-history]");
       history.hidden = !history.hidden;
+      button.setAttribute("aria-expanded", history.hidden ? "false" : "true");
     } else if (action === "delete"){
       card.querySelector("[data-bean-delete]").hidden = false;
     } else if (action === "cancel-delete"){
       card.querySelector("[data-bean-delete]").hidden = true;
     } else if (action === "confirm-delete"){
+      if (typeof cancelPendingDeletesForBean === "function")
+        cancelPendingDeletesForBean(bean.id);
       beans = beans.filter(function(item){ return item.id !== bean.id; });
+      brewHistory = brewHistory.filter(function(entry){
+        return entry.beanId !== bean.id;
+      });
+      persistBrewHistory();
+      renderHistory();
       saveBeansAndRender(t("beanDeleted", { name: bean.name })).catch(function(){});
     } else if (action === "save-brew"){
       var selected = card.querySelector('[data-taste][aria-pressed="true"]');
@@ -3644,24 +5109,31 @@
         id: beanId(),
         date: Date.now(),
         taste: selected ? selected.dataset.taste : "balanced",
+        title: "", favorite: false,
         note: card.querySelector("[data-brew-note]").value.trim(),
         recipe: currentRecipeSnapshot()
       };
       bean.brews.unshift(brew);
       bean.lastBrewedAt = brew.date;
       bean.updatedAt = brew.date;
+      brewHistory.unshift({ id: brew.id, date: brew.date, beanId: bean.id,
+        beanName: bean.name, taste: brew.taste, title: "", favorite: false,
+        note: brew.note, totalTime: null, recipe: brew.recipe });
+      persistBrewHistory();
+      renderHistory();
       saveBeansAndRender(t("beanBrewSaved", { name: bean.name })).catch(function(){});
     }
   });
 
 
   /* ---------- separate pages + hamburger drawer + settings ---------- */
-  var PAGES = ["home","beans","cup","brew","recipes","about","settings"];
-  var currentPage = "home";
+  var PAGES = ["home","beans","cup","brew","recipes","favorites","about","settings"];
+  var currentPage = PAGES.indexOf(uiState.page) >= 0 ? uiState.page : "home";
   var lastDrawerFocus = null;
   function pageTitleKey(page){
     return { home:"navCalc", beans:"navBeans", cup:"navCup", brew:"navBrew",
-             recipes:"navMyRecipes", about:"navAbout", settings:"settingsTitle" }[page] || "navCalc";
+             recipes:"navMyRecipes", favorites:"favoritesTitle",
+             about:"navAbout", settings:"settingsTitle" }[page] || "navCalc";
   }
   function paintMode(){
     document.querySelectorAll("#mode-segmented button").forEach(function(b){
@@ -3680,6 +5152,7 @@
     paintRatio();
     paintMode();
     if (typeof paintSound === "function" && typeof soundBtn !== "undefined" && soundBtn) paintSound();
+    if (typeof paintGlass === "function") paintGlass();
     var title = $("header-page-title");
     if (title) title.textContent = t(pageTitleKey(currentPage));
   }
@@ -3688,7 +5161,7 @@
     if (PAGES.indexOf(page) < 0) page = "home";
     currentPage = page;
     document.body.dataset.page = page;
-    if (page === "recipes" && !state.customEnabled) setSource(true);
+    if (page === "recipes" && !state.customEnabled && !options.keepSource) setSource(true);
     if (page === "home" && state.customEnabled && !options.keepSource) setSource(false);
     if (page === "about") setAbout(true);
     document.querySelectorAll("[data-page-link]").forEach(function(el){
@@ -3715,6 +5188,10 @@
       }
     }
     closeDrawer(true);
+    /* Remember the page itself, not just in the URL hash: in the
+       preview/installed app the hash may not survive a refresh. */
+    uiState.page = page;
+    saveState();
   }
   function pageFromHash(){
     var hash = (window.location.hash || "").replace(/^#/, "");
@@ -3796,7 +5273,11 @@
   });
   document.querySelectorAll("[data-clear-yes]").forEach(function(btn){
     btn.addEventListener("click", function(){
+      if (typeof cancelAllPendingDeletes === "function")
+        cancelAllPendingDeletes();
       beans = [];
+      brewHistory = [];
+      uiState = { scroll:{}, drafts:{} };
       selectedBeanId = null;
       langMode = "auto";
       onboarded = false; // cleared device = first visit again next time
@@ -3810,14 +5291,18 @@
         b.setAttribute("aria-pressed", b.dataset.source === "auto" ? "true" : "false");
       });
       try {
-        localStorage.removeItem("rashfa-v1");
-        localStorage.removeItem("rashfa-beans-v1");
-        localStorage.removeItem("rashfa-brew-v1");
-        localStorage.removeItem("rashfa-install-dismissed");
+        var keys = [];
+        for (var i = 0; i < localStorage.length; i++)
+          keys.push(localStorage.key(i));
+        keys.forEach(function(key){
+          if (key && key.toLowerCase().indexOf("rashfa") >= 0)
+            localStorage.removeItem(key);
+        });
       } catch(e){}
       if (deviceLang() !== lang) applyLanguage(deviceLang());
       persistBeans().catch(function(){}).then(function(){
         renderBeans();
+        renderHistory();
         render();
         paintCup();
         try { localStorage.removeItem("rashfa-v1"); } catch(e){}
@@ -3929,15 +5414,18 @@
   document.querySelectorAll("[data-cup-unit]").forEach(function(btn){
     btn.addEventListener("click", function(){
       cupNumbers();
+      delete uiState.drafts["cup-amount"];
       state.cup.unit = btn.dataset.cupUnit;
       paintCup();
       saveState();
     });
   });
   $("cup-minus").addEventListener("click", function(){
+    delete uiState.drafts["cup-amount"];
     setCupAmount(Number($("cup-amount").value) - (state.cup.unit === "g" ? 1 : 10));
   });
   $("cup-plus").addEventListener("click", function(){
+    delete uiState.drafts["cup-amount"];
     setCupAmount(Number($("cup-amount").value) + (state.cup.unit === "g" ? 1 : 10));
   });
   $("cup-amount").addEventListener("input", function(){ setCupAmount(this.value); });
@@ -5149,7 +6637,7 @@
   // then loads from the network like the site, with no offline promise.
   if ("serviceWorker" in navigator
       && (location.protocol === "https:" || location.hostname === "localhost")){
-    navigator.serviceWorker.register("sw.js")
+    navigator.serviceWorker.register("data:application/javascript;base64,LyogUmFzaGZhIHNlcnZpY2Ugd29ya2VyLgogICBUaGUgcGFnZSBhc2tzIGZvciB0aGUgd2lkZXN0IHNjb3BlIHRoZSBob3N0IGFsbG93cy4gSWYgdGhlIGhvc3Qgb25seQogICBhbGxvd3MgdGhlIGFzc2V0cy8gc2NvcGUsIHRoaXMgd29ya2VyIHNpbXBseSBuZXZlciBjb250cm9scyB0aGUgcGFnZQogICBhbmQgdGhlIGluc3RhbGxlZCBhcHAgbG9hZHMgZnJvbSB0aGUgbmV0d29yayBsaWtlIHRoZSBzaXRlIGRvZXMuCiAgIElmIHRoZSB3aWRlciBzY29wZSBpcyBhbGxvd2VkLCBuYXZpZ2F0aW9ucyBzdGF5IG5ldHdvcmstZmlyc3QgKHNvIGEKICAgbmV3IHZlcnNpb24gaXMgbmV2ZXIgbWFza2VkIGJ5IGEgc3RhbGUgY2FjaGUpIHdpdGggdGhlIGxhc3QgbG9hZGVkCiAgIHBhZ2UgYXMgYW4gb2ZmbGluZSBmYWxsYmFjaywgYW5kIHN0YXRpYyBhc3NldHMgYXJlIHJlZnJlc2hlZCBpbiB0aGUKICAgYmFja2dyb3VuZC4gKi8KdmFyIENBQ0hFID0gInJhc2hmYS1jYWNoZS12MyI7CnZhciBDT1JFID0gWwogICIuLi8iLAogICJtYW5pZmVzdC5qc29uIiwKICAiaWNvbnMvaWNvbi0xOTIucG5nIiwKICAiaWNvbnMvaWNvbi01MTIucG5nIiwKICAiaWNvbnMvYXBwbGUtdG91Y2gtaWNvbi0xODAucG5nIiwKICAiZm9udHMvcmVlbS1rdWZpLWFyYWJpYy53b2ZmMiIsCiAgImZvbnRzL2libS1wbGV4LXNhbnMtYXJhYmljLTQwMC1hcmFiaWMud29mZjIiLAogICJmb250cy9pYm0tcGxleC1zYW5zLWFyYWJpYy03MDAtYXJhYmljLndvZmYyIgpdOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChDT1JFLm1hcChmdW5jdGlvbiAodXJsKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlLmFkZCh1cmwpLmNhdGNoKGZ1bmN0aW9uICgpIHsgLyogb3B0aW9uYWwgKi8gfSk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJhY3RpdmF0ZSIsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGtleSkgewogICAgICAgIHJldHVybiBrZXkgPT09IENBQ0hFID8gbnVsbCA6IGNhY2hlcy5kZWxldGUoa2V5KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZXZlbnQpIHsKICB2YXIgcmVxdWVzdCA9IGV2ZW50LnJlcXVlc3Q7CiAgaWYgKHJlcXVlc3QubWV0aG9kICE9PSAiR0VUIikgcmV0dXJuOwogIHZhciB1cmwgPSBuZXcgVVJMKHJlcXVlc3QudXJsKTsKICBpZiAodXJsLm9yaWdpbiAhPT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHJldHVybjsKCiAgaWYgKHJlcXVlc3QubW9kZSA9PT0gIm5hdmlnYXRlIikgewogICAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICAgIGZldGNoKHJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlc3BvbnNlKSB7CiAgICAgICAgdmFyIGNvcHkgPSByZXNwb25zZS5jbG9uZSgpOwogICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyBjYWNoZS5wdXQoIi4uLyIsIGNvcHkpOyB9KTsKICAgICAgICByZXR1cm4gcmVzcG9uc2U7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKCIuLi8iLCB7IGlnbm9yZVNlYXJjaDogdHJ1ZSB9KTsKICAgICAgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQoKICBldmVudC5yZXNwb25kV2l0aCgKICAgIGNhY2hlcy5tYXRjaChyZXF1ZXN0LCB7IGlnbm9yZVNlYXJjaDogdHJ1ZSB9KS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgICAgdmFyIG5ldHdvcmsgPSBmZXRjaChyZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXNwb25zZSkgewogICAgICAgIGlmIChyZXNwb25zZSAmJiByZXNwb25zZS5vaykgewogICAgICAgICAgdmFyIGNvcHkgPSByZXNwb25zZS5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IGNhY2hlLnB1dChyZXF1ZXN0LCBjb3B5KTsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXNwb25zZTsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgeyByZXR1cm4gY2FjaGVkOyB9KTsKICAgICAgcmV0dXJuIGNhY2hlZCB8fCBuZXR3b3JrOwogICAgfSkKICApOwp9KTsK", { scope: "./" })
       .catch(function(){
         return navigator.serviceWorker.register("sw.js");
       })
@@ -5195,6 +6683,7 @@
     render(true);
     setBeansStatus("", false);
     renderBeans();
+    if (typeof renderHistory === "function") renderHistory();
     paintCup();
     paintSettings();
     updateBrewContext();
@@ -5250,6 +6739,7 @@
       "translateX(" + (-onboardIndex * 100) + "%)";
     onboardSlides.forEach(function(slide, i){
       var active = i === onboardIndex;
+      slide.classList.toggle("is-active", active);
       slide.setAttribute("aria-hidden", active ? "false" : "true");
       if ("inert" in slide) slide.inert = !active;
     });
@@ -5274,18 +6764,29 @@
   }
   function goOnboard(index, focusHeading){
     onboardIndex = Math.max(0, Math.min(onboardSlides.length - 1, index));
+    onboardSlides.forEach(function(slide){
+      var art = slide.querySelector(".onboard-art");
+      if (art){
+        art.style.removeProperty("--art-rx");
+        art.style.removeProperty("--art-ry");
+      }
+    });
     paintOnboard();
+    uiState.onboardIndex = onboardIndex;
+    if (initDone) saveState();
     var title = onboardSlides[onboardIndex].querySelector("h2");
     $("onboard-live").textContent =
       t("onboardStep", { n: onboardIndex + 1, total: onboardSlides.length })
       + (title ? " — " + title.textContent.trim() : "");
     if (focusHeading && title) title.focus({ preventScroll: true });
   }
-  function openOnboarding(){
+  function openOnboarding(restoreSlide){
     onboardReturnFocus = document.activeElement;
     onboardEl.hidden = false;
     document.body.classList.add("onboard-open");
-    goOnboard(0, true);
+    goOnboard(restoreSlide
+      ? Math.max(0, Math.min(onboardSlides.length - 1,
+          Number(uiState.onboardIndex) || 0)) : 0, true);
   }
   function closeOnboarding(goHome){
     onboarded = true;
@@ -5331,7 +6832,7 @@
     });
   });
   document.querySelectorAll("[data-onboard-replay]").forEach(function(btn){
-    btn.addEventListener("click", openOnboarding);
+    btn.addEventListener("click", function(){ openOnboarding(false); });
   });
   onboardEl.addEventListener("keydown", function(event){
     if (event.key === "Escape"){ closeOnboarding(false); return; }
@@ -5359,6 +6860,75 @@
       }
     }
   });
+  /* The artwork leans gently toward the finger/cursor: hovering or
+     touching the disc tilts it a few degrees, and dragging to swipe
+     between screens leans it with the drag. Transform-only, rAF-
+     throttled, and fully off under prefers-reduced-motion. */
+  (function(){
+    var viewport = $("onboard-viewport");
+    if (!viewport || !window.PointerEvent) return;
+    var reduceMotion = window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)");
+    var dragX = null, frame = 0, pending = null;
+    function activeArt(){
+      var slide = onboardSlides[onboardIndex];
+      return slide ? slide.querySelector(".onboard-art") : null;
+    }
+    function applyTilt(rx, ry){
+      pending = [rx, ry];
+      if (frame) return;
+      frame = requestAnimationFrame(function(){
+        frame = 0;
+        var art = activeArt();
+        if (!art || !pending) return;
+        art.style.setProperty("--art-rx", pending[0].toFixed(2) + "deg");
+        art.style.setProperty("--art-ry", pending[1].toFixed(2) + "deg");
+        pending = null;
+      });
+    }
+    function resetTilt(){
+      onboardSlides.forEach(function(slide){
+        var art = slide.querySelector(".onboard-art");
+        if (art){
+          art.style.removeProperty("--art-rx");
+          art.style.removeProperty("--art-ry");
+        }
+      });
+    }
+    viewport.addEventListener("pointerdown", function(event){
+      if (reduceMotion && reduceMotion.matches) return;
+      dragX = event.target.closest && event.target.closest("button")
+        ? null : event.clientX;
+    }, { passive: true });
+    viewport.addEventListener("pointermove", function(event){
+      if (reduceMotion && reduceMotion.matches) return;
+      var art = activeArt();
+      if (!art) return;
+      if (dragX != null && event.buttons){
+        /* swiping between screens: lean with the drag, max ~4deg */
+        var lean = Math.max(-4, Math.min(4, (event.clientX - dragX) / 26));
+        applyTilt(0, lean);
+        return;
+      }
+      if (event.pointerType !== "mouse") return;
+      var rect = art.getBoundingClientRect();
+      var pad = 28;
+      if (event.clientX < rect.left - pad || event.clientX > rect.right + pad ||
+          event.clientY < rect.top - pad || event.clientY > rect.bottom + pad){
+        resetTilt();
+        return;
+      }
+      var nx = (event.clientX - rect.left) / rect.width - .5;
+      var ny = (event.clientY - rect.top) / rect.height - .5;
+      applyTilt(-ny * 7, nx * 9);
+    }, { passive: true });
+    ["pointerup","pointercancel","pointerleave"].forEach(function(name){
+      viewport.addEventListener(name, function(){
+        dragX = null;
+        resetTilt();
+      }, { passive: true });
+    });
+  })();
   var onboardTouchX = null, onboardTouchY = null;
   $("onboard-viewport").addEventListener("touchstart", function(event){
     var touch = event.changedTouches[0];
@@ -5377,7 +6947,114 @@
       goOnboard(onboardIndex - 1, false);
   }, { passive: true });
 
+  /* ---------- refresh-proof UI state ----------
+     Half-typed inputs and the scroll spot are saved as they change, so
+     a refresh returns the page exactly as it was left. */
+  var DRAFT_IDS = { "grams":1, "cup-amount":1, "beans-search":1,
+    "c-name":1, "c-grams":1, "c-temp":1, "c-hot":1, "c-ice":1,
+    "c-grind":1, "c-finish":1, "c-notes":1,
+    "bean-name":1, "bean-roastery":1, "bean-origin":1, "bean-process":1,
+    "bean-roast-date":1, "bean-weight":1, "bean-flavor":1,
+    "bean-notes":1 };
+  var uiSaveTimer = 0;
+  function scheduleUiSave(){
+    clearTimeout(uiSaveTimer);
+    uiSaveTimer = setTimeout(saveState, 200);
+  }
+  function draftKeyFor(el){
+    if (!el) return null;
+    if (el.id && DRAFT_IDS[el.id]) return el.id;
+    if (el.closest && el.closest("#custom-pours")){
+      var rows = Array.prototype.slice.call(
+        document.querySelectorAll("#custom-pours .pour-row"));
+      var cls = el.classList.contains("pour-name") ? "pour-name"
+        : el.classList.contains("pour-amount") ? "pour-amount"
+        : "pour-time";
+      return "pour-" + rows.indexOf(el.closest(".pour-row")) + "-" + cls;
+    }
+    return null;
+  }
+  document.addEventListener("input", function(event){
+    var key = draftKeyFor(event.target);
+    if (!key) return;
+    uiState.drafts[key] = event.target.value;
+    scheduleUiSave();
+  });
+  document.addEventListener("change", function(event){
+    var el = event.target;
+    if (el && el.id === "bean-link-recipe"){
+      uiState.drafts["bean-link-recipe"] = el.checked ? "1" : "0";
+      scheduleUiSave();
+    }
+  });
+  /* When a field normalizes itself on blur, the draft follows it so a
+     stale half-typed value never comes back after refresh. */
+  document.addEventListener("focusout", function(event){
+    var key = draftKeyFor(event.target);
+    if (key && uiState.drafts[key] !== event.target.value){
+      uiState.drafts[key] = event.target.value;
+      scheduleUiSave();
+    }
+  });
+  var userScrolled = false, restoringScroll = false;
+  window.addEventListener("scroll", function(){
+    if (!initDone || restoringScroll) return;
+    userScrolled = true;
+    uiState.scroll[currentPage] = Math.round(window.scrollY);
+    scheduleUiSave();
+  }, { passive:true });
+  window.addEventListener("pagehide", function(){ saveState(); });
+  function restoreScroll(page){
+    var y = uiState.scroll ? Number(uiState.scroll[page]) || 0 : 0;
+    if (y <= 0) return;
+    restoringScroll = true;
+    requestAnimationFrame(function(){
+      try { window.scrollTo({ top:y, behavior:"instant" }); }
+      catch(e){ window.scrollTo(0, y); }
+      setTimeout(function(){ restoringScroll = false; }, 80);
+    });
+  }
+  function restoreDrafts(){
+    var drafts = uiState.drafts || {};
+    Object.keys(drafts).forEach(function(key){
+      if (key.indexOf("pour-") === 0){
+        var parts = key.split("-");
+        var rows = document.querySelectorAll("#custom-pours .pour-row");
+        var row = rows[Number(parts[1])];
+        if (row){
+          var input = row.querySelector("." + parts.slice(2).join("-"));
+          if (input) input.value = drafts[key];
+        }
+        return;
+      }
+      if (key.indexOf("bean-") === 0) return; /* restored with the form */
+      var el = document.getElementById(key);
+      if (el && "value" in el) el.value = drafts[key];
+    });
+  }
+  function restoreBeanFormDraft(){
+    var bf = uiState.beanForm;
+    if (!bf || !bf.open) return;
+    var bean = bf.editingId ? findBean(bf.editingId) : null;
+    openBeanForm(bean, null, { restore:true });
+    var drafts = uiState.drafts || {};
+    BEAN_FORM_FIELDS.forEach(function(id){
+      if (drafts[id] == null) return;
+      if (id === "bean-link-recipe")
+        $("bean-link-recipe").checked = drafts[id] === "1";
+      else $(id).value = drafts[id];
+    });
+    try {
+      var photo = localStorage.getItem("rashfa-draft-photo");
+      if (photo){ beanPhotoData = photo; setBeanPhotoPreview(); }
+    } catch(e){}
+  }
+
   document.getElementById("footer-year").textContent = new Date().getFullYear();
+  // Recover any brew history first (including a finished brew the
+  // timer store is about to expire), then restore the timer itself.
+  loadBrewHistory();
+  syncBrewHistory();
   // A brew left running/paused/finished on this device takes over the
   // recipe state, so the restored timer matches its own pours.
   prepareRestoredBrew();
@@ -5396,25 +7073,42 @@
   });
   $("custom-fields").hidden = !state.customEnabled;
   $("auto-fields").hidden = state.customEnabled;
-  selectedBeanId = state.activeBeanId;
+  selectedBeanId = uiState.selectedBeanId || state.activeBeanId;
+  if (uiState.beansSearch) $("beans-search").value = uiState.beansSearch;
   applyLanguage(resolvedLang());
   paintMode();
   paintRatio();
   paintCup();
   paintSettings();
-  var initialPage = pageFromHash() || (state.customEnabled ? "recipes" : "home");
-  if (initialPage === "cup") openCupPage();
-  else showPage(initialPage, { keepHash: !!pageFromHash(), keepSource: true, keepScroll: true });
+  /* Refresh lands on the same page: URL hash first (deep link), then
+     the saved page, then the old default. The cup page is restored
+     as-is — not re-synced from the bag, which would overwrite the
+     cup edits made before the refresh. */
+  var initialPage = pageFromHash()
+    || (PAGES.indexOf(uiState.page) >= 0 ? uiState.page : null)
+    || (state.customEnabled ? "recipes" : "home");
+  showPage(initialPage, { keepHash: !!pageFromHash(), keepSource: true, keepScroll: true });
+  restoreDrafts();
+  restoreScroll(initialPage);
+  if (uiState.prep && uiState.prep.open && !timer.started && !timer.done)
+    openPrep(null, { restore:true });
   // First visit: the intro opens over the app (the head script kept
   // the app hidden until now so nothing flashes underneath).
   document.documentElement.classList.remove("onboard-pending");
-  if (!onboarded) openOnboarding();
+  if (!onboarded) openOnboarding(true);
   activateRestoredBrew();
   loadBeans().then(function(){
-    if (state.activeBeanId && findBean(state.activeBeanId)) selectedBeanId = state.activeBeanId;
+    if (uiState.selectedBeanId && findBean(uiState.selectedBeanId))
+      selectedBeanId = uiState.selectedBeanId;
+    else if (state.activeBeanId && findBean(state.activeBeanId))
+      selectedBeanId = state.activeBeanId;
     renderBeans();
     paintCup();
+    restoreDrafts(); /* paintCup may have normalized a half-typed cup size */
     updateBrewContext();
     if (timer.started || timer.done) paintTimer();
+    restoreBeanFormDraft();
+    if (!userScrolled) restoreScroll(initialPage);
   });
+  initDone = true;
 })();

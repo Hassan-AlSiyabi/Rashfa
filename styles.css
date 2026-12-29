@@ -110,6 +110,8 @@
     --ice:#276f92;
     --ice-soft:#dceef6;
     --good:#336b3f;
+    --danger:#a63d2a;
+    --danger-soft:#f6ddd3;
     --on-accent:#fffaf2;
     --on-good:#fffaf2;
     --logo:#4a2c17;
@@ -132,6 +134,8 @@
     --ice:#8ac7e2;
     --ice-soft:#2e4553;
     --good:#9ed3a6;
+    --danger:#f2a58f;
+    --danger-soft:#5a3428;
     --on-accent:#3a2210;
     --on-good:#2c3a1e;
     --logo:#f0c98a;
@@ -168,7 +172,7 @@
   section[id], .card[id]{scroll-margin-top:88px}
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
   .num{font-variant-numeric:tabular-nums;unicode-bidi:isolate}
-  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 48px}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 20px}
 
   /* ---------- site header: brand, nav, separated small buttons ---------- */
   .site-header{
@@ -750,7 +754,71 @@
   .brew-mode-rating h2{
     margin:0;font-size:clamp(32px, min(9vw, 8vh), 48px);line-height:1.3;font-weight:700;
   }
-  .brew-mode-rating-summary{color:var(--muted);font-size:17px;font-weight:600;line-height:1.6}
+  /* finished-brew summary: one calm card under the title instead of
+     a dotted line of text — bean/recipe on top, a 2x2 labelled grid,
+     and the total time as the card's footer so it stays prominent */
+  .brew-mode-summary-card{
+    width:min(100%,560px);margin:4px auto 2px;text-align:start;
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:24px;box-shadow:var(--shadow-sm);padding:16px;
+  }
+  .brew-mode-summary-card[hidden]{display:none}
+  .brew-mode-summary-head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    gap:8px 16px;padding:2px 4px 12px;
+  }
+  .brew-mode-summary-head span{
+    color:var(--muted);font-size:14px;font-weight:700;white-space:nowrap;
+  }
+  .brew-mode-summary-head b{
+    font-size:23px;line-height:1.35;font-weight:700;color:var(--accent-strong);
+    overflow-wrap:anywhere;
+  }
+  .brew-mode-summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
+  .brew-mode-summary-cell{
+    min-width:0;border:1px solid color-mix(in srgb,var(--line) 72%,transparent);
+    border-radius:16px;padding:10px 14px 11px;
+    background:color-mix(in srgb,var(--accent-soft) 42%,var(--surface));
+  }
+  .brew-mode-summary-cell.wide{grid-column:1 / -1}
+  .brew-mode-summary-cell dt{color:var(--muted);font-size:13.5px;font-weight:700;line-height:1.45}
+  .brew-mode-summary-cell dd{
+    margin:1px 0 0;font-size:21px;line-height:1.4;font-weight:700;
+    font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
+  }
+  .brew-mode-summary-cell dd small{
+    display:block;color:var(--muted);font-size:13px;font-weight:600;line-height:1.5;
+  }
+  .brew-mode-summary-cell.is-iced{
+    background:color-mix(in srgb,var(--ice-soft) 72%,var(--surface));
+    border-color:color-mix(in srgb,var(--ice) 30%,var(--line));
+  }
+  .brew-mode-summary-cell.is-iced dd{color:var(--ice)}
+  .brew-mode-summary-total{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    margin-top:10px;padding:9px 16px;border-radius:16px;
+    background:var(--accent-soft);
+    border:1px solid color-mix(in srgb,var(--accent) 38%,var(--line));
+  }
+  .brew-mode-summary-total span{font-size:16px;font-weight:700;color:var(--accent-strong)}
+  .brew-mode-summary-total b{
+    font-size:34px;line-height:1.15;font-weight:700;color:var(--accent-strong);
+    font-variant-numeric:tabular-nums;direction:ltr;
+  }
+  .brew-mode-tastes{width:min(100%,560px);margin-inline:auto}
+  @media (max-height:720px){
+    .brew-mode-summary-card{padding:12px}
+    .brew-mode-summary-head{padding-bottom:9px}
+    .brew-mode-summary-head b{font-size:20px}
+    .brew-mode-summary-cell{padding:8px 12px 9px}
+    .brew-mode-summary-cell dd{font-size:19px}
+    .brew-mode-summary-total b{font-size:29px}
+    .brew-mode-rating{gap:8px}
+    .brew-mode-rating-ask{margin-top:4px;font-size:20px}
+    .brew-mode-tastes button{min-height:60px}
+    .brew-mode-suggestion{min-height:0}
+    .brew-mode-rating-status{min-height:0}
+  }
   .brew-mode-rating-ask{font-size:22px;font-weight:700;margin-top:10px}
   .brew-mode-tastes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
   .brew-mode-tastes button{
@@ -894,6 +962,374 @@
   .bean-history-list li{border:1px solid var(--line);border-radius:13px;padding:11px 12px;background:var(--surface-2)}
   .bean-history-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700}
   .bean-history-list p{margin:4px 0 0;color:var(--muted);font-size:14px;white-space:pre-wrap}
+  .history-card{display:none;margin-top:18px}
+  body[data-page="recipes"] .history-card{display:block}
+  .history-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .history-head .card-title{margin:0}
+  .history-count{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;color:var(--muted);background:var(--surface-2)}
+  .history-count:empty{display:none}
+  .history-sub{margin:10px 0 14px;color:var(--muted);font-size:14px;line-height:1.7}
+  .history-empty{margin:0;color:var(--muted);line-height:1.8}
+  .history-list li{background:var(--surface-2)}
+  .history-title{font-weight:800}
+  .history-open{margin-top:12px;padding:0;border:0;background:none;color:var(--accent-strong);font:inherit;font-size:14.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  /* one finished brew, arranged like the finish summary card:
+     title + taste badge, clear date, labelled info grid, pours table */
+  .bean-history-list li.history-entry{border-radius:18px;padding:16px}
+  .history-entry-head{display:flex;align-items:flex-start;justify-content:space-between;gap:6px 10px}
+  .history-entry-title{flex:1 1 auto;min-width:0;padding-top:2px}
+  .history-entry-title small{display:block;color:var(--muted);font-size:13px;font-weight:700;line-height:1.5}
+  .history-entry-title b{display:block;font-size:19px;line-height:1.4;font-weight:800;overflow-wrap:anywhere}
+  .history-entry-title b.is-date{font-size:16.5px}
+  .history-taste{
+    flex:0 0 auto;border:1px solid color-mix(in srgb,var(--accent) 42%,var(--line));
+    border-radius:999px;padding:3px 14px;font-size:13.5px;font-weight:800;line-height:1.7;
+    background:var(--accent-soft);color:var(--accent-strong);white-space:nowrap;
+  }
+  .history-taste.is-sour{border-color:color-mix(in srgb,var(--ice) 45%,var(--line));background:var(--ice-soft);color:var(--ice)}
+  .history-taste.is-bitter{background:color-mix(in srgb,var(--accent) 26%,var(--surface))}
+  .history-taste.is-none{border-color:var(--line);background:var(--surface);color:var(--muted);font-weight:700}
+  .bean-history-list .history-date{
+    display:flex;align-items:center;gap:7px;margin:6px 0 0;
+    color:var(--muted);font-size:14px;font-weight:600;line-height:1.6;
+  }
+  .history-date svg{width:16px;height:16px;flex:0 0 auto;color:var(--accent)}
+  .history-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 0 0}
+  .history-cell{
+    min-width:0;border:1px solid color-mix(in srgb,var(--line) 72%,transparent);
+    border-radius:14px;padding:8px 13px 9px;
+    background:color-mix(in srgb,var(--accent-soft) 42%,var(--surface));
+  }
+  .history-cell dt{color:var(--muted);font-size:13px;font-weight:700;line-height:1.5}
+  .history-cell dd{
+    margin:0;font-size:17.5px;line-height:1.45;font-weight:800;
+    font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
+  }
+  .history-cell dd small{display:block;color:var(--muted);font-size:12.5px;font-weight:600;line-height:1.55}
+  .history-cell.is-iced{
+    background:color-mix(in srgb,var(--ice-soft) 72%,var(--surface));
+    border-color:color-mix(in srgb,var(--ice) 30%,var(--line));
+  }
+  .history-cell.is-iced dd{color:var(--ice)}
+  .history-total{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    margin-top:9px;padding:7px 15px;border-radius:14px;
+    background:var(--accent-soft);
+    border:1px solid color-mix(in srgb,var(--accent) 38%,var(--line));
+  }
+  .history-total span{font-size:15px;font-weight:700;color:var(--accent-strong)}
+  .history-total b{
+    font-size:25px;line-height:1.25;font-weight:800;color:var(--accent-strong);
+    font-variant-numeric:tabular-nums;direction:ltr;
+  }
+  .history-pours-title{margin:15px 0 8px;font-size:15px;font-weight:800}
+  .history-pours-wrap{
+    border:1px solid color-mix(in srgb,var(--line) 78%,transparent);
+    border-radius:14px;overflow:hidden;background:var(--surface);
+  }
+  .history-pours{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  .history-pours th,.history-pours td{padding:8px 10px;font-size:14.5px;line-height:1.55;text-align:center}
+  .history-pours th{
+    color:var(--muted);font-size:13px;font-weight:700;
+    background:color-mix(in srgb,var(--accent-soft) 46%,var(--surface));
+    border-bottom:1px solid color-mix(in srgb,var(--line) 78%,transparent);
+  }
+  .history-pours td{border-top:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+  .history-pours tbody tr:first-child td{border-top:0}
+  .history-pours th:first-child,.history-pours td:first-child{text-align:start;font-weight:700}
+  .history-pours td:not(:first-child){white-space:nowrap}
+  .history-pours td.history-scale{font-weight:800;color:var(--accent-strong)}
+  .bean-history-list .history-note{margin:11px 0 0;color:var(--muted);font-size:14.5px;line-height:1.75}
+  @media (max-width:380px){
+    .bean-history-list li.history-entry{padding:13px}
+    .history-pours th,.history-pours td{padding:7px 6px;font-size:13.5px}
+    .history-cell{padding:7px 10px 8px}
+    .history-cell dd{font-size:16px}
+  }
+  /* same entry inside the dark bean panel */
+  .beans-section .history-entry-title small,
+  .beans-section .bean-history-list .history-date,
+  .beans-section .history-cell dt,
+  .beans-section .history-cell dd small,
+  .beans-section .bean-history-list .history-note{color:var(--bean-muted)}
+  .beans-section .history-date svg{color:var(--bean-gold)}
+  .beans-section .history-taste{border-color:rgba(233,170,82,.5);background:rgba(233,170,82,.16);color:var(--bean-gold-soft)}
+  .beans-section .history-taste.is-sour{border-color:rgba(138,199,226,.5);background:rgba(138,199,226,.14);color:#bfe3f2}
+  .beans-section .history-taste.is-bitter{background:rgba(156,84,20,.34);color:#f3c47d}
+  .beans-section .history-taste.is-none{border-color:var(--bean-line);background:rgba(255,244,228,.05);color:var(--bean-muted)}
+  .beans-section .history-cell{
+    border-color:var(--bean-line);background:rgba(255,244,228,.05);color:var(--bean-ink);
+  }
+  .beans-section .history-cell.is-iced{background:rgba(138,199,226,.1);border-color:rgba(138,199,226,.34)}
+  .beans-section .history-cell.is-iced dd{color:#bfe3f2}
+  .beans-section .history-total{border-color:rgba(233,170,82,.42);background:rgba(233,170,82,.13)}
+  .beans-section .history-total span,.beans-section .history-total b{color:var(--bean-gold-soft)}
+  .beans-section .history-pours-wrap{border-color:var(--bean-line);background:rgba(255,244,228,.035)}
+  .beans-section .history-pours th{
+    color:var(--bean-muted);background:rgba(255,244,228,.06);border-bottom-color:var(--bean-line);
+  }
+  .beans-section .history-pours td{border-top-color:rgba(232,192,127,.16);color:var(--bean-ink)}
+  .beans-section .history-pours td.history-scale{color:var(--bean-gold-soft)}
+
+  /* ---------- swipe actions on brew / recipe entries ----------
+     A full swipe right adds the entry to Favorites immediately;
+     a full swipe left opens the delete confirmation immediately
+     (same physical directions in RTL and LTR, and the hint text
+     says so) — no second tap on a revealed button. The panels
+     behind the card are visual feedback only, never buttons, and
+     only the panel for the current swipe direction is shown, so
+     nothing shows faintly through the card (Liquid Glass makes
+     the resting card translucent; while swiping the card turns
+     fully opaque). Edit lives only on the icon cluster in the
+     card's top corner, which also keeps Favorite/Delete for
+     anyone who does not swipe. Vertical scrolling stays native:
+     the content uses touch-action:pan-y and the gesture only
+     locks once it is clearly horizontal. */
+  /* Favorites lives in the side drawer now: its own page, opened
+     from the «المفضلة» drawer item — not stacked over My recipes. */
+  .favorites-card{display:none;margin-top:0}
+  body[data-page="favorites"] .favorites-card{display:block}
+  .favorites-card .history-sub{margin-bottom:6px}
+  /* the swipe explanation as a small, eye-catching Tips note:
+     a gold chip + one short line on a warm gold tint */
+  .swipe-hint{
+    display:flex;align-items:center;gap:9px;margin:0 0 14px;
+    padding:8px 12px;border-radius:14px;
+    border:1px solid color-mix(in srgb,var(--gold) 48%,var(--line));
+    background:linear-gradient(135deg,
+      color-mix(in srgb,var(--gold) 24%,var(--surface)),
+      color-mix(in srgb,var(--accent-soft) 72%,var(--surface)));
+    color:var(--accent-strong);font-size:12.5px;font-weight:700;line-height:1.65;
+  }
+  .swipe-hint-chip{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
+    padding:2px 10px;border-radius:999px;
+    background:linear-gradient(160deg,#c08a2d,#96650f);color:#fffaf2;
+    font-size:11.5px;font-weight:800;line-height:1.7;letter-spacing:.02em;
+    box-shadow:0 3px 9px rgba(150,101,15,.32);
+  }
+  .swipe-hint-chip svg{width:13px;height:13px;flex:0 0 auto}
+  .beans-section .swipe-hint{color:var(--bean-gold-soft)}
+  .bean-history-list li.history-entry.swipe-item{
+    position:relative;overflow:hidden;padding:0;
+  }
+  .swipe-actions{
+    position:absolute;inset-block:0;display:flex;z-index:0;width:0;
+    opacity:0;visibility:hidden;pointer-events:none;overflow:hidden;
+    transition:opacity .18s ease,width .3s cubic-bezier(.22,.9,.3,1),visibility 0s .3s;
+  }
+  .swipe-actions.is-left{left:0}
+  .swipe-actions.is-right{right:0}
+  /* Only the panel matching the swipe direction ever shows; the
+     opposite panel stays fully hidden, so Edit/Favorite can never
+     ghost through the card while swiping left (or vice versa). */
+  .swipe-item.is-swipe-right .swipe-actions.is-left,
+  .swipe-item.is-swipe-left .swipe-actions.is-right{
+    opacity:1;visibility:visible;transition:opacity .18s ease,
+      width .3s cubic-bezier(.22,.9,.3,1);
+  }
+  .swipe-item.is-swiping .swipe-actions{transition:none}
+  .swipe-action{
+    flex:1 1 auto;min-width:0;padding:10px 6px;color:#fffaf2;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:7px;font-size:14px;font-weight:800;line-height:1.35;text-align:center;
+    white-space:nowrap;overflow:hidden;
+  }
+  .swipe-action svg{width:25px;height:25px;flex:0 0 auto;transition:transform .15s ease}
+  /* Past the commit threshold the action is armed: releasing now
+     fires it, so the icon grows to say so. */
+  .swipe-item.is-armed .swipe-action svg{transform:scale(1.22)}
+  .swipe-action.is-favorite{background:linear-gradient(160deg,#c08a2d,#96650f)}
+  .swipe-action.is-favorite.is-on{background:linear-gradient(160deg,#8f5d16,#6e470c)}
+  .swipe-action.is-delete{background:linear-gradient(160deg,#b44a32,#8f2f1e)}
+  .swipe-content{
+    position:relative;z-index:1;padding:16px;border-radius:inherit;
+    background:var(--surface-2);touch-action:pan-y;will-change:transform;
+    transition:transform .3s cubic-bezier(.22,.9,.3,1);
+  }
+  .swipe-item.is-swiping .swipe-content{
+    transition:none;user-select:none;-webkit-user-select:none;cursor:grabbing;
+  }
+  :root[data-glass="on"] .history-list li.history-entry .swipe-content{
+    background:linear-gradient(165deg,var(--glass-inner),transparent 50%),
+      color-mix(in srgb,var(--surface-2) 86%,transparent);
+  }
+  /* While a card is being swiped (and while it slides back) its
+     background is fully opaque even under Liquid Glass, so the
+     action panel behind it never shows through the card. */
+  :root[data-glass="on"] .history-list li.history-entry.swipe-item.is-swipe-right .swipe-content,
+  :root[data-glass="on"] .history-list li.history-entry.swipe-item.is-swipe-left .swipe-content{
+    background:var(--surface-2);
+  }
+  .beans-section .swipe-content{background:#5a3c26;color:var(--bean-ink)}
+  .beans-section .swipe-item.is-swipe-right .swipe-content,
+  .beans-section .swipe-item.is-swipe-left .swipe-content{background:#5a3c26}
+  /* date + taste badge on one calm meta line under the title;
+     favorite state is the filled star itself, no extra badge */
+  .history-entry-meta{
+    display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-top:3px;
+  }
+  .history-entry-meta .history-date{margin:0}
+  .history-entry-meta .history-taste{margin-inline-start:auto}
+  /* Card actions: icon-only circular buttons in the top corner
+     (star, pencil, X — the X sits at the extreme corner in both
+     RTL and LTR). Each button is a full 44px touch target; the
+     visible disc is 36px so the cluster stays light. No words:
+     every button carries an aria-label + title instead. */
+  .entry-actions{
+    display:flex;gap:2px;flex:0 0 auto;margin-inline-start:auto;
+    margin-top:-6px;margin-inline-end:-6px;
+  }
+  .entry-action{
+    position:relative;flex:0 0 auto;width:44px;height:44px;min-height:44px;
+    border:0;border-radius:50%;padding:0;background:transparent;
+    color:var(--accent-strong);
+    display:inline-flex;align-items:center;justify-content:center;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .entry-action::before{
+    content:"";position:absolute;inset:4px;border-radius:50%;
+    background-color:var(--surface);border:1px solid var(--line);
+    box-shadow:0 3px 10px rgba(101,62,28,.12);
+    transition:background-color .18s ease,border-color .18s ease,transform .12s ease;
+  }
+  .entry-action svg{position:relative;z-index:1;width:19px;height:19px;flex:0 0 auto}
+  .entry-action:hover::before{border-color:var(--accent);background-color:var(--accent-soft)}
+  .entry-action:active::before{transform:scale(.92)}
+  .entry-action:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+  .entry-action.is-favorite{color:var(--gold)}
+  .entry-action.is-favorite:hover{color:var(--accent-strong)}
+  .entry-action.is-favorite[aria-pressed="true"]{color:var(--accent-strong)}
+  .entry-action.is-favorite[aria-pressed="true"]::before{
+    border-color:color-mix(in srgb,var(--gold) 62%,var(--line));
+    background-color:color-mix(in srgb,var(--gold) 26%,var(--surface));
+  }
+  .entry-action.is-delete{color:var(--danger)}
+  .entry-action.is-delete::before{
+    border-color:color-mix(in srgb,var(--danger) 38%,var(--line));
+    background-color:color-mix(in srgb,var(--danger-soft) 72%,var(--surface));
+  }
+  .entry-action.is-delete svg{width:17px;height:17px}
+  .entry-action.is-delete:hover::before{
+    border-color:var(--danger);
+    background-color:color-mix(in srgb,var(--danger) 20%,var(--surface));
+  }
+  /* Direct brew: one clear full-width primary button at the foot of
+     every history / favorite card, so the recipe on the card is the
+     one that opens in the brew screen. */
+  .entry-brew-btn{
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    width:100%;margin-top:14px;font-size:16px;
+  }
+  .entry-brew-btn svg{width:20px;height:20px;flex:0 0 auto}
+  .beans-section .entry-brew-btn{box-shadow:0 10px 22px rgba(46,28,16,.38)}
+  .beans-section .history-pours th,.beans-section .history-pours td{padding:7px 6px;font-size:13.5px}
+  .beans-section .entry-action{color:var(--bean-gold-soft)}
+  .beans-section .entry-action::before{
+    border-color:var(--bean-line);background-color:rgba(255,244,228,.07);
+    box-shadow:0 3px 10px rgba(46,28,16,.3);
+  }
+  .beans-section .entry-action:hover::before{
+    border-color:rgba(233,170,82,.55);background-color:rgba(233,170,82,.16);
+  }
+  .beans-section .entry-action.is-favorite{color:var(--bean-gold)}
+  .beans-section .entry-action.is-favorite[aria-pressed="true"]{color:#ffe1ae}
+  .beans-section .entry-action.is-favorite[aria-pressed="true"]::before{
+    border-color:rgba(233,170,82,.65);background-color:rgba(233,170,82,.26);
+  }
+  .beans-section .entry-action.is-delete{color:#ffb59d}
+  .beans-section .entry-action.is-delete::before{
+    border-color:rgba(255,181,157,.42);background-color:rgba(180,74,50,.2);
+  }
+  .beans-section .entry-action.is-delete:hover::before{
+    border-color:rgba(255,181,157,.65);background-color:rgba(180,74,50,.34);
+  }
+  @media (max-width:380px){
+    .swipe-content{padding:13px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .swipe-content,.swipe-actions,.swipe-action svg,.entry-action::before{transition:none}
+    .entry-action:active::before{transform:none}
+  }
+
+  /* edit-entry + delete-confirm dialogs */
+  .entry-dialog{
+    width:min(680px,calc(100vw - 28px));max-height:calc(100dvh - 28px);
+    border:1px solid var(--line);border-radius:22px;background:var(--surface);color:var(--ink);
+    padding:0;box-shadow:0 28px 70px rgba(58,36,20,.28);
+  }
+  .entry-dialog::backdrop{background:rgba(58,36,20,.58);backdrop-filter:blur(3px)}
+  .entry-form{padding:24px;overflow-y:auto;max-height:calc(100dvh - 28px)}
+  .entry-form-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:18px}
+  .entry-form-head h2{margin:0;font-size:23px;line-height:1.4}
+  .entry-form-head p{margin:5px 0 0;color:var(--muted)}
+  .entry-close{
+    flex:0 0 auto;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;
+    background:var(--surface);font-size:22px;line-height:1;
+  }
+  .entry-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
+  .entry-form-grid .wide{grid-column:1/-1}
+  select.mini-input{appearance:auto}
+  .entry-form textarea,.entry-form select{font:inherit}
+  .entry-favorite-row{
+    display:flex;align-items:center;gap:10px;margin-top:16px;padding:13px 14px;
+    border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));border-radius:14px;
+    background:color-mix(in srgb,var(--gold) 12%,var(--surface));font-weight:800;cursor:pointer;
+  }
+  .entry-favorite-row input{width:21px;height:21px;accent-color:var(--accent);flex:0 0 auto}
+  .entry-recipe-box{
+    margin-top:18px;border:1px solid var(--line);border-radius:16px;
+    background:var(--surface-2);padding:16px;
+  }
+  .entry-recipe-box h3{margin:0 0 14px;font-size:17px}
+  .entry-form-error{min-height:24px;margin:12px 0 0;color:var(--danger);font-weight:700}
+  .entry-form-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+  .entry-form-actions .btn.primary{flex:1 1 190px}
+  .btn.danger-solid{
+    border-color:transparent;background:linear-gradient(160deg,#b44a32,#8f2f1e);color:#fffaf2;
+  }
+  .delete-confirm-text{margin:0 0 6px;font-size:17px;line-height:1.75}
+  .delete-confirm-sub{margin:0;color:var(--muted);line-height:1.7}
+  @media (max-width:560px){
+    .entry-form{padding:19px}
+    .entry-form-grid{grid-template-columns:1fr}
+  }
+
+  /* toast stack: favorite/edit feedback + 5s delete countdown with undo */
+  .toast-stack{
+    position:fixed;z-index:130;inset-inline:16px;
+    bottom:calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    display:grid;gap:10px;justify-items:center;pointer-events:none;
+  }
+  @media (max-width:760px){
+    .toast-stack{bottom:calc(104px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
+  }
+  .toast{
+    pointer-events:auto;position:relative;overflow:hidden;
+    width:min(560px,100%);display:flex;align-items:center;gap:14px;
+    padding:14px 16px 17px;border-radius:17px;
+    background:linear-gradient(145deg,#543824,#402915);color:#fff4e4;
+    border:1px solid rgba(240,201,138,.4);
+    box-shadow:0 18px 42px rgba(46,28,16,.38);
+    font-weight:700;line-height:1.6;
+  }
+  .toast-text{flex:1;min-width:0}
+  .toast-text b{color:#f3c47d;font-variant-numeric:tabular-nums}
+  .toast-undo{
+    flex:0 0 auto;min-height:44px;border:1px solid rgba(240,201,138,.65);
+    border-radius:12px;background:rgba(233,170,82,.18);color:#ffe1ae;
+    padding:8px 18px;font-weight:800;
+  }
+  .toast-undo:hover{background:rgba(233,170,82,.3)}
+  .toast-progress{
+    position:absolute;inset-inline-start:0;bottom:0;height:4px;width:100%;
+    background:linear-gradient(90deg,#eda85c,#f3c47d);transform-origin:left center;
+  }
+  [dir="rtl"] .toast-progress{transform-origin:right center}
+  .sr-only{
+    position:absolute;width:1px;height:1px;overflow:hidden;
+    clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;
+  }
   .beans-empty{
     margin-top:16px;border:1.5px dashed var(--line);border-radius:18px;
     padding:34px 20px;text-align:center;color:var(--muted);background:var(--surface);
@@ -1174,11 +1610,16 @@
   .mobile-nav,.mobile-settings{display:none}
   @media (max-width:760px){
     html{scroll-padding-bottom:calc(112px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
-    body{padding-bottom:calc(104px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
-    body.brewing{padding-bottom:calc(238px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
+    body{padding-bottom:0}
+    body.brewing{padding-bottom:0}
     .brew-bar{bottom:calc(94px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));z-index:60}
+    /* sticky, not fixed: the nav docks to the bottom of the screen
+       while scrolling, then settles in flow right after the footer
+       at the page end — so the footer needs no empty clearance
+       strip under the copyright line and the nav never covers it */
     .mobile-nav{
-      position:fixed;z-index:55;inset-inline:12px;
+      position:-webkit-sticky;position:sticky;z-index:55;order:2;
+      margin:8px 12px calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
       bottom:calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
       min-height:74px;padding:8px 8px 7px;border-radius:28px;
       display:grid;grid-template-columns:repeat(5,1fr);align-items:end;gap:2px;
@@ -1252,28 +1693,36 @@
   .wrap{padding-top:22px}
   body[data-page="beans"] .hero,body[data-page="cup"] .hero,
   body[data-page="brew"] .hero,body[data-page="recipes"] .hero,
+  body[data-page="favorites"] .hero,
   body[data-page="about"] .hero,body[data-page="settings"] .hero,
   body[data-page="beans"] .layout,body[data-page="cup"] .layout,
   body[data-page="about"] .layout,body[data-page="settings"] .layout,
   body[data-page="home"] #beans,body[data-page="cup"] #beans,body[data-page="brew"] #beans,
-  body[data-page="recipes"] #beans,body[data-page="about"] #beans,
+  body[data-page="recipes"] #beans,body[data-page="favorites"] #beans,
+  body[data-page="about"] #beans,
   body[data-page="settings"] #beans,
   body[data-page="home"] #cup,body[data-page="beans"] #cup,
   body[data-page="brew"] #cup,body[data-page="recipes"] #cup,
+  body[data-page="favorites"] #cup,
   body[data-page="about"] #cup,body[data-page="settings"] #cup,
   body[data-page="home"] #about,body[data-page="beans"] #about,
   body[data-page="cup"] #about,body[data-page="brew"] #about,
-  body[data-page="recipes"] #about,body[data-page="settings"] #about,
+  body[data-page="recipes"] #about,body[data-page="favorites"] #about,
+  body[data-page="settings"] #about,
   body:not([data-page="settings"]) #settings-page,
   body[data-page="home"] #schedule,body[data-page="home"] #timer,
   body[data-page="home"] .tips-card,
   body[data-page="brew"] .side,
-  body[data-page="recipes"] .brew-column{display:none!important}
+  body[data-page="favorites"] #calculator,
+  body[data-page="recipes"] .brew-column,
+  body[data-page="favorites"] .brew-column{display:none!important}
   /* the footer closes every page (home, beans, cup, brew, recipes,
-     settings, about) — it is never hidden per page */
-  body[data-page="brew"] .layout,body[data-page="recipes"] .layout{
+     favorites, settings, about) — it is never hidden per page */
+  body[data-page="brew"] .layout,body[data-page="recipes"] .layout,
+  body[data-page="favorites"] .layout{
     grid-template-columns:minmax(0,860px);justify-content:center}
-  body[data-page="recipes"] .side{position:static;max-height:none;overflow:visible}
+  body[data-page="recipes"] .side,body[data-page="favorites"] .side{
+    position:static;max-height:none;overflow:visible}
   body[data-page="beans"] .beans-section,body[data-page="cup"] .cup-section{margin-top:0}
   body[data-page="about"] .about-section{margin-top:8px}
   .page-enter{animation:pageEnter .28s ease both}
@@ -1350,6 +1799,17 @@
   .drawer-nav button svg{width:21px;height:21px;color:var(--accent);flex:0 0 auto}
   .drawer-nav button:hover{background:var(--surface)}
   .drawer-nav button[aria-current="page"]{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 45%,transparent);color:var(--accent-strong)}
+  /* Favorites counter pill at the end of its drawer item */
+  .drawer-nav .drawer-count{
+    margin-inline-start:auto;flex:0 0 auto;min-width:30px;text-align:center;
+    border:1px solid color-mix(in srgb,var(--gold) 55%,var(--line));border-radius:999px;
+    padding:2px 10px;background:color-mix(in srgb,var(--gold) 20%,var(--surface));
+    color:var(--accent-strong);font-size:13.5px;font-weight:800;line-height:1.6;
+    font-variant-numeric:tabular-nums;
+  }
+  .drawer-nav button[aria-current="page"] .drawer-count{
+    background:var(--accent);border-color:var(--accent);color:var(--on-accent);
+  }
   /* each setting: its title, then its buttons directly underneath */
   .setting-row{padding:14px 0;border-top:1px solid var(--line)}
   .setting-row:first-of-type{border-top:0;padding-top:4px}
@@ -1366,6 +1826,15 @@
   .setting-row .lang-switch button[aria-pressed="true"]{
     background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
   .setting-actions button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  /* Liquid Glass level: slider + live percentage under the toggle */
+  .glass-level-control{display:flex;align-items:center;gap:12px}
+  .glass-level-control input[type="range"]{flex:1;min-width:0}
+  .glass-level-control output{
+    flex:0 0 auto;min-width:54px;text-align:center;padding:5px 10px;
+    border-radius:99px;background:var(--accent-soft);color:var(--accent-strong);
+    font-weight:800;font-size:14px;font-variant-numeric:tabular-nums;direction:ltr}
+  .glass-level-row.is-off{opacity:.45}
+  .glass-level-row.is-off input[type="range"]{cursor:not-allowed}
   .setting-actions [data-theme-toggle][aria-pressed="true"]{background:var(--surface);border-color:var(--line);color:var(--ink)}
   .drawer .theme-toggle{box-shadow:none}
   .app-drawer .theme-toggle #theme-toggle-label{display:inline}
@@ -1604,44 +2073,58 @@
   /* ---------- site footer: slim sign-off on every page —
      the logo, the tagline, and the copyright line only.
      Page links live in the hamburger drawer and bottom nav,
-     and installing lives in the drawer and settings. ---------- */
+     and installing lives in the drawer and settings.
+     The body is a full-height column and the footer takes the auto
+     top margin, so on short pages it sits at the bottom of the
+     screen instead of leaving empty space beneath it. ---------- */
+  body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
   .site-footer{
-    margin-top:8px;border-top:1px solid var(--line);
+    margin-top:auto;border-top:1px solid var(--line);
     background:var(--surface);
     padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
   }
   .footer-inner{
-    max-width:1080px;margin:0 auto;padding:30px 20px 28px;
+    max-width:1080px;margin:0 auto;padding:18px 20px 16px;
     display:flex;flex-direction:column;align-items:center;text-align:center;
   }
   .footer-brand{justify-content:center}
-  .footer-brand .wordmark{font-size:30px;line-height:1.15}
-  .footer-brand .brand-en{font-size:28px}
+  .footer-brand .wordmark{font-size:24px;line-height:1.15}
+  .footer-brand .brand-en{font-size:22px}
   /* tagline in the logo's own type, as in the drawer and hero:
      Reem Kufi 700 in Arabic, Tenor Sans in English */
   .footer-tagline{
-    margin:4px 0 0;color:var(--logo);
+    margin:2px 0 0;color:var(--logo);
     font-family:"Reem Kufi", "IBM Plex Sans Arabic", sans-serif;
-    font-weight:700;font-size:16.5px;line-height:1.5;word-spacing:.12em;
+    font-weight:700;font-size:14.5px;line-height:1.45;word-spacing:.12em;
   }
   :root[lang="en"] .footer-tagline{
     font-family:"Tenor Sans", "IBM Plex Sans", sans-serif;
-    font-weight:400;font-size:14.5px;letter-spacing:.1em;word-spacing:.05em;
+    font-weight:400;font-size:13px;letter-spacing:.1em;word-spacing:.05em;
   }
   .footer-copy{
-    margin:16px 0 0;padding-top:16px;position:relative;
-    color:var(--muted);font-size:13.5px;line-height:1.6;
+    margin:10px 0 0;padding-top:10px;position:relative;
+    color:var(--muted);font-size:12.5px;line-height:1.55;
   }
   .footer-copy::before{
     content:"";position:absolute;top:0;inset-inline-start:50%;
-    transform:translateX(50%);width:36px;height:2px;border-radius:99px;
+    transform:translateX(50%);width:28px;height:2px;border-radius:99px;
     background:var(--gold, var(--accent));opacity:.75;
   }
   [dir="ltr"] .footer-copy::before{transform:translateX(-50%)}
   /* muted note text, still used by the settings cards */
   .footer-note{margin:0;color:var(--muted);font-size:14.5px}
   @media (max-width:440px){
-    .footer-inner{padding:26px 16px 24px}
+    .footer-inner{padding:16px 16px 14px}
+  }
+  /* phones: the footer ends right after the copyright line (the
+     inner 14px only) and the sticky bottom nav settles directly
+     beneath it, so there is no empty strip under the footer text
+     and the nav never covers the copyright at the page end.
+     While brewing, the minimized brew bar floats above the nav,
+     so the footer keeps just enough clearance for that bar. */
+  @media (max-width:760px){
+    .site-footer{order:1;padding-bottom:0}
+    body.brewing .site-footer{padding-bottom:calc(108px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
   }
   @media (prefers-reduced-motion: reduce){
     .progress > div{transition:none}
@@ -1858,9 +2341,11 @@
       background:rgba(233,170,82,.16);border-radius:16px}
   }
   .site-footer{background:color-mix(in srgb,var(--surface) 72%,var(--bg))}
-  /* on phones the fixed bottom nav floats over the page end; the body
-     bottom padding (104px + safe area, above) keeps the footer's last
-     line clear of it when scrolled fully down */
+  /* on phones the bottom nav is sticky: it docks to the screen
+     bottom while scrolling and settles in flow right after the
+     footer at the page end, so the footer ends just under the
+     copyright line with no blank strip and nothing is covered.
+     Brewing adds clearance for the minimized brew bar only. */
 
   @media (max-width:560px){
     .wrap{padding-inline:16px}
@@ -1940,6 +2425,93 @@
   .onboard-art .art-soft{stroke:var(--gold)}
   .onboard-art .art-fill{fill:var(--accent-soft)}
   .onboard-art .art-dot{fill:var(--gold)}
+  /* gentle living artwork: only the visible slide animates, every
+     motion is slow and small, and the whole disc tilts a few degrees
+     toward the finger/cursor via --art-rx/--art-ry (set in JS) */
+  .onboard-art{
+    transform:perspective(720px) rotateX(var(--art-rx,0deg)) rotateY(var(--art-ry,0deg));
+    transition:transform .5s cubic-bezier(.32,.72,.24,1);
+    touch-action:pan-y;
+  }
+  .onboard-slide.is-active .onboard-art{will-change:transform}
+  .onboard-art .art-steam,.onboard-art .art-drip,.onboard-art .art-coffee,
+  .onboard-art .art-scan,.onboard-art .art-bean,.onboard-art .art-sparkle,
+  .onboard-art .art-scanline,.onboard-art .art-phone,
+  .onboard-art .art-hand-hour,.onboard-art .art-hand-minute,
+  .onboard-art .art-drop,.onboard-art .art-progress-dot{
+    transform-box:view-box;
+  }
+  /* slide 1 — V60: steam curls up, a drip falls, coffee settles */
+  .onboard-slide.is-active .art-steam{animation:artSteam 3.6s ease-in-out infinite}
+  .onboard-slide.is-active .art-steam.s2{animation-delay:-1.2s}
+  .onboard-slide.is-active .art-steam.s3{animation-delay:-2.4s}
+  @keyframes artSteam{
+    0%,100%{transform:translateY(2.5px);opacity:.35}
+    50%{transform:translateY(-3.5px);opacity:1}
+  }
+  .onboard-slide.is-active .art-drip{animation:artDrip 2.8s ease-in infinite}
+  @keyframes artDrip{
+    0%{transform:translateY(-7px);opacity:0}
+    25%{opacity:1}
+    72%{transform:translateY(9px);opacity:1}
+    88%,100%{transform:translateY(13px);opacity:0}
+  }
+  .onboard-slide.is-active .art-coffee{
+    transform-origin:100px 153px;animation:artCoffee 5s ease-in-out infinite}
+  @keyframes artCoffee{
+    0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.05)}
+  }
+  /* slide 2 — bean bag: scan corners breathe, a scan line reads the
+     label, the bean sways, the sparkle twinkles */
+  .onboard-slide.is-active .art-scan{
+    transform-origin:100px 80px;animation:artScan 3.4s ease-in-out infinite}
+  @keyframes artScan{
+    0%,100%{transform:scale(1);opacity:.65}
+    50%{transform:scale(1.045);opacity:1}
+  }
+  .onboard-slide.is-active .art-scanline{animation:artScanline 3.4s ease-in-out infinite}
+  @keyframes artScanline{
+    0%,100%{transform:translateY(0);opacity:0}
+    18%{opacity:.9}
+    50%{transform:translateY(38px);opacity:.9}
+    82%{opacity:0}
+  }
+  .onboard-slide.is-active .art-bean{
+    transform-origin:100px 82px;animation:artBean 5.2s ease-in-out infinite}
+  @keyframes artBean{
+    0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}
+  }
+  .onboard-slide.is-active .art-sparkle{
+    transform-origin:152px 66px;animation:artSparkle 2.9s ease-in-out infinite}
+  @keyframes artSparkle{
+    0%,100%{transform:scale(.82) rotate(0deg);opacity:.45}
+    50%{transform:scale(1.12) rotate(14deg);opacity:1}
+  }
+  /* slide 3 — phone timer: the phone sways, clock hands turn slowly,
+     drops float and the progress dots light in turn */
+  .onboard-slide.is-active .art-phone{
+    transform-origin:100px 80px;animation:artPhone 6s ease-in-out infinite}
+  @keyframes artPhone{
+    0%,100%{transform:rotate(-1.1deg) translateY(0)}
+    50%{transform:rotate(1.1deg) translateY(-2.5px)}
+  }
+  .onboard-slide.is-active .art-hand-minute{
+    transform-origin:100px 76px;animation:artHand 26s linear infinite}
+  .onboard-slide.is-active .art-hand-hour{
+    transform-origin:100px 76px;animation:artHand 156s linear infinite}
+  @keyframes artHand{to{transform:rotate(360deg)}}
+  .onboard-slide.is-active .art-drop{animation:artDrop 4.2s ease-in-out infinite}
+  .onboard-slide.is-active .art-drop.d2{animation-delay:-2.1s}
+  @keyframes artDrop{
+    0%,100%{transform:translateY(2.5px);opacity:.6}
+    50%{transform:translateY(-4px);opacity:1}
+  }
+  .onboard-slide.is-active .art-progress-dot{animation:artDot 3s ease-in-out infinite}
+  .onboard-slide.is-active .art-progress-dot.p2{animation-delay:-2s}
+  .onboard-slide.is-active .art-progress-dot.p3{animation-delay:-1s}
+  @keyframes artDot{
+    0%,100%{opacity:.3}33%{opacity:1}66%{opacity:.45}
+  }
   .onboard-slide h2{
     margin:0;font-size:clamp(30px,7vw,40px);line-height:1.3;font-weight:700;
   }
@@ -2022,6 +2594,11 @@
   @media (prefers-reduced-motion:reduce){
     .onboard-track{transition:none}
     .onboard-dot::before{transition:none}
+    .onboard-art{transform:none;transition:none}
+    .onboard-slide.is-active .onboard-art :is(
+      .art-steam,.art-drip,.art-coffee,.art-scan,.art-bean,.art-sparkle,
+      .art-scanline,.art-phone,.art-hand-hour,.art-hand-minute,
+      .art-drop,.art-progress-dot){animation:none}
   }
 
   /* ---------- phase 1: glanceable brew core ----------
@@ -2465,11 +3042,6 @@
   .prep-bloom svg{width:26px;height:26px;flex:0 0 auto;color:var(--accent-strong);margin-top:2px}
   .prep-bloom p{margin:0;font-size:17px;font-weight:700;line-height:1.65}
   .brew-action[hidden],.btn[hidden]{display:none!important}
-  .brew-mode-rating-total{
-    font-size:20px;font-weight:700;color:var(--accent-strong);
-    font-variant-numeric:tabular-nums;
-  }
-  .brew-mode-rating-total[hidden]{display:none}
   /* edge marker labels (bloom at 0:00, finish at the guide end)
      lean inward so they never clip at the track ends */
   .brew-mode-marker:first-child .brew-mode-marker-label{transform:translateX(2%)}
@@ -2605,5 +3177,370 @@
       grid-template-rows:auto auto auto auto auto auto auto}
     .brew-mode-dial{
       width:min(52vw,44dvh,260px);height:auto;max-height:none}
+  }
+
+  /* ---------- Liquid Glass preview ----------
+     Translucent brown/gold glass: backdrop blur + saturation, a lit
+     specular edge (bright top rim, soft inner glow), and warm ambient
+     colour behind it to refract. Text colours are untouched and the
+     fills stay opaque enough to keep contrast in both themes.
+     Toggle: data-glass on <html> (drawer + settings, saved on device).
+     Level: --glass-amt 0..1 from the slider under the toggle (default
+     .7, the original preview strength). Every fill, blur, lit edge and
+     sheen below scales from it, so 0 is fully solid and 1 is the
+     clearest glass. Reduced transparency / higher contrast fall back
+     to solid fills. */
+  :root[data-glass="on"]{
+    --glass-amt:.7;
+    --glass-bg:color-mix(in srgb,var(--surface) calc(100% - var(--glass-amt)*51%),transparent);
+    --glass-bg-soft:color-mix(in srgb,var(--surface) calc(100% - var(--glass-amt)*74%),transparent);
+    --glass-bg-strong:color-mix(in srgb,var(--surface) calc(100% - var(--glass-amt)*29%),transparent);
+    --glass-edge:color-mix(in srgb,#ffffff calc(var(--glass-amt)*79%),var(--line));
+    --glass-rim:rgba(255,255,255,calc(var(--glass-amt)*1.07));
+    --glass-inner:rgba(255,255,255,calc(var(--glass-amt)*.4));
+    --glass-blur:blur(calc(var(--glass-amt)*26px)) saturate(calc(1 + var(--glass-amt)*.79));
+    --glass-blur-strong:blur(calc(var(--glass-amt)*29px)) saturate(calc(1 + var(--glass-amt)*.86));
+    --glass-blur-soft:blur(calc(var(--glass-amt)*20px)) saturate(calc(1 + var(--glass-amt)*.71));
+    --glass-blur-xs:blur(calc(var(--glass-amt)*17px)) saturate(calc(1 + var(--glass-amt)*.64));
+    --glass-blur-nav:blur(calc(var(--glass-amt)*31px)) saturate(calc(1 + var(--glass-amt)*1));
+    --glass-shadow:0 18px 42px rgba(101,62,28,calc(.07 + var(--glass-amt)*.13)),0 3px 10px rgba(101,62,28,calc(.04 + var(--glass-amt)*.06));
+    --glass-spec:inset 0 1px 0 var(--glass-rim),inset 0 -1px 0 rgba(122,72,32,calc(var(--glass-amt)*.14)),
+      inset 1px 0 0 var(--glass-inner),inset -1px 0 0 var(--glass-inner);
+  }
+  :root[data-glass="on"][data-theme="dark"]{
+    --glass-bg:color-mix(in srgb,var(--surface) calc(100% - var(--glass-amt)*63%),transparent);
+    --glass-bg-soft:color-mix(in srgb,var(--surface) calc(100% - var(--glass-amt)*83%),transparent);
+    --glass-bg-strong:color-mix(in srgb,var(--surface) calc(100% - var(--glass-amt)*40%),transparent);
+    --glass-edge:rgba(240,201,138,calc(var(--glass-amt)*.49));
+    --glass-rim:rgba(255,232,196,calc(var(--glass-amt)*.6));
+    --glass-inner:rgba(255,232,196,calc(var(--glass-amt)*.2));
+    --glass-shadow:0 18px 42px rgba(24,14,7,calc(.2 + var(--glass-amt)*.4)),0 3px 10px rgba(24,14,7,calc(.12 + var(--glass-amt)*.31));
+    --glass-spec:inset 0 1px 0 var(--glass-rim),inset 0 -1px 0 rgba(0,0,0,calc(var(--glass-amt)*.4)),
+      inset 1px 0 0 var(--glass-inner),inset -1px 0 0 var(--glass-inner);
+  }
+  /* warm ambient colour for the glass to pick up; static, no motion */
+  :root[data-glass="on"] body::before{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    opacity:min(1,calc(var(--glass-amt)*1.43));
+    background:
+      radial-gradient(720px 460px at 88% -6%,rgba(233,170,82,.34),transparent 62%),
+      radial-gradient(640px 520px at 4% 30%,rgba(180,95,29,.20),transparent 64%),
+      radial-gradient(760px 560px at 96% 96%,rgba(39,111,146,.14),transparent 66%),
+      radial-gradient(560px 420px at 12% 104%,rgba(233,170,82,.22),transparent 62%);
+  }
+  :root[data-glass="on"][data-theme="dark"] body::before{
+    background:
+      radial-gradient(720px 460px at 88% -6%,rgba(237,168,92,.26),transparent 62%),
+      radial-gradient(640px 520px at 4% 30%,rgba(156,84,20,.24),transparent 64%),
+      radial-gradient(760px 560px at 96% 96%,rgba(138,199,226,.12),transparent 66%),
+      radial-gradient(560px 420px at 12% 104%,rgba(237,168,92,.16),transparent 62%);
+  }
+
+  /* shared glass surface */
+  :root[data-glass="on"] .card,
+  :root[data-glass="on"] .stat,
+  :root[data-glass="on"] .step,
+  :root[data-glass="on"] .note,
+  :root[data-glass="on"] .app-drawer,
+  :root[data-glass="on"] .onboard-panel,
+  :root[data-glass="on"] .brew-mode-top,
+  :root[data-glass="on"] .brew-mode-scale,
+  :root[data-glass="on"] .brew-mode-summary-card,
+  :root[data-glass="on"] .brew-mode-next{
+    background:linear-gradient(165deg,var(--glass-inner),transparent 42%),var(--glass-bg);
+    border:1px solid var(--glass-edge);
+    -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+    box-shadow:var(--glass-shadow),var(--glass-spec);
+  }
+  :root[data-glass="on"] .timer-card{
+    background:linear-gradient(165deg,var(--glass-inner),transparent 42%),
+      color-mix(in srgb,var(--accent-soft) 34%,var(--glass-bg));
+  }
+  :root[data-glass="on"] .stat.ice-stat{
+    background:linear-gradient(165deg,var(--glass-inner),transparent 42%),
+      color-mix(in srgb,var(--ice-soft) calc(100% - var(--glass-amt)*54%),transparent);
+  }
+  :root[data-glass="on"] .step.active{
+    background:linear-gradient(165deg,var(--glass-inner),transparent 42%),
+      color-mix(in srgb,var(--accent-soft) calc(100% - var(--glass-amt)*40%),transparent);
+    border-color:color-mix(in srgb,var(--accent) 65%,var(--glass-edge));
+  }
+  :root[data-glass="on"] .brew-mode-next.soon{
+    background:linear-gradient(165deg,var(--glass-inner),transparent 42%),
+      color-mix(in srgb,var(--accent-soft) calc(100% - var(--glass-amt)*40%),transparent);
+    border-color:color-mix(in srgb,var(--accent) 65%,var(--glass-edge));
+  }
+
+  /* header, footer, drawer */
+  :root[data-glass="on"] .site-header{
+    background:linear-gradient(180deg,var(--glass-inner),transparent 70%),var(--glass-bg-strong);
+    -webkit-backdrop-filter:var(--glass-blur-strong);backdrop-filter:var(--glass-blur-strong);
+    border-bottom:1px solid var(--glass-edge);
+    box-shadow:0 10px 30px rgba(84,50,20,.10),inset 0 1px 0 var(--glass-rim);
+  }
+  :root[data-glass="on"] .site-footer{
+    background:var(--glass-bg-soft);
+    -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+    border-top:1px solid var(--glass-edge);
+    box-shadow:inset 0 1px 0 var(--glass-rim);
+  }
+  :root[data-glass="on"] .drawer-overlay{
+    -webkit-backdrop-filter:blur(calc(var(--glass-amt)*9px)) saturate(calc(1 + var(--glass-amt)*.43));backdrop-filter:blur(calc(var(--glass-amt)*9px)) saturate(calc(1 + var(--glass-amt)*.43));
+  }
+  :root[data-glass="on"] .drawer-nav button[aria-current="page"]{
+    background:linear-gradient(165deg,var(--glass-inner),transparent 55%),
+      color-mix(in srgb,var(--accent-soft) calc(100% - var(--glass-amt)*49%),transparent);
+    border-color:var(--glass-edge);box-shadow:var(--glass-spec);
+  }
+
+  /* buttons & controls: glass pills, gold keeps its colour under a sheen */
+  :root[data-glass="on"] .btn:not(.primary):not(.brew-action):not(.danger-solid),
+  :root[data-glass="on"] .chip,
+  :root[data-glass="on"] .segmented button,
+  :root[data-glass="on"] .ratio-row button,
+  :root[data-glass="on"] .quick-pages button,
+  :root[data-glass="on"] .lang-switch button,
+  :root[data-glass="on"] .theme-toggle,
+  :root[data-glass="on"] .setting-actions button,
+  :root[data-glass="on"] .grams-input,
+  :root[data-glass="on"] .mini-input,
+  :root[data-glass="on"] .brew-mode-tastes button{
+    background:linear-gradient(165deg,var(--glass-inner),transparent 55%),var(--glass-bg-strong);
+    border:1px solid var(--glass-edge);
+    -webkit-backdrop-filter:var(--glass-blur-soft);backdrop-filter:var(--glass-blur-soft);
+    box-shadow:0 6px 18px rgba(101,62,28,.10),var(--glass-spec);
+  }
+  :root[data-glass="on"] .btn.primary,
+  :root[data-glass="on"] .chip[aria-pressed="true"],
+  :root[data-glass="on"] .lang-switch button[aria-pressed="true"],
+  :root[data-glass="on"] .setting-actions button[aria-pressed="true"]:not([data-theme-toggle]){
+    background:linear-gradient(165deg,rgba(255,255,255,calc(var(--glass-amt)*.49)),rgba(255,255,255,0) 48%),
+      linear-gradient(155deg,color-mix(in srgb,var(--accent) calc(100% - var(--glass-amt)*17%),#ffffff),var(--accent));
+    border:1px solid color-mix(in srgb,#ffffff calc(var(--glass-amt)*54%),var(--accent));
+    box-shadow:0 12px 26px rgba(156,84,20,.28),inset 0 1px 0 rgba(255,255,255,calc(var(--glass-amt)*.79)),
+      inset 0 -1px 0 rgba(90,45,10,.22);
+  }
+  :root[data-glass="on"] .segmented button[aria-pressed="true"],
+  :root[data-glass="on"] .ratio-row button[aria-pressed="true"]{
+    background:linear-gradient(165deg,var(--glass-inner),transparent 55%),
+      color-mix(in srgb,var(--accent-soft) calc(100% - var(--glass-amt)*37%),transparent);
+    border-color:color-mix(in srgb,var(--accent) 60%,var(--glass-edge));
+    box-shadow:0 8px 20px rgba(156,84,20,.14),var(--glass-spec);
+  }
+  :root[data-glass="on"] .segmented button[data-mode="iced"][aria-pressed="true"]{
+    background:linear-gradient(165deg,var(--glass-inner),transparent 55%),
+      color-mix(in srgb,var(--ice-soft) calc(100% - var(--glass-amt)*37%),transparent);
+    border-color:color-mix(in srgb,var(--ice) 55%,var(--glass-edge));
+  }
+  :root[data-glass="on"] .segmented,
+  :root[data-glass="on"] .progress{
+    background:var(--glass-bg-soft);border:1px solid var(--glass-edge);
+    -webkit-backdrop-filter:var(--glass-blur-xs);backdrop-filter:var(--glass-blur-xs);
+    box-shadow:inset 0 1px 0 var(--glass-rim),inset 0 2px 8px rgba(101,62,28,.08);
+  }
+  :root[data-glass="on"] .beans-flow button,
+  :root[data-glass="on"] .cup-flow button{
+    background:linear-gradient(165deg,rgba(255,238,210,calc(var(--glass-amt)*.23)),rgba(255,238,210,calc(var(--glass-amt)*.04)) 55%),
+      rgba(255,244,228,calc(var(--glass-amt)*.11));
+    border:1px solid rgba(240,201,138,calc(var(--glass-amt)*.51));
+    -webkit-backdrop-filter:var(--glass-blur-soft);backdrop-filter:var(--glass-blur-soft);
+    box-shadow:0 10px 24px rgba(40,24,12,.24),inset 0 1px 0 rgba(255,238,210,calc(var(--glass-amt)*.54));
+  }
+  :root[data-glass="on"] .header-page-title{
+    background:color-mix(in srgb,var(--accent-soft) calc(100% - var(--glass-amt)*54%),transparent);
+    border:1px solid var(--glass-edge);box-shadow:var(--glass-spec);
+    -webkit-backdrop-filter:var(--glass-blur-xs);backdrop-filter:var(--glass-blur-xs);
+  }
+
+  /* bottom nav + minimized brew bar: floating dark glass */
+  :root[data-glass="on"] .mobile-nav{
+    background:linear-gradient(165deg,rgba(255,232,196,calc(var(--glass-amt)*.29)),rgba(255,232,196,0) 46%),
+      rgba(62,40,24,calc(1 - var(--glass-amt)*.6));
+    border:1px solid rgba(240,201,138,calc(var(--glass-amt)*.6));
+    -webkit-backdrop-filter:var(--glass-blur-nav);backdrop-filter:var(--glass-blur-nav);
+    box-shadow:0 22px 48px rgba(46,28,16,.42),
+      inset 0 1px 0 rgba(255,238,210,calc(var(--glass-amt)*.71)),inset 0 -1px 0 rgba(0,0,0,.30),
+      inset 1px 0 0 rgba(255,232,196,calc(var(--glass-amt)*.26)),inset -1px 0 0 rgba(255,232,196,calc(var(--glass-amt)*.26));
+  }
+  :root[data-glass="on"] .mobile-nav [aria-current="page"]{
+    background:linear-gradient(165deg,rgba(255,238,210,calc(var(--glass-amt)*.43)),rgba(255,238,210,calc(var(--glass-amt)*.09)) 60%),
+      rgba(233,170,82,calc(var(--glass-amt)*.29));
+    box-shadow:inset 0 1px 0 rgba(255,238,210,calc(var(--glass-amt)*.79)),inset 0 -1px 0 rgba(0,0,0,.22);
+  }
+  :root[data-glass="on"] .mobile-nav .mobile-capture{
+    background:linear-gradient(165deg,rgba(255,255,255,calc(var(--glass-amt)*.6)),rgba(255,255,255,0) 48%),
+      linear-gradient(145deg,#f0b45f,#dd943d);
+    border:1px solid rgba(255,238,210,calc(var(--glass-amt)*.93));
+    box-shadow:0 16px 32px rgba(221,148,61,.38),inset 0 1px 0 rgba(255,255,255,calc(var(--glass-amt)*.93)),
+      inset 0 -1px 0 rgba(120,66,14,.28);
+  }
+  :root[data-glass="on"] .mobile-settings{
+    background:linear-gradient(165deg,rgba(255,232,196,calc(var(--glass-amt)*.23)),transparent 46%),rgba(62,40,24,calc(1 - var(--glass-amt)*.49));
+    border:1px solid rgba(240,201,138,calc(var(--glass-amt)*.57));
+    -webkit-backdrop-filter:var(--glass-blur-nav);backdrop-filter:var(--glass-blur-nav);
+    box-shadow:0 24px 52px rgba(46,28,16,.44),inset 0 1px 0 rgba(255,238,210,calc(var(--glass-amt)*.64));
+  }
+  :root[data-glass="on"] .brew-bar{
+    background:linear-gradient(180deg,var(--glass-inner),transparent 60%),var(--glass-bg-strong);
+    -webkit-backdrop-filter:var(--glass-blur-strong);backdrop-filter:var(--glass-blur-strong);
+    border-top:1px solid var(--glass-edge);
+    box-shadow:0 -12px 34px rgba(58,36,20,.16),inset 0 1px 0 var(--glass-rim);
+  }
+
+  /* dark bean / cup panels become smoked glass over the ambient colour */
+  :root[data-glass="on"] .beans-section,
+  :root[data-glass="on"] .cup-section{
+    background:radial-gradient(circle at 88% -8%,rgba(233,170,82,calc(var(--glass-amt)*.37)),transparent 38%),
+      radial-gradient(circle at 4% 42%,rgba(180,95,29,calc(var(--glass-amt)*.29)),transparent 34%),
+      linear-gradient(145deg,rgba(84,56,36,calc(1 - var(--glass-amt)*.23)),rgba(58,36,21,calc(1 - var(--glass-amt)*.2)));
+    border:1px solid rgba(240,201,138,calc(var(--glass-amt)*.54));
+    -webkit-backdrop-filter:var(--glass-blur-strong);backdrop-filter:var(--glass-blur-strong);
+    box-shadow:0 28px 64px rgba(74,44,22,.30),
+      inset 0 1px 0 rgba(255,238,210,calc(var(--glass-amt)*.54)),inset 0 -1px 0 rgba(0,0,0,.26);
+  }
+  :root[data-glass="on"] .shelf-card,
+  :root[data-glass="on"] .beans-section .bean-card,
+  :root[data-glass="on"] .cup-size-card{
+    background:linear-gradient(165deg,rgba(255,238,210,calc(var(--glass-amt)*.2)),rgba(255,238,210,calc(var(--glass-amt)*.03)) 52%),
+      rgba(255,244,228,calc(var(--glass-amt)*.1));
+    border:1px solid rgba(240,201,138,calc(var(--glass-amt)*.49));
+    -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+    box-shadow:0 14px 30px rgba(40,24,12,.26),
+      inset 0 1px 0 rgba(255,238,210,calc(var(--glass-amt)*.51)),inset 0 -1px 0 rgba(0,0,0,.22);
+  }
+  :root[data-glass="on"] .install-banner{
+    background:radial-gradient(circle at 88% -20%,rgba(233,170,82,calc(var(--glass-amt)*.49)),transparent 48%),
+      linear-gradient(145deg,rgba(84,56,36,calc(1 - var(--glass-amt)*.26)),rgba(58,36,21,calc(1 - var(--glass-amt)*.2)));
+    border:1px solid rgba(240,201,138,calc(var(--glass-amt)*.63));
+    -webkit-backdrop-filter:var(--glass-blur-strong);backdrop-filter:var(--glass-blur-strong);
+    box-shadow:0 20px 44px rgba(74,44,22,.30),inset 0 1px 0 rgba(255,238,210,calc(var(--glass-amt)*.57));
+  }
+
+  /* full-screen brew: ambient wash + glass cards, ring untouched */
+  :root[data-glass="on"] .brew-mode{
+    background:
+      radial-gradient(760px 480px at 86% -8%,rgba(233,170,82,calc(var(--glass-amt)*.43)),transparent 62%),
+      radial-gradient(680px 560px at 6% 108%,rgba(180,95,29,calc(var(--glass-amt)*.31)),transparent 64%),
+      radial-gradient(560px 420px at 96% 96%,rgba(39,111,146,calc(var(--glass-amt)*.17)),transparent 66%),
+      var(--bg);
+  }
+  :root[data-glass="on"][data-theme="dark"] .brew-mode{
+    background:
+      radial-gradient(760px 480px at 86% -8%,rgba(237,168,92,calc(var(--glass-amt)*.34)),transparent 62%),
+      radial-gradient(680px 560px at 6% 108%,rgba(156,84,20,calc(var(--glass-amt)*.37)),transparent 64%),
+      radial-gradient(560px 420px at 96% 96%,rgba(138,199,226,calc(var(--glass-amt)*.14)),transparent 66%),
+      var(--bg);
+  }
+  :root[data-glass="on"] .brew-mode-scale{
+    border-color:color-mix(in srgb,var(--accent) 55%,var(--glass-edge));
+  }
+  /* summary cells are translucent tints over the card's own blur,
+     so the Liquid Glass slider moves them with everything else */
+  :root[data-glass="on"] .brew-mode-summary-cell{
+    background:linear-gradient(165deg,var(--glass-inner),transparent 55%),
+      color-mix(in srgb,var(--accent-soft) calc(100% - var(--glass-amt)*58%),transparent);
+    border-color:var(--glass-edge);box-shadow:var(--glass-spec);
+  }
+  :root[data-glass="on"] .brew-mode-summary-cell.is-iced{
+    background:linear-gradient(165deg,var(--glass-inner),transparent 55%),
+      color-mix(in srgb,var(--ice-soft) calc(100% - var(--glass-amt)*48%),transparent);
+    border-color:color-mix(in srgb,var(--ice) 45%,var(--glass-edge));
+  }
+  :root[data-glass="on"] .brew-mode-summary-total{
+    background:linear-gradient(165deg,var(--glass-inner),transparent 55%),
+      color-mix(in srgb,var(--accent-soft) calc(100% - var(--glass-amt)*42%),transparent);
+    border-color:color-mix(in srgb,var(--accent) 55%,var(--glass-edge));
+    box-shadow:var(--glass-spec);
+  }
+  /* brew-history entries: translucent tints over the card's blur,
+     so the Liquid Glass slider moves them with everything else */
+  :root[data-glass="on"] .history-list li.history-entry{
+    background:linear-gradient(165deg,var(--glass-inner),transparent 50%),
+      color-mix(in srgb,var(--surface-2) calc(100% - var(--glass-amt)*62%),transparent);
+    border-color:var(--glass-edge);box-shadow:var(--glass-spec);
+  }
+  :root[data-glass="on"] .history-list .history-cell,
+  :root[data-glass="on"] .history-list .history-pours-wrap{
+    background:linear-gradient(165deg,var(--glass-inner),transparent 55%),
+      color-mix(in srgb,var(--accent-soft) calc(100% - var(--glass-amt)*58%),transparent);
+    border-color:var(--glass-edge);box-shadow:var(--glass-spec);
+  }
+  :root[data-glass="on"] .history-list .history-cell.is-iced{
+    background:linear-gradient(165deg,var(--glass-inner),transparent 55%),
+      color-mix(in srgb,var(--ice-soft) calc(100% - var(--glass-amt)*48%),transparent);
+    border-color:color-mix(in srgb,var(--ice) 45%,var(--glass-edge));
+  }
+  :root[data-glass="on"] .history-list .history-total{
+    background:linear-gradient(165deg,var(--glass-inner),transparent 55%),
+      color-mix(in srgb,var(--accent-soft) calc(100% - var(--glass-amt)*42%),transparent);
+    border-color:color-mix(in srgb,var(--accent) 55%,var(--glass-edge));
+    box-shadow:var(--glass-spec);
+  }
+  :root[data-glass="on"] .history-list .history-pours th{
+    background:color-mix(in srgb,var(--accent-soft) calc(100% - var(--glass-amt)*46%),transparent);
+    border-bottom-color:var(--glass-edge);
+  }
+  :root[data-glass="on"] .history-list .history-taste{box-shadow:var(--glass-spec)}
+  :root[data-glass="on"] .swipe-hint{box-shadow:var(--glass-spec)}
+  :root[data-glass="on"] .history-list .entry-action::before{
+    background-image:linear-gradient(165deg,var(--glass-inner),transparent 55%);
+    box-shadow:var(--glass-spec),0 4px 12px rgba(101,62,28,.14);
+  }
+  :root[data-glass="on"] .brew-mode-minimize,
+  :root[data-glass="on"] .brew-bar-expand{
+    background:linear-gradient(165deg,var(--glass-inner),transparent 55%),
+      color-mix(in srgb,var(--accent-soft) calc(100% - var(--glass-amt)*60%),transparent);
+    border:1px solid var(--glass-edge);
+    -webkit-backdrop-filter:var(--glass-blur-soft);backdrop-filter:var(--glass-blur-soft);
+    box-shadow:0 8px 20px rgba(101,62,28,.14),var(--glass-spec);
+  }
+  :root[data-glass="on"] .brew-action-pause,
+  :root[data-glass="on"] .install-btn{
+    background:linear-gradient(165deg,rgba(255,255,255,calc(var(--glass-amt)*.57)),rgba(255,255,255,0) 48%),
+      var(--brew-pause-bg,linear-gradient(155deg,#eda85c,#dd943d));
+    border:1px solid rgba(255,238,210,calc(var(--glass-amt)*.86));
+    box-shadow:0 14px 30px rgba(221,148,61,.34),inset 0 1px 0 rgba(255,255,255,calc(var(--glass-amt)*.89)),
+      inset 0 -1px 0 rgba(120,66,14,.26);
+  }
+  :root[data-glass="on"] .brew-action-end{
+    background:linear-gradient(165deg,var(--glass-inner),transparent 55%),
+      color-mix(in srgb,var(--brew-stop-bg) calc(100% - var(--glass-amt)*31%),transparent);
+    border:1px solid color-mix(in srgb,var(--brew-stop-line) 70%,var(--glass-edge));
+    -webkit-backdrop-filter:var(--glass-blur-soft);backdrop-filter:var(--glass-blur-soft);
+    box-shadow:0 10px 24px rgba(124,45,27,.16),var(--glass-spec);
+  }
+
+  /* no backdrop-filter support: keep the look, raise the fill */
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    :root[data-glass="on"]{
+      --glass-bg:color-mix(in srgb,var(--surface) calc(100% - var(--glass-amt)*11%),transparent);
+      --glass-bg-soft:color-mix(in srgb,var(--surface) calc(100% - var(--glass-amt)*17%),transparent);
+      --glass-bg-strong:color-mix(in srgb,var(--surface) calc(100% - var(--glass-amt)*7%),transparent);
+    }
+    :root[data-glass="on"] .mobile-nav{background:rgba(62,40,24,calc(1 - var(--glass-amt)*.09))}
+    :root[data-glass="on"] .beans-section,:root[data-glass="on"] .cup-section{
+      background:linear-gradient(145deg,#543824,#3a2415)}
+  }
+  /* reduced transparency / more contrast: solid fills, no blur */
+  @media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
+    :root[data-glass="on"]{
+      --glass-bg:var(--surface);--glass-bg-soft:var(--surface);
+      --glass-bg-strong:var(--surface);--glass-blur:none;
+    }
+    :root[data-glass="on"] body::before{display:none}
+    :root[data-glass="on"] .mobile-nav,:root[data-glass="on"] .mobile-settings{
+      background:#4a2f1c;-webkit-backdrop-filter:none;backdrop-filter:none}
+    :root[data-glass="on"] .beans-section,:root[data-glass="on"] .cup-section,
+    :root[data-glass="on"] .install-banner{
+      background:linear-gradient(145deg,#543824,#3a2415);
+      -webkit-backdrop-filter:none;backdrop-filter:none}
+    :root[data-glass="on"] .shelf-card,:root[data-glass="on"] .beans-section .bean-card,
+    :root[data-glass="on"] .cup-size-card{
+      background:var(--bean-panel,#543824);
+      -webkit-backdrop-filter:none;backdrop-filter:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    :root[data-glass="on"] .card,:root[data-glass="on"] .btn,
+    :root[data-glass="on"] .chip,:root[data-glass="on"] .mobile-nav{transition:none}
   }
 

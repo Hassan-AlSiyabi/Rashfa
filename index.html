@@ -74,6 +74,7 @@
       <button type="button" data-page-link="cup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14l-1.5 16h-11z"/><path d="M6.2 12h11.6"/></svg><span data-i18n="navCup">كوبك</span></button>
       <button type="button" data-page-link="brew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span data-i18n="navBrew">الوصفة والمؤقت</span></button>
       <button type="button" data-page-link="recipes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span data-i18n="navMyRecipes">وصفاتي</span></button>
+      <button type="button" data-page-link="favorites" id="drawer-favorites-link" aria-label="المفضلة، 0 عنصر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg><span data-i18n="favoritesTitle">المفضلة</span><span class="drawer-count" id="drawer-favorites-count" aria-hidden="true">0</span></button>
       <button type="button" data-page-link="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg><span data-i18n="navSettings">الإعدادات</span></button>
       <button type="button" data-page-link="about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span data-i18n="navAbout">عن رَشفة</span></button>
     </nav>
@@ -120,6 +121,17 @@
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4L19 19M19 5l-1.6 1.6M6.6 17.4L5 19"/></svg>
         <span id="theme-toggle-label">الوضع الليلي</span>
       </button>
+    </div>
+    <div class="setting-row">
+      <span><span data-i18n="glassTitle">Liquid Glass</span><small data-i18n="glassHint">معاينة: زجاج شفاف بتمويه وحواف مضيئة</small></span>
+      <div class="setting-actions"><button type="button" data-glass-toggle aria-pressed="true">يعمل</button></div>
+    </div>
+    <div class="setting-row glass-level-row">
+      <span><span data-i18n="glassLevel">نسبة Liquid Glass</span><small data-i18n="glassLevelHint">0 صلب تمامًا، وكل ما زادت النسبة صار الزجاج أوضح</small></span>
+      <div class="glass-level-control">
+        <input type="range" min="0" max="100" step="1" value="70" data-glass-level aria-label="نسبة Liquid Glass" data-i18n-aria="glassLevel">
+        <output data-glass-level-value aria-hidden="true">70%</output>
+      </div>
     </div>
     <div class="setting-row">
       <span data-i18n="settingsSound">التنبيه الصوتي</span>
@@ -174,7 +186,7 @@
       </nav>
       <div class="install-banner" data-install-block data-install-banner>
         <button type="button" class="install-dismiss" data-install-dismiss aria-label="إخفاء بانر التثبيت" data-i18n-aria="installDismiss">×</button>
-        <img class="install-banner-icon" src="data:image/png;base64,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" alt="" width="62" height="62">
+        <img class="install-banner-icon" src="icons/icon-192.png" alt="" width="62" height="62">
         <div class="install-banner-copy">
           <h2 data-i18n="installBannerTitle">ثبّت رَشفة على شاشتك</h2>
           <p data-i18n="installBannerText">خلّ رَشفة تطبيقًا على شاشة تلفونك: أيقونة ذهبية تفتحها بضغطة، بملء الشاشة، ووصفاتك وأكياسك على جهازك.</p>
@@ -312,6 +324,29 @@
           <button type="button" class="btn" data-page-link="home" data-i18n="goAuto">الحساب التلقائي</button>
         </div>
       </div>
+    </section>
+
+    <!-- ===== favorites page (from the side drawer): brews/recipes
+         starred by swipe or button, same cards and actions ===== -->
+    <section class="card favorites-card" id="favorites-card" aria-label="المفضلة" data-i18n-aria="favoritesTitle">
+      <div class="history-head">
+        <h2 class="card-title"><span class="title-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></span><span data-i18n="favoritesTitle">المفضلة</span></h2>
+        <span class="history-count" id="favorites-count"></span>
+      </div>
+      <p class="history-sub" data-i18n="favoritesSub">التحضيرات والوصفات اللي علّمتها كمفضلة، محفوظة على هذا الجهاز.</p>
+      <p class="swipe-hint"><span class="swipe-hint-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-i18n="swipeTipLabel">Tips</span></span><span data-i18n="swipeHint">اسحب البطاقة يمينًا بالكامل لإضافتها للمفضلة، ويسارًا بالكامل للحذف — أو استخدم الأيقونات أعلى البطاقة.</span></p>
+      <div id="favorites-list"></div>
+    </section>
+
+    <!-- ===== brew history: every finished brew, linked to its bag ===== -->
+    <section class="card history-card" id="brew-history-card" aria-label="سجل التحضيرات" data-i18n-aria="beanHistory">
+      <div class="history-head">
+        <h2 class="card-title"><span class="title-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><span data-i18n="beanHistory">سجل التحضيرات</span></h2>
+        <span class="history-count" id="history-count"></span>
+      </div>
+      <p class="history-sub" data-i18n="historySub">كل تحضيرة تخلصها تنحفظ هنا تلقائيًا مع كيس البن ووصفتها وتقييم الطعم. السجل محفوظ على هذا الجهاز والمتصفح فقط، فما يظهر في متصفح أو رابط ثاني.</p>
+      <p class="swipe-hint"><span class="swipe-hint-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-i18n="swipeTipLabel">Tips</span></span><span data-i18n="swipeHint">اسحب البطاقة يمينًا بالكامل لإضافتها للمفضلة، ويسارًا بالكامل للحذف — أو استخدم الأيقونات أعلى البطاقة.</span></p>
+      <div id="history-list"></div>
     </section>
    </div>
 
@@ -550,6 +585,108 @@
     </div>
   </section>
 
+  <!-- ===== edit a saved brew / recipe entry ===== -->
+  <dialog class="entry-dialog" id="entry-edit-dialog" aria-labelledby="entry-edit-title">
+    <form class="entry-form" id="entry-edit-form" novalidate>
+      <div class="entry-form-head">
+        <div>
+          <h2 id="entry-edit-title" data-i18n="entryEditTitle">تعديل التحضيرة</h2>
+          <p data-i18n="entryEditSub">عدّل بيانات التحضيرة ووصفتها، وبتنحفظ على هذا الجهاز.</p>
+        </div>
+        <button type="button" class="entry-close" id="entry-edit-close" aria-label="إغلاق" data-i18n-aria="close">×</button>
+      </div>
+      <div class="entry-form-grid">
+        <div class="mini-field wide">
+          <label for="entry-title" data-i18n="entryFieldTitle">عنوان التحضيرة / الوصفة</label>
+          <input class="mini-input" id="entry-title" type="text" autocomplete="off">
+        </div>
+        <div class="mini-field">
+          <label for="entry-date" data-i18n="entryFieldDate">تاريخ ووقت التحضير</label>
+          <input class="mini-input" id="entry-date" type="datetime-local">
+        </div>
+        <div class="mini-field">
+          <label for="entry-taste" data-i18n="beanTaste">تقييم الطعم</label>
+          <select class="mini-input" id="entry-taste">
+            <option value="" data-i18n="tasteNone">بدون تقييم</option>
+            <option value="sour" data-i18n="tasteSour">حامض</option>
+            <option value="balanced" data-i18n="tasteBalanced">متوازن</option>
+            <option value="bitter" data-i18n="tasteBitter">مر</option>
+          </select>
+        </div>
+        <div class="mini-field">
+          <label for="entry-total" data-i18n="entryFieldTotal">الوقت الإجمالي (دقيقة:ثانية)</label>
+          <input class="mini-input" id="entry-total" type="text" inputmode="numeric" placeholder="3:00" dir="ltr" style="text-align:center">
+        </div>
+        <div class="mini-field wide">
+          <label for="entry-note" data-i18n="entryFieldNote">ملاحظة</label>
+          <textarea class="mini-input" id="entry-note" data-i18n-placeholder="beanBrewNotePh" placeholder="ملاحظة عن هذه التحضيرة (اختياري)"></textarea>
+        </div>
+      </div>
+      <label class="entry-favorite-row">
+        <input id="entry-favorite" type="checkbox">
+        <span data-i18n="entryFieldFavorite">في قائمة المفضلة</span>
+      </label>
+      <div class="entry-recipe-box" id="entry-recipe-box">
+        <h3 data-i18n="entryRecipeTitle">بيانات الوصفة</h3>
+        <div class="entry-form-grid">
+          <div class="mini-field">
+            <label for="entry-grams" data-i18n-html="cGramsHtml">البُن <span>(جرام)</span></label>
+            <input class="mini-input" id="entry-grams" type="number" inputmode="decimal" min="1" max="200" step="0.5">
+          </div>
+          <div class="mini-field">
+            <label for="entry-temp" data-i18n-html="cTempHtml">حرارة الماء <span>(° مئوية)</span></label>
+            <input class="mini-input" id="entry-temp" type="number" inputmode="numeric" min="70" max="100" step="1">
+          </div>
+          <div class="mini-field">
+            <label for="entry-hot" data-i18n-html="cHotHtml">ماء ساخن للصب <span>(مل)</span></label>
+            <input class="mini-input" id="entry-hot" type="number" inputmode="numeric" min="0" max="3000" step="5">
+          </div>
+          <div class="mini-field">
+            <label for="entry-ice" data-i18n-html="cIceHtml">ثلج في الإبريق <span>(جرام)</span></label>
+            <input class="mini-input" id="entry-ice" type="number" inputmode="numeric" min="0" max="3000" step="5">
+          </div>
+          <div class="mini-field">
+            <label for="entry-grind" data-i18n="cGrind">درجة الطحنة</label>
+            <input class="mini-input" id="entry-grind" type="text" autocomplete="off">
+          </div>
+          <div class="mini-field">
+            <label for="entry-finish" data-i18n-html="cFinishHtml">وقت الانتهاء <span>(دقيقة:ثانية)</span></label>
+            <input class="mini-input" id="entry-finish" type="text" inputmode="numeric" placeholder="3:00" dir="ltr" style="text-align:center">
+          </div>
+        </div>
+        <div class="pours-head" aria-hidden="true">
+          <span data-i18n="poursHeadName">اسم الصبة</span><span data-i18n="poursHeadAmount">الكمية (مل)</span><span data-i18n="poursHeadTime">الوقت</span><span></span>
+        </div>
+        <div id="entry-pours"></div>
+        <button type="button" class="btn small ghost" id="entry-add-pour" data-i18n="addPour">+ إضافة صبة</button>
+      </div>
+      <p class="entry-form-error" id="entry-form-error" role="alert"></p>
+      <div class="entry-form-actions">
+        <button type="submit" class="btn primary" data-i18n="entrySave">احفظ التعديلات</button>
+        <button type="button" class="btn" id="entry-edit-cancel" data-i18n="cancel">إلغاء</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ===== delete confirmation (then a 5-second undo countdown) ===== -->
+  <dialog class="entry-dialog" id="entry-delete-dialog" aria-labelledby="entry-delete-title">
+    <div class="entry-form">
+      <div class="entry-form-head">
+        <div>
+          <h2 id="entry-delete-title" data-i18n="entryDeleteTitle">حذف التحضيرة؟</h2>
+        </div>
+        <button type="button" class="entry-close" id="entry-delete-close" aria-label="إغلاق" data-i18n-aria="close">×</button>
+      </div>
+      <p class="delete-confirm-text" id="entry-delete-text"></p>
+      <p class="delete-confirm-sub" data-i18n="entryDeleteSub">إذا أكّدت، بيبدأ عدّ تنازلي 5 ثوانٍ تقدر تتراجع فيه قبل الحذف النهائي.</p>
+      <p class="entry-form-error" aria-hidden="true"></p>
+      <div class="entry-form-actions">
+        <button type="button" class="btn danger-solid" id="entry-delete-yes" data-i18n="entryDeleteYes">نعم، احذف</button>
+        <button type="button" class="btn" id="entry-delete-cancel" data-i18n="cancel">إلغاء</button>
+      </div>
+    </div>
+  </dialog>
+
   <dialog class="bean-dialog" id="bean-dialog" aria-labelledby="bean-form-title">
     <form class="bean-form" id="bean-form" novalidate>
       <div class="bean-form-head">
@@ -683,6 +820,17 @@
         <div class="setting-row">
           <span data-i18n="settingsTheme">المظهر</span>
           <div class="setting-actions"><button type="button" data-theme-toggle aria-pressed="false">الوضع الليلي</button></div>
+        </div>
+        <div class="setting-row">
+          <span><span data-i18n="glassTitle">Liquid Glass</span><small data-i18n="glassHint">معاينة: زجاج شفاف بتمويه وحواف مضيئة</small></span>
+          <div class="setting-actions"><button type="button" data-glass-toggle aria-pressed="true">يعمل</button></div>
+        </div>
+        <div class="setting-row glass-level-row">
+          <span><span data-i18n="glassLevel">نسبة Liquid Glass</span><small data-i18n="glassLevelHint">0 صلب تمامًا، وكل ما زادت النسبة صار الزجاج أوضح</small></span>
+          <div class="glass-level-control">
+            <input type="range" min="0" max="100" step="1" value="70" data-glass-level aria-label="نسبة Liquid Glass" data-i18n-aria="glassLevel">
+            <output data-glass-level-value aria-hidden="true">70%</output>
+          </div>
         </div>
         <div class="setting-row">
           <span data-i18n="settingsSound">التنبيه الصوتي</span>
@@ -837,8 +985,7 @@
 
     <div class="brew-mode-rating" id="bm-rating-view" hidden>
       <h2 id="bm-rating-title" tabindex="-1" data-i18n="timerDone">خلصت! قهوتك جاهزة</h2>
-      <div class="brew-mode-rating-summary" id="bm-rating-summary"></div>
-      <div class="brew-mode-rating-total" id="bm-rating-total" hidden></div>
+      <div class="brew-mode-summary-card" id="bm-rating-summary" hidden></div>
       <div class="brew-mode-rating-ask" data-i18n="ratingAsk">كيف الطعم؟</div>
       <div class="brew-mode-tastes" role="group" aria-label="كيف الطعم؟" data-i18n-aria="ratingAsk">
         <button type="button" data-rating-taste="sour" aria-pressed="false" data-i18n="tasteSour">حامض</button>
@@ -924,6 +1071,8 @@
   </div>
 </div>
 
+<div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
 <nav class="mobile-nav" aria-label="التنقل الرئيسي" data-i18n-aria="mobileNavAria">
   <a href="#home" data-mobile-nav="home" data-page-link="home" aria-current="page">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-6h4v6"/></svg>
@@ -968,16 +1117,18 @@
     <div class="onboard-viewport" id="onboard-viewport">
       <div class="onboard-track" id="onboard-track">
 
-        <section class="onboard-slide" data-onboard-slide aria-label="رَشفة">
+        <section class="onboard-slide is-active" data-onboard-slide aria-label="رَشفة">
           <div class="onboard-art" aria-hidden="true">
             <svg viewBox="0 0 200 160" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-              <path class="art-soft" d="M82 34c0-6-5-7-5-13M104 36c0-6-5-7-5-13M126 34c0-6-5-7-5-13"/>
+              <path class="art-soft art-steam s1" d="M82 34c0-6-5-7-5-13"/>
+              <path class="art-soft art-steam s2" d="M104 36c0-6-5-7-5-13"/>
+              <path class="art-soft art-steam s3" d="M126 34c0-6-5-7-5-13"/>
               <path class="art-line" d="M52 48h96l-24 46H76z"/>
               <path class="art-soft" d="M66 48l16 34M100 48v36M134 48L118 82"/>
               <path class="art-line" d="M76 94h48"/>
-              <circle class="art-dot" cx="100" cy="104" r="3.2"/>
+              <circle class="art-dot art-drip" cx="100" cy="104" r="3.2"/>
               <path class="art-line" d="M68 112h64l5 32a8 8 0 0 1-8 9H71a8 8 0 0 1-8-9z"/>
-              <path class="art-fill" d="M67 130h66l2.4 14a8 8 0 0 1-8 9H72.6a8 8 0 0 1-8-9z"/>
+              <path class="art-fill art-coffee" d="M67 130h66l2.4 14a8 8 0 0 1-8 9H72.6a8 8 0 0 1-8-9z"/>
               <path class="art-soft" d="M137 118h6a10 10 0 0 1 0 20h-8"/>
             </svg>
           </div>
@@ -989,14 +1140,17 @@
         <section class="onboard-slide" data-onboard-slide aria-label="صوّر كيس البن" data-i18n-aria="onboard2Title">
           <div class="onboard-art" aria-hidden="true">
             <svg viewBox="0 0 200 160" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-              <path class="art-soft" d="M34 44V34a6 6 0 0 1 6-6h10M150 28h10a6 6 0 0 1 6 6v10M166 116v10a6 6 0 0 1-6 6h-10M50 132H40a6 6 0 0 1-6-6v-10"/>
+              <path class="art-soft art-scan" d="M34 44V34a6 6 0 0 1 6-6h10M150 28h10a6 6 0 0 1 6 6v10M166 116v10a6 6 0 0 1-6 6h-10M50 132H40a6 6 0 0 1-6-6v-10"/>
               <path class="art-line" d="M72 30h56l6 108H66z"/>
               <path class="art-line" d="M72 30l4 16h48l4-16M76 46h48"/>
               <rect class="art-soft" x="82" y="62" width="36" height="48" rx="6"/>
-              <ellipse class="art-line" cx="100" cy="82" rx="10" ry="13" transform="rotate(22 100 82)"/>
-              <path class="art-line" d="M94 72c7 6-3 10 3 18"/>
+              <g class="art-bean">
+                <ellipse class="art-line" cx="100" cy="82" rx="10" ry="13" transform="rotate(22 100 82)"/>
+                <path class="art-line" d="M94 72c7 6-3 10 3 18"/>
+              </g>
+              <path class="art-soft art-scanline" d="M85 67h30" opacity="0"/>
               <path class="art-soft" d="M90 102h20"/>
-              <path class="art-soft" d="M152 58l2.2 5.8L160 66l-5.8 2.2L152 74l-2.2-5.8L144 66l5.8-2.2z"/>
+              <path class="art-soft art-sparkle" d="M152 58l2.2 5.8L160 66l-5.8 2.2L152 74l-2.2-5.8L144 66l5.8-2.2z"/>
             </svg>
           </div>
           <h2 tabindex="-1" data-i18n="onboard2Title">صوّر كيس البن</h2>
@@ -1006,17 +1160,20 @@
         <section class="onboard-slide" data-onboard-slide aria-label="حضّر بثقة" data-i18n-aria="onboard3Title">
           <div class="onboard-art" aria-hidden="true">
             <svg viewBox="0 0 200 160" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-              <rect class="art-line" x="66" y="14" width="68" height="132" rx="16"/>
-              <path class="art-soft" d="M92 26h16"/>
-              <circle class="art-line" cx="100" cy="76" r="27"/>
-              <path class="art-soft" d="M100 76V60M100 76l12 7"/>
-              <circle class="art-dot" cx="100" cy="76" r="3.2"/>
-              <path class="art-soft" d="M100 42v6M134 76h-6M100 110v-6M66 76h6" transform="translate(0 0)"/>
-              <circle class="art-dot" cx="84" cy="128" r="3.4"/>
-              <circle class="art-dot" cx="100" cy="128" r="3.4" opacity=".55"/>
-              <circle class="art-dot" cx="116" cy="128" r="3.4" opacity=".3"/>
-              <path class="art-soft" d="M40 52c6 8 9 12 9 17a9 9 0 1 1-18 0c0-5 3-9 9-17z"/>
-              <path class="art-soft" d="M160 96c6 8 9 12 9 17a9 9 0 1 1-18 0c0-5 3-9 9-17z"/>
+              <g class="art-phone">
+                <rect class="art-line" x="66" y="14" width="68" height="132" rx="16"/>
+                <path class="art-soft" d="M92 26h16"/>
+                <circle class="art-line" cx="100" cy="76" r="27"/>
+                <path class="art-soft art-hand-hour" d="M100 76V60"/>
+                <path class="art-soft art-hand-minute" d="M100 76l12 7"/>
+                <circle class="art-dot" cx="100" cy="76" r="3.2"/>
+                <path class="art-soft" d="M100 42v6M134 76h-6M100 110v-6M66 76h6"/>
+                <circle class="art-dot art-progress-dot p1" cx="84" cy="128" r="3.4"/>
+                <circle class="art-dot art-progress-dot p2" cx="100" cy="128" r="3.4" opacity=".55"/>
+                <circle class="art-dot art-progress-dot p3" cx="116" cy="128" r="3.4" opacity=".3"/>
+              </g>
+              <path class="art-soft art-drop d1" d="M40 52c6 8 9 12 9 17a9 9 0 1 1-18 0c0-5 3-9 9-17z"/>
+              <path class="art-soft art-drop d2" d="M160 96c6 8 9 12 9 17a9 9 0 1 1-18 0c0-5 3-9 9-17z"/>
             </svg>
           </div>
           <h2 tabindex="-1" data-i18n="onboard3Title">حضّر بثقة</h2>
