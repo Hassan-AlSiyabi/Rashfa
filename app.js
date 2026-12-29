@@ -1,4 +1,6 @@
-  // Start in the device's mode; the toggle button overrides it for this visit.
+  // GitHub Pages copy: settings, bags, and history persist on this
+  // device (localStorage + IndexedDB). Start from the saved theme,
+  // language, and Liquid Glass level so nothing flashes on open.
   (function(){
     var saved = null;
     try { saved = JSON.parse(localStorage.getItem("rashfa-v1") || "null"); } catch(e){}
@@ -6,40 +8,66 @@
       : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
     document.documentElement.dataset.theme = dark ? "dark" : "light";
     document.documentElement.style.colorScheme = dark ? "dark" : "light";
-    // Liquid Glass preview: on unless the user turned it off (drawer/settings).
-    // The level (0-100, default 70 = the original preview strength) drives
-    // --glass-amt, which every glass fill/blur/edge scales from; 0 is solid.
     document.documentElement.dataset.glass = (saved && saved.glass === false) ? "off" : "on";
     var glassLevel = saved && isFinite(Number(saved.glassLevel))
       ? Math.max(0, Math.min(100, Number(saved.glassLevel))) : 70;
     document.documentElement.style.setProperty("--glass-amt", String(glassLevel / 100));
-    // Language: a manual choice (langMode "ar"/"en") wins; otherwise
-    // ("auto", or no recorded choice yet) follow the phone's language.
     var deviceLang = ((navigator.languages && navigator.languages[0]) || navigator.language || "")
       .toLowerCase().indexOf("ar") === 0 ? "ar" : "en";
     var startLang = saved && (saved.langMode === "ar" || saved.langMode === "en")
       ? saved.langMode : deviceLang;
     document.documentElement.lang = startLang;
     document.documentElement.dir = startLang === "ar" ? "rtl" : "ltr";
-    // First visit: show the onboarding before the app paints, so the
-    // home page never flashes underneath it. The main script clears
-    // this class as soon as it takes over the overlay.
-    if (!saved || saved.onboarded !== true){
-      document.documentElement.classList.add("onboard-pending");
-      // Watchdog: if the main script never runs (failed load), never
-      // leave the app hidden behind a dead overlay — reveal it so
-      // touch and scrolling keep working. The main script still
-      // opens the onboarding itself when it does run.
-      setTimeout(function(){
-        if (!document.documentElement.classList.contains("onboard-pending"))
-          return;
-        document.documentElement.classList.remove("onboard-pending");
-        var el = document.getElementById("onboarding");
-        if (el) el.hidden = true;
-        document.body.classList.remove("onboard-open");
-      }, 6000);
-    }
   })();
+
+
+  /* Splash controller, independent of the main script so skipping
+     works from the first paint. The app initializes underneath and
+     lands on the home page; the main script dismisses this
+     instantly only if a brew timer is running, so it never covers
+     a live pour cue. */
+  (function(){
+    var splash = document.getElementById("splash");
+    if (!splash) return;
+    var reduceMotion = !!(window.matchMedia
+      && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    var holdMs = reduceMotion ? 1050 : 4000;
+    var startedAt = Date.now();
+    var dismissed = false;
+    var autoTimer = 0, removeTimer = 0;
+    function finish(){
+      clearTimeout(autoTimer);
+      clearTimeout(removeTimer);
+      splash.hidden = true;
+      try { document.dispatchEvent(new CustomEvent("rashfa-splash-done")); } catch(e){}
+    }
+    function dismiss(immediate){
+      if (dismissed) return;
+      dismissed = true;
+      clearTimeout(autoTimer);
+      splash.setAttribute("aria-hidden", "true");
+      splash.tabIndex = -1;
+      if (immediate || reduceMotion){
+        splash.classList.add("is-gone");
+        finish();
+        return;
+      }
+      splash.classList.add("is-leaving");
+      removeTimer = setTimeout(finish, 580);
+    }
+    window.__rashfaDismissSplash = dismiss;
+    splash.addEventListener("click", function(){ dismiss(false); });
+    document.addEventListener("keydown", function(event){
+      if (!dismissed && event.key === "Escape") dismiss(false);
+    });
+    document.addEventListener("visibilitychange", function(){
+      if (!document.hidden && !dismissed
+          && Date.now() - startedAt >= holdMs) dismiss(true);
+    });
+    autoTimer = setTimeout(function(){ dismiss(false); }, holdMs);
+  })();
+
+
 (function(){
   "use strict";
 
@@ -110,7 +138,7 @@
       notesPh: "مثال: أحرّك بعد الترطيب، وأصب من ارتفاع قريب",
       copyAuto: "انسخ الوصفة التلقائية وعدّل عليها",
       fixSum: "وزّع الفرق على آخر صبة",
-      sessionNote: "وصفتك وإعداداتك محفوظة على هذا الجهاز، وتبقى حتى بعد إغلاق الصفحة.",
+      sessionNote: "وصفتك وإعداداتك تنحفظ على جهازك. وتقدر تنزّل نسخة احتياطية من الإعدادات علشان تنقلها أو ترجع لها.",
       resultAria: "نتيجة الحساب",
       ml: "مل",
       totalWater: "مجموع الماء",
@@ -275,12 +303,12 @@
       ratingBitterTip: "اقتراح للمرة الجاية: طحنة أخشن شوي أو ماء أبرد درجتين — جرّبه إن حبيت، ما نفرضه عليك.",
       ratingSaved: "انحفظت التحضيرة مع «{name}» في سجل التحضيرات.",
       ratingNoBean: "انحفظت التحضيرة في سجل التحضيرات (بدون كيس بن).",
-      ratingSaveError: "تعذّر حفظ التقييم على هذا الجهاز.",
+      ratingSaveError: "تعذّر حفظ التقييم على جهازك.",
       navBeans: "أكياس البن",
       beansTitle: "أكياس البن",
-      beansIntro: "صوّر كيس البن واحفظ اسمه وتفاصيله والوصفة التي ضبطت معه، عشان ترجع له بعد فترة وتعرف كيف حضّرته آخر مرة.",
-      beansPrivacyTitle: "خاص على جهازك:",
-      beansPrivacy: "الصور والتفاصيل وسجل التحضيرات محفوظة في متصفح هذا الجهاز فقط، ولا تُرفع إلى خادم ولا تتزامن بين الأجهزة. قراءة الصورة تتم داخل المتصفح؛ أول مرة تُحمّل أداة القراءة وملفات اللغة فقط، ولا تُرسل صورتك. إذا مسحت بيانات المتصفح ستنحذف.",
+      beansIntro: "صوّر كيس البن واحفظ اسمه وتفاصيله والوصفة التي ضبطت معه على جهازك، علشان ترجع له وتعرف كيف حضّرته آخر مرة.",
+      beansPrivacyTitle: "خاص بك:",
+      beansPrivacy: "الصور والتفاصيل وسجل التحضيرات تبقى على جهازك فقط، ولا تُرفع إلى خادم. وتقدر تنزّل نسخة احتياطية من الإعدادات علشان تنقلها لجهاز ثاني. قراءة الصورة تتم داخل المتصفح؛ أول مرة تُحمّل أداة القراءة وملفات اللغة فقط، ولا تُرسل صورتك.",
       beansSearchPh: "ابحث باسم البن أو المحمصة أو المنشأ",
       beanAdd: "+ أضف كيس بن",
       beansStepsAria: "خطوات التحضير",
@@ -334,7 +362,7 @@
       beansEmptyTitle: "ما عندك أكياس محفوظة بعد",
       beansEmptyText: "اضغط «أضف كيس» أو «كيس جديد» لتصوير أول كيس بن وحفظ اسمه وتفاصيله ووصفته.",
       beansNoResults: "لا توجد أكياس مطابقة لبحثك.",
-      beanFormIntro: "الصورة والتفاصيل تبقى على هذا الجهاز فقط.",
+      beanFormIntro: "الصورة والتفاصيل تنحفظ على جهازك فقط.",
       beanAddTitle: "أضف كيس بن",
       beanEditTitle: "عدّل كيس البن",
       close: "إغلاق",
@@ -358,10 +386,10 @@
       beanSave: "احفظ الكيس",
       beanNameRequired: "اكتب اسم البن أولًا.",
       beanPhotoError: "تعذّرت قراءة هذه الصورة. جرّب صورة أخرى بصيغة JPG أو PNG.",
-      beanSaved: "تم حفظ «{name}» على هذا الجهاز.",
+      beanSaved: "تم حفظ «{name}» على جهازك.",
       beanUpdated: "تم تحديث «{name}».",
-      beanDeleted: "تم حذف «{name}» من هذا الجهاز.",
-      beanStorageError: "تعذّر الحفظ على هذا الجهاز. قد تكون مساحة المتصفح ممتلئة؛ جرّب صورة أصغر أو احذف كيسًا قديمًا.",
+      beanDeleted: "تم حذف «{name}».",
+      beanSaveError: "تعذّر الحفظ على جهازك. جرّب صورة أصغر أو احذف كيسًا قديمًا.",
       beanRoastedOn: "التحميص: {date}",
       beanLastBrew: "آخر تحضير: {date}",
       beanNeverBrewed: "لم يُحضّر بعد",
@@ -374,13 +402,13 @@
       beanLogBrew: "سجّل تحضيرة",
       beanHistory: "سجل التحضيرات",
       beanHistoryEmpty: "لا توجد تحضيرات مسجلة بعد — أول تحضيرة تخلصها بتنحفظ هنا تلقائيًا.",
-      historySub: "كل تحضيرة تخلصها تنحفظ هنا تلقائيًا مع كيس البن ووصفتها وتقييم الطعم. السجل محفوظ على هذا الجهاز والمتصفح فقط، فما يظهر في متصفح أو رابط ثاني.",
-      historyEmpty: "لا توجد تحضيرات محفوظة بعد في هذا المتصفح. حضّر قهوتك وأول ما يخلص المؤقت بتنحفظ التحضيرة هنا تلقائيًا، حتى بدون كيس بن أو تقييم طعم.",
+      historySub: "كل تحضيرة تخلصها تنحفظ هنا تلقائيًا مع كيس البن ووصفتها وتقييم الطعم، وتبقى على جهازك.",
+      historyEmpty: "لا توجد تحضيرات بعد. حضّر قهوتك وأول ما يخلص المؤقت بتنحفظ التحضيرة هنا تلقائيًا، حتى بدون كيس بن أو تقييم طعم.",
       historyCount: "{n} تحضيرة",
       historyNoBean: "تحضيرة بدون كيس بن",
       historyOpenBean: "افتح كيس البن",
       favoritesTitle: "المفضلة",
-      favoritesSub: "التحضيرات والوصفات اللي علّمتها كمفضلة، محفوظة على هذا الجهاز.",
+      favoritesSub: "التحضيرات والوصفات اللي علّمتها كمفضلة، محفوظة على جهازك.",
       favoritesEmpty: "لا توجد عناصر في المفضلة بعد. اسحب أي بطاقة يمينًا بالكامل لإضافتها، أو اضغط أيقونة النجمة أعلى البطاقة.",
       favoritesCount: "{n} في المفضلة",
       favoritesDrawerAria: "المفضلة، {n} عنصر",
@@ -402,7 +430,7 @@
       entryAlreadyFavorite: "«{title}» موجودة في المفضلة أصلًا.",
       entryRemovedFavorite: "أُزيلت «{title}» من المفضلة.",
       entryEditTitle: "تعديل التحضيرة",
-      entryEditSub: "عدّل بيانات التحضيرة ووصفتها، وبتنحفظ على هذا الجهاز.",
+      entryEditSub: "عدّل بيانات التحضيرة ووصفتها، وبتنحفظ على جهازك.",
       entryFieldTitle: "عنوان التحضيرة / الوصفة",
       entryFieldDate: "تاريخ ووقت التحضير",
       entryFieldTotal: "الوقت الإجمالي (دقيقة:ثانية)",
@@ -431,7 +459,7 @@
       tasteNone: "بدون تقييم",
       beanEdit: "تعديل",
       beanDelete: "حذف",
-      beanDeleteConfirm: "تحذف «{name}» وصورته وسجل تحضيراته من هذا الجهاز؟",
+      beanDeleteConfirm: "تحذف «{name}» وصورته وسجل تحضيراته؟",
       beanDeleteYes: "نعم، احذف",
       beanTaste: "تقييم الطعم",
       tasteSour: "حامض",
@@ -449,9 +477,10 @@
       menuClose: "إغلاق القائمة",
       drawerAria: "القائمة والإعدادات",
       drawerSub: "رشفة. لحظة. مزاج",
+      splashSkip: "تخطي شاشة البداية",
       installDrawerTitle: "تطبيق رَشفة",
       installBannerTitle: "ثبّت رَشفة على شاشتك",
-      installBannerText: "خلّ رَشفة تطبيقًا على شاشة تلفونك: أيقونة ذهبية تفتحها بضغطة، بملء الشاشة، ووصفاتك وأكياسك على جهازك.",
+      installBannerText: "خلّ رَشفة تطبيقًا على شاشة تلفونك: أيقونة ذهبية تفتحها بضغطة، بملء الشاشة.",
       installSettingsTitle: "ثبّت رَشفة كتطبيق",
       installSettingsText: "ثبّت رَشفة على الشاشة الرئيسية لتلفونك لتفتح بملء الشاشة كتطبيق، بأيقونتها الذهبية. على آيفون من سفاري، وعلى أندرويد من كروم.",
       installBtn: "ثبّت رَشفة على شاشتك",
@@ -467,7 +496,7 @@
       installIos2: "اضغط زر <b>المشاركة</b> أسفل سفاري — المربع اللي يطلع منه سهم لفوق.",
       installIos3: "مرّر واختر <b>«إضافة إلى الشاشة الرئيسية»</b>.",
       installIos4: "قبل ما تضغط <b>«إضافة»</b> تأكد: أيقونة رَشفة الذهبية واسم «رَشفة» ظهران تلقائيًا، والرابط تحت الاسم يبدأ بـ <b>muse.ai/s/</b>. إذا شفت أيقونة <b>M</b> أو رابط <b>muse.ai/?__pwa=1</b> اضغط إلغاء — أنت تضيف Muse مو رَشفة — واحذف أيقونة M القديمة إن كنت أضفتها. بعدها اضغط «إضافة» — والمفروض تفتح رَشفة من أيقونتها مباشرة بملء الشاشة، بدون تسجيل دخول؛ إن ما صار كذا، صوّر لي شاشة الإضافة وأشيّكها معك.",
-      installIosNote: "ملاحظة: التطبيق المثبّت على آيفون له مساحة حفظه الخاصة على الجهاز، فأكياسك ووصفاتك المحفوظة في سفاري تبقى في سفاري، وتبدأ في التطبيق من جديد.",
+      installIosNote: "ملاحظة: بيانات سفاري والتطبيق المثبّت منفصلة، فاستخدم النسخة الاحتياطية من الإعدادات علشان تنقل أكياسك ووصفاتك بينهما.",
       installAndroid1: "افتح رابط رَشفة في متصفح <b>كروم (Chrome)</b>.",
       installAndroid2: "اضغط زر <b>«ثبّت رَشفة على شاشتك»</b> هنا، أو قائمة <b>⋮</b> أعلى المتصفح.",
       installAndroid3: "اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.",
@@ -478,7 +507,7 @@
       goBrew: "الوصفة والمؤقت",
       goAuto: "الحساب التلقائي",
       goSchedule: "جدول الصبات والمؤقت",
-      settingsIntro: "اللغة والمظهر والصوت والنسبة الافتراضية وبياناتك المحفوظة على هذا الجهاز.",
+      settingsIntro: "اللغة والمظهر والصوت والنسبة الافتراضية ونسختك الاحتياطية.",
       settingsGeneral: "عام",
       settingsBrew: "التحضير",
       settingsSound: "التنبيه الصوتي",
@@ -490,7 +519,7 @@
       onboardStep: "{n} من {total}",
       onboard1Text: "حاسبة V60 تحسب لك الماء والصبات والتوقيت بدقة.",
       onboard2Title: "صوّر كيس البن",
-      onboard2Text: "نقرأ معلومات الكيس تلقائيًا ونحفظ وصفتك مع كل بن، عشان ترجع لها متى ما بغيت.",
+      onboard2Text: "نقرأ معلومات الكيس تلقائيًا ونحفظ وصفتك مع كل بن على جهازك، علشان ترجع لها متى ما بغيت.",
       onboard3Title: "حضّر بثقة",
       onboard3Text: "مؤقت بملء الشاشة: الترطيب أولًا، ثم صبّات تلقائية التوقيت حتى الانتهاء بين 2:45 و3:00.",
       onboardReplay: "إعادة عرض التعريف",
@@ -501,12 +530,17 @@
       soundOffShort: "صامت",
       settingsRatio: "النسبة الافتراضية",
       settingsRatioHint: "للحساب التلقائي وخطوة الكوب",
-      settingsData: "بياناتك على الجهاز",
-      settingsDataText: "أكياس البن والصور والوصفات والإعدادات محفوظة في متصفح هذا الجهاز فقط. قراءة صورة الكيس تتم داخل المتصفح ولا تُرفع الصورة إلى خادم.",
-      clearData: "مسح البيانات المحفوظة",
-      clearDataConfirm: "سيتم حذف أكياس البن وصورها وسجل التحضيرات ووصفتك وإعداداتك من هذا الجهاز. لا يمكن التراجع.",
+      settingsData: "بياناتك ونسختك الاحتياطية",
+      settingsDataText: "أكياس البن والصور والوصفات والإعدادات تنحفظ على جهازك فقط، ولا تُرفع إلى خادم. نزّل نسخة احتياطية علشان تنقلها أو ترجع لها، والاستيراد يستبدل بيانات هذا الجهاز. قراءة صورة الكيس تتم داخل المتصفح ولا تُرفع الصورة.",
+      clearData: "مسح بيانات الجهاز",
+      clearDataConfirm: "سيتم حذف أكياس البن وصورها وسجل التحضيرات ووصفتك وإعداداتك من هذا الجهاز. نسختك الاحتياطية المنزّلة ما تتأثر. لا يمكن التراجع.",
       clearDataYes: "نعم، امسح كل شيء",
-      clearDataDone: "تم مسح البيانات المحفوظة على هذا الجهاز.",
+      clearDataDone: "تم مسح بيانات هذا الجهاز.",
+      backupExport: "نزّل نسخة احتياطية",
+      backupImport: "استورد نسخة احتياطية",
+      backupExported: "تم تنزيل النسخة الاحتياطية. احفظ الملف عندك علشان تستورده متى ما احتجته.",
+      backupImported: "تم استيراد النسخة: {bags} كيس بن و{brews} تحضيرة.",
+      backupImportError: "تعذّرت قراءة هذا الملف. اختر ملف نسخة احتياطية من رَشفة بصيغة JSON.",
       cupTitle: "كوبك",
       cupIntro: "ساخن أو بارد، الحجم، والطعم اللي تميل له.",
       cupStepCoffeeDone: "✓ البن",
@@ -620,7 +654,7 @@
       notesPh: "e.g. swirl after the bloom, pour from low height",
       copyAuto: "Copy the automatic recipe and tweak it",
       fixSum: "Put the difference on the last pour",
-      sessionNote: "Your recipe and settings are saved on this device and stay after you close the page.",
+      sessionNote: "Your recipe and settings are saved on this device. You can also download a backup from Settings to move or restore them.",
       resultAria: "Result",
       ml: "ml",
       totalWater: "Total water",
@@ -788,9 +822,9 @@
       ratingSaveError: "The rating could not be saved on this device.",
       navBeans: "Bean library",
       beansTitle: "Bean library",
-      beansIntro: "Photograph each coffee bag and save its name, details, and the recipe that worked with it, so you can come back later and brew it the same way.",
-      beansPrivacyTitle: "Private on your device:",
-      beansPrivacy: "Photos, details, and brew history are stored only in this device's browser. They are not uploaded to a server or synced between devices. Photo reading runs in the browser; the first time only the reading tool and language files download, never your photo. Clearing browser data will delete them.",
+      beansIntro: "Photograph each coffee bag and save its name, details, and the recipe that worked with it on this device, so you can brew it the same way again.",
+      beansPrivacyTitle: "Private to you:",
+      beansPrivacy: "Photos, details, and brew history stay on this device only and are not uploaded to a server. You can download a backup from Settings to move them to another device. Photo reading runs in the browser; the first time only the reading tool and language files download, never your photo.",
       beansSearchPh: "Search by bean, roastery, or origin",
       beanAdd: "+ Add a coffee bag",
       beansStepsAria: "Brewing steps",
@@ -844,7 +878,7 @@
       beansEmptyTitle: "No coffee bags saved yet",
       beansEmptyText: "Tap \u201cAdd a bag\u201d or \u201cNew bag\u201d to photograph your first coffee bag and save its name, details, and recipe.",
       beansNoResults: "No coffee bags match your search.",
-      beanFormIntro: "The photo and details stay on this device only.",
+      beanFormIntro: "The photo and details are saved on this device only.",
       beanAddTitle: "Add a coffee bag",
       beanEditTitle: "Edit coffee bag",
       close: "Close",
@@ -870,8 +904,8 @@
       beanPhotoError: "This photo could not be read. Try another JPG or PNG photo.",
       beanSaved: "“{name}” was saved on this device.",
       beanUpdated: "“{name}” was updated.",
-      beanDeleted: "“{name}” was deleted from this device.",
-      beanStorageError: "Could not save on this device. Browser storage may be full; try a smaller photo or delete an old bag.",
+      beanDeleted: "“{name}” was deleted.",
+      beanSaveError: "Could not save on this device. Try a smaller photo or delete an old bag.",
       beanRoastedOn: "Roasted: {date}",
       beanLastBrew: "Last brewed: {date}",
       beanNeverBrewed: "Not brewed yet",
@@ -884,8 +918,8 @@
       beanLogBrew: "Log a brew",
       beanHistory: "Brew history",
       beanHistoryEmpty: "No brews logged yet — your next finished brew will be saved here automatically.",
-      historySub: "Every brew you finish is saved here automatically with its coffee bag, recipe, and taste rating. The history lives only in this device and browser, so it does not appear in another browser or link.",
-      historyEmpty: "No brews are saved in this browser yet. Brew your coffee and the moment the timer finishes, the brew is saved here automatically — even without a coffee bag or a taste rating.",
+      historySub: "Every brew you finish is saved here automatically with its coffee bag, recipe, and taste rating, and stays on this device.",
+      historyEmpty: "No brews yet. Brew your coffee and the moment the timer finishes, the brew is saved here automatically — even without a coffee bag or a taste rating.",
       historyCount: "{n} brews",
       historyNoBean: "Brew without a coffee bag",
       historyOpenBean: "Open the coffee bag",
@@ -941,7 +975,7 @@
       tasteNone: "Not rated",
       beanEdit: "Edit",
       beanDelete: "Delete",
-      beanDeleteConfirm: "Delete “{name}”, its photo, and its brew history from this device?",
+      beanDeleteConfirm: "Delete “{name}”, its photo, and its brew history?",
       beanDeleteYes: "Yes, delete",
       beanTaste: "Taste rating",
       tasteSour: "Sour",
@@ -959,9 +993,10 @@
       menuClose: "Close menu",
       drawerAria: "Menu and settings",
       drawerSub: "Sip. Moment. Mood",
+      splashSkip: "Skip the opening screen",
       installDrawerTitle: "The Rashfa app",
       installBannerTitle: "Install Rashfa on your home screen",
-      installBannerText: "Keep Rashfa as an app on your phone: a golden icon you open with one tap, full-screen, with your recipes and bags on your device.",
+      installBannerText: "Keep Rashfa as an app on your phone: a golden icon you open with one tap, full-screen.",
       installSettingsTitle: "Install Rashfa as an app",
       installSettingsText: "Install Rashfa on your phone's home screen so it opens full-screen like an app, with its golden icon. On iPhone use Safari; on Android use Chrome.",
       installBtn: "Install Rashfa on your home screen",
@@ -977,7 +1012,7 @@
       installIos2: "Tap the <b>Share</b> button at the bottom of Safari — the square with an arrow pointing up.",
       installIos3: "Scroll and choose <b>“Add to Home Screen”</b>.",
       installIos4: "Before tapping <b>“Add”</b>, check: the golden Rashfa icon and the name “رَشفة” appeared automatically, and the address under the name starts with <b>muse.ai/s/</b>. If you see the <b>M</b> icon or <b>muse.ai/?__pwa=1</b>, cancel — you are adding Muse, not Rashfa — and delete the old M icon if you added it. Then tap “Add” — Rashfa should open from its icon directly, full-screen, with no sign-in; if it does not, screenshot the Add screen and we will check it together.",
-      installIosNote: "Note: on iPhone the installed app has its own storage on the device, so bags and recipes saved in Safari stay in Safari and you start fresh in the app.",
+      installIosNote: "Note: Safari and the installed app keep separate data, so use the backup in Settings to carry your bags and recipes between them.",
       installAndroid1: "Open the Rashfa link in <b>Chrome</b>.",
       installAndroid2: "Tap the <b>“Install Rashfa on your home screen”</b> button here, or the <b>⋮</b> menu at the top of the browser.",
       installAndroid3: "Choose <b>“Install app”</b> or <b>“Add to Home screen”</b>.",
@@ -988,7 +1023,7 @@
       goBrew: "Recipe & timer",
       goAuto: "Automatic calculator",
       goSchedule: "Pour schedule & timer",
-      settingsIntro: "Language, appearance, sound, default ratio, and your data saved on this device.",
+      settingsIntro: "Language, appearance, sound, default ratio, and your backup.",
       settingsGeneral: "General",
       settingsBrew: "Brewing",
       settingsSound: "Sound alerts",
@@ -1000,7 +1035,7 @@
       onboardStep: "{n} of {total}",
       onboard1Text: "A V60 calculator that works out your water, pours, and timing precisely.",
       onboard2Title: "Snap your bean bag",
-      onboard2Text: "We read the bag's details automatically and save your recipe with each coffee, so you can come back to it anytime.",
+      onboard2Text: "We read the bag's details automatically and save your recipe with each coffee on this device, so you can come back to it anytime.",
       onboard3Title: "Brew with confidence",
       onboard3Text: "A full-screen timer: bloom first, then automatically timed pours to a 2:45–3:00 finish.",
       onboardReplay: "Show the intro again",
@@ -1011,12 +1046,17 @@
       soundOffShort: "Off",
       settingsRatio: "Default ratio",
       settingsRatioHint: "For the automatic calculator and cup step",
-      settingsData: "Your data on this device",
-      settingsDataText: "Coffee bags, photos, recipes, and settings are stored only in this device's browser. Bag-photo reading happens in the browser; the photo is not uploaded to a server.",
-      clearData: "Clear saved data",
-      clearDataConfirm: "This deletes your coffee bags, photos, brew history, recipe, and settings from this device. This cannot be undone.",
+      settingsData: "Your data & backup",
+      settingsDataText: "Coffee bags, photos, recipes, and settings are saved on this device only and are not uploaded to a server. Download a backup to move or restore them; importing replaces this device's data. Bag-photo reading happens in the browser; the photo is not uploaded.",
+      clearData: "Clear device data",
+      clearDataConfirm: "This deletes your coffee bags, photos, brew history, recipe, and settings from this device. A backup file you downloaded is not affected. This cannot be undone.",
       clearDataYes: "Yes, clear everything",
-      clearDataDone: "Saved data on this device was cleared.",
+      clearDataDone: "This device’s data was cleared.",
+      backupExport: "Download backup",
+      backupImport: "Import backup",
+      backupExported: "Backup downloaded. Keep the file so you can import it whenever you need it.",
+      backupImported: "Backup imported: {bags} coffee bags and {brews} brews.",
+      backupImportError: "That file could not be read. Choose a Rashfa backup file in JSON format.",
       cupTitle: "Your cup",
       cupIntro: "Hot or iced pour-over, the amount and taste.",
       cupStepCoffeeDone: "✓ Coffee",
@@ -1116,13 +1156,68 @@
     else if (schemeQuery.addListener) schemeQuery.addListener(onSchemeChange);
   }
 
+  /* Persistent on-device store (GitHub Pages copy). Settings, recipe,
+     brew timer/history, and drafts live in localStorage under rashfa*
+     keys; coffee bags also live in IndexedDB (see bean library) so
+     photos are not limited by the localStorage quota. Only rashfa*
+     keys are ever enumerated, exported, or cleared: this origin is
+     shared with the owner's other Pages projects. If localStorage is
+     unavailable (private mode), fall back to memory for this visit. */
+  var memoryStore = (function(){
+    var fallback = {};
+    var ls = null;
+    try {
+      localStorage.setItem("__rashfa_probe__", "1");
+      localStorage.removeItem("__rashfa_probe__");
+      ls = localStorage;
+    } catch(e){ ls = null; }
+    function keys(){
+      if (!ls) return Object.keys(fallback);
+      var out = [];
+      for (var i = 0; i < ls.length; i++){
+        var k = ls.key(i);
+        if (k && k.indexOf("rashfa") === 0) out.push(k);
+      }
+      return out;
+    }
+    return {
+      getItem: function(k){
+        if (ls) { try { return ls.getItem(k); } catch(e){} }
+        return Object.prototype.hasOwnProperty.call(fallback, k) ? fallback[k] : null;
+      },
+      setItem: function(k, v){
+        v = String(v);
+        if (ls) { ls.setItem(k, v); return; }
+        fallback[k] = v;
+      },
+      removeItem: function(k){
+        if (ls) { try { ls.removeItem(k); } catch(e){} }
+        delete fallback[k];
+      },
+      key: function(i){ return keys()[i] || null; },
+      get length(){ return keys().length; },
+      dump: function(){
+        var out = {}, self = this;
+        keys().forEach(function(k){ out[k] = self.getItem(k); });
+        return out;
+      },
+      load: function(obj){
+        var self = this;
+        keys().forEach(function(k){ self.removeItem(k); });
+        Object.keys(obj || {}).forEach(function(k){
+          if (k.indexOf("rashfa") === 0) self.setItem(k, String(obj[k]));
+        });
+      }
+    };
+  })();
+
   var savedState = null;
-  try { savedState = JSON.parse(localStorage.getItem("rashfa-v1") || "null"); } catch(e){}
+  try { savedState = JSON.parse(memoryStore.getItem("rashfa-v1") || "null"); } catch(e){}
   if (!savedState || typeof savedState !== "object" || Array.isArray(savedState)) savedState = null;
   if (savedState && (savedState.langMode === "ar" || savedState.langMode === "en" || savedState.langMode === "auto"))
     langMode = savedState.langMode;
-  // The three-screen intro shows on the first visit only; finishing
-  // or skipping it saves this flag on the device.
+  // Intro flag: persisted on this device; the intro opens once on a
+  // first visit (after the splash) and is replayable from Settings.
   var onboarded = !!(savedState && savedState.onboarded === true);
 
   // Saved data can come from an older version or be partly damaged.
@@ -1187,9 +1282,8 @@
     if (typeof savedState.activeBeanId === "string") state.activeBeanId = savedState.activeBeanId;
   }
   /* Where the user left the app: current page, chosen bag, search text,
-     scroll spot, half-typed inputs, open dialogs. Saved with the rest of
-     the state so a refresh (or reopening) lands exactly where they were,
-     even where the URL hash does not survive the refresh. */
+     scroll spot, half-typed inputs, open dialogs. Kept with the rest of
+     the saved state on this device and in the backup file. */
   var uiState = savedState && savedState.ui && typeof savedState.ui === "object"
     && !Array.isArray(savedState.ui) ? savedState.ui : {};
   if (!uiState.scroll || typeof uiState.scroll !== "object") uiState.scroll = {};
@@ -1247,7 +1341,7 @@
       // device-derived theme would stop the page following the device
       // after the first visit.
       if (themeChosen) data.theme = document.documentElement.dataset.theme;
-      localStorage.setItem("rashfa-v1", JSON.stringify(data));
+      memoryStore.setItem("rashfa-v1", JSON.stringify(data));
     } catch(e){}
   }
   var recipe = null; // computed steps etc.
@@ -1823,23 +1917,22 @@
   var brewModeOpen = false;
   var audioCtx = null;
 
-  /* ---------- brew persistence ----------
-     A brew in progress survives closing, refreshing, or backgrounding
-     the page: the wall-clock start stamp (Date.now() - startAt) and
-     the recipe state are kept on this device, so on return the timer
-     is exactly where real time left it — including finished. */
+  /* ---------- brew session state ----------
+     A brew in progress is kept in session memory (wall-clock start
+     stamp + recipe state), so backgrounding the page does not lose
+     the timer's place. */
   var BREW_STORE_KEY = "rashfa-brew-v1";
   var pendingRestore = null;
   var restoredBrew = false;
   var lastBrewSaveSecond = -1;
   var pendingAgainBeanId = null;
   function clearSavedBrew(){
-    try { localStorage.removeItem(BREW_STORE_KEY); } catch(e){}
+    try { memoryStore.removeItem(BREW_STORE_KEY); } catch(e){}
   }
   function saveBrewState(){
     if (!recipe || (!timer.started && !timer.done)) return;
     try {
-      localStorage.setItem(BREW_STORE_KEY, JSON.stringify({
+      memoryStore.setItem(BREW_STORE_KEY, JSON.stringify({
         v: 1, savedAt: Date.now(),
         running: timer.running, started: timer.started, done: timer.done,
         startAt: timer.startAt,
@@ -1864,7 +1957,7 @@
   }
   function prepareRestoredBrew(){
     var data = null;
-    try { data = JSON.parse(localStorage.getItem(BREW_STORE_KEY) || "null"); }
+    try { data = JSON.parse(memoryStore.getItem(BREW_STORE_KEY) || "null"); }
     catch(e){}
     if (!data || data.v !== 1 || (!data.started && !data.done) ||
         !data.state || typeof data.state !== "object" ||
@@ -1943,9 +2036,10 @@
       requestWakeLock();
       timer.raf = setTimeout(tick, 200);
     }
-    /* Reopen the big brew screen only if it was open at refresh;
-       a minimized brew stays minimized. */
-    if (onboarded && data.brewModeOpen !== false) openBrewMode(startBtn);
+    /* A fresh open lands on the home page, so the big brew screen
+       does not reopen by itself: a running or paused brew stays in
+       the brew bar there (clock, next pour, pause, expand), ticking
+       on uninterrupted, and tapping it returns here full-screen. */
   }
   /* Visual pour/finish cue: shows even when sound is off. */
   function flashBrew(kind){
@@ -3128,8 +3222,11 @@
   function openPrep(opener, options){
     prepOpener = opener || document.activeElement;
     paintPrep();
-    var checked = options && options.restore && uiState.prep
-      ? (uiState.prep.checked || []) : [];
+    /* Ticks survive a refresh: the checklist no longer reopens by
+       itself (a fresh open lands home), so seed from the saved
+       ticks whenever it opens again. Closing it clears them. */
+    var checked = uiState.prep && Array.isArray(uiState.prep.checked)
+      ? uiState.prep.checked : [];
     prepEl.querySelectorAll(".prep-item").forEach(function(item, i){
       item.setAttribute("aria-pressed",
         checked.indexOf(i) >= 0 ? "true" : "false");
@@ -3323,19 +3420,19 @@
   });
 
   /* ---------- bean library ----------
-     Photos, details, linked recipes, and brew history live only in
-     this browser (IndexedDB, with localStorage as a fallback). They
-     are never uploaded or synced. */
+     Photos, details, linked recipes, and brew history live only on
+     this device (IndexedDB, with a localStorage copy as fallback) and
+     in the user's backup file. They are never uploaded or synced. */
   var beans = [];
   var beansLoaded = false;
   var editingBeanId = null;
   var selectedBeanId = uiState.selectedBeanId || state.activeBeanId || null;
   var beanDetailOpen = !!uiState.beanDetailOpen;
-  /* «صوّر كيس البن» stays hidden until «كيس جديد» / «أضف كيس» is pressed;
-     a refresh while it is open lands back on it, like the rest of the UI. */
+  /* «صوّر كيس البن» stays hidden until «كيس جديد» / «أضف كيس» is pressed. */
   var beanCaptureOpen = !!uiState.beanCaptureOpen;
   var beanPhotoData = "";
   var beanDbPromise = null;
+  var beansImportReplace = false;
 
   function beanId(){
     return Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 9);
@@ -3423,16 +3520,16 @@
     });
     return beanDbPromise;
   }
-  function readBeansFromLocal(){
+  function readBeansFromMemory(){
     try {
-      var parsed = JSON.parse(localStorage.getItem("rashfa-beans-v1") || "[]");
+      var parsed = JSON.parse(memoryStore.getItem("rashfa-beans-v1") || "[]");
       return Array.isArray(parsed) ? parsed.map(sanitizeBean).filter(Boolean) : [];
     } catch(e){ return []; }
   }
   /* Bags may exist in more than one store on this device: IndexedDB,
-     the older localStorage copy, or a key from an older version.
-     Merge them all (union of brew history per bag) instead of letting
-     one store shadow the others, and never delete the old copy. */
+     the localStorage copy, or a key from an older version. Merge them
+     all (union of brew history per bag) instead of letting one store
+     shadow the others, and never delete the old copy. */
   function mergeBeanLists(primary, secondary){
     var byId = {}, order = [];
     function add(bean){
@@ -3469,6 +3566,21 @@
     return order.map(function(id){ return byId[id]; });
   }
   function loadBeans(){
+    var replace = beansImportReplace;
+    beansImportReplace = false;
+    var local = mergeBeanLists(readBeansFromMemory(), legacyStoredData().beans);
+    if (replace){
+      /* Importing a backup replaces the bags on this device: do not
+         merge the old IndexedDB rows back in; persistBeans below
+         overwrites them with the imported list. */
+      beans = local;
+      return persistBeans().catch(function(){}).then(function(){
+        beansLoaded = true;
+        renderBeans();
+        syncBrewHistory();
+        return beans;
+      });
+    }
     return openBeanDb().then(function(db){
       return new Promise(function(resolve, reject){
         var tx = db.transaction("beans", "readonly");
@@ -3477,19 +3589,26 @@
         request.onerror = function(){ reject(request.error); };
       });
     }).then(function(rows){
-      beans = mergeBeanLists(
-        rows.map(sanitizeBean).filter(Boolean),
-        mergeBeanLists(readBeansFromLocal(), legacyStoredData().beans));
+      beans = mergeBeanLists(rows.map(sanitizeBean).filter(Boolean), local);
       return persistBeans().catch(function(){});
     }).catch(function(){
-      beans = mergeBeanLists(readBeansFromLocal(), legacyStoredData().beans);
+      beans = local;
     }).then(function(){
       beansLoaded = true;
       renderBeans();
       syncBrewHistory();
+      return beans;
     });
   }
   function persistBeans(){
+    /* Synchronous localStorage copy first (best effort: photos may
+       exceed its quota), then IndexedDB as the roomy primary store.
+       Succeeds if either store accepted the bags. */
+    var localOk = false;
+    try {
+      memoryStore.setItem("rashfa-beans-v1", JSON.stringify(beans));
+      localOk = true;
+    } catch(e){}
     return openBeanDb().then(function(db){
       return new Promise(function(resolve, reject){
         var tx = db.transaction("beans", "readwrite");
@@ -3500,22 +3619,15 @@
         tx.onerror = function(){ reject(tx.error); };
         tx.onabort = function(){ reject(tx.error); };
       });
-    }).then(function(){
-      /* Keep a second copy in localStorage so the bags and their brew
-         history survive even if IndexedDB is cleared on its own.
-         Best effort: photos may exceed the localStorage quota. */
-      try { localStorage.setItem("rashfa-beans-v1", JSON.stringify(beans)); }
-      catch(e){}
-    }).catch(function(){
-      localStorage.setItem("rashfa-beans-v1", JSON.stringify(beans));
+    }).catch(function(err){
+      if (!localOk) throw err;
     });
   }
   /* ---------- brew history ----------
      Every finished brew is recorded here (rashfa-brews-v1), linked to
      its coffee bag when one was chosen, and shown on the My Recipes
-     page. Entries that only exist inside a bag, in an older storage
-     key, or in a finished-but-unrated brew are recovered into this
-     list on load; nothing old is deleted. */
+     page. Entries that only exist inside a bag, under an older key,
+     or in a finished-but-unrated brew are recovered into this list. */
   var BREWS_KEY = "rashfa-brews-v1";
   var brewHistory = [];
   var lastHistorySaveOk = true;
@@ -3541,7 +3653,7 @@
   }
   function loadBrewHistory(){
     try {
-      var parsed = JSON.parse(localStorage.getItem(BREWS_KEY) || "[]");
+      var parsed = JSON.parse(memoryStore.getItem(BREWS_KEY) || "[]");
       brewHistory = Array.isArray(parsed)
         ? parsed.map(sanitizeBrewEntry).filter(Boolean) : [];
     } catch(e){ brewHistory = []; }
@@ -3549,16 +3661,13 @@
   }
   function persistBrewHistory(){
     try {
-      localStorage.setItem(BREWS_KEY, JSON.stringify(brewHistory));
+      memoryStore.setItem(BREWS_KEY, JSON.stringify(brewHistory));
       lastHistorySaveOk = true;
     } catch(e){ lastHistorySaveOk = false; }
     return lastHistorySaveOk;
   }
-  /* Older versions / other stores on this same origin may hold bags or
-     brews under different rashfa* keys. Read them all, delete none.
-     (Data saved on a different origin — e.g. the installed GitHub
-     Pages app vs this preview — is a separate store the browser will
-     not let this page read.) */
+  /* Older versions on this same origin may hold bags or brews under
+     different rashfa* keys. Read them all, delete none. */
   function legacyStoredData(){
     var beansFound = [], brewsFound = [];
     var known = { "rashfa-v1":1, "rashfa-beans-v1":1, "rashfa-brew-v1":1,
@@ -3586,12 +3695,12 @@
       });
     }
     try {
-      for (var i = 0; i < localStorage.length; i++){
-        var key = localStorage.key(i);
+      for (var i = 0; i < memoryStore.length; i++){
+        var key = memoryStore.key(i);
         if (!key || known[key]
             || key.toLowerCase().indexOf("rashfa") < 0) continue;
         var parsed = null;
-        try { parsed = JSON.parse(localStorage.getItem(key) || "null"); }
+        try { parsed = JSON.parse(memoryStore.getItem(key) || "null"); }
         catch(e){ continue; }
         collect(parsed, 0);
       }
@@ -3672,7 +3781,7 @@
        (older versions only kept it here for 12 hours). */
     var fromTimer = [];
     try {
-      var saved = JSON.parse(localStorage.getItem("rashfa-brew-v1") || "null");
+      var saved = JSON.parse(memoryStore.getItem("rashfa-brew-v1") || "null");
       if (saved && saved.done && (saved.taste || saved.savedBrewId)){
         var recovered = sanitizeBrewEntry({
           id: saved.savedBrewId || saved.sessionId
@@ -3947,7 +4056,7 @@
      the keyboard/AT path (the swipe panels are aria-hidden
      feedback only). Delete asks for confirmation first, then
      runs a 5-second countdown toast with Undo; the entry is only
-     removed from storage when it expires. */
+     removed when it expires. */
   var pendingDeletes = {}; // entry id -> { entry, title, beanId, endsAt, timer, el }
   var editingEntryId = null;
   var deletingEntryId = null;
@@ -4192,7 +4301,7 @@
     }
     tick();
     pending.timer = setInterval(tick, 100);
-    /* Hide it everywhere right away; storage is untouched until the
+    /* Hide it everywhere right away; the record is untouched until the
        countdown expires, so Undo (or a refresh) brings it back. */
     renderHistory();
     renderBeans();
@@ -4881,19 +4990,18 @@
       setBeansStatus(message || "", false);
     }).catch(function(){
       renderBeans();
-      setBeansStatus(t("beanStorageError"), true);
-      throw new Error("bean storage failed");
+      setBeansStatus(t("beanSaveError"), true);
+      throw new Error("bean save failed");
     });
   }
   function setBeanPhotoPreview(){
-    /* Keep the chosen photo with the form draft so a refresh mid-form
-       does not lose it. Separate key: a big photo must never block
-       saving the rest of the state. */
+    /* Keep the chosen photo with the form draft in session memory.
+       Separate key: a big photo must never block the rest of the state. */
     if (uiState.beanForm && uiState.beanForm.open){
       try {
         if (beanPhotoData)
-          localStorage.setItem("rashfa-draft-photo", beanPhotoData);
-        else localStorage.removeItem("rashfa-draft-photo");
+          memoryStore.setItem("rashfa-draft-photo", beanPhotoData);
+        else memoryStore.removeItem("rashfa-draft-photo");
       } catch(e){}
     }
     var preview = $("bean-photo-preview");
@@ -4909,10 +5017,18 @@
   function openBeanForm(bean, preset, options){
     preset = preset || {};
     editingBeanId = bean ? bean.id : null;
+    /* A form left open across a refresh is not reopened by itself
+       (a fresh open lands home); its half-typed draft waits and is
+       resumed here when the same form is opened again. A fresh
+       photo scan starts a new bag instead of resuming the draft. */
+    var savedForm = uiState.beanForm;
+    var resumeDraft = !!(savedForm && savedForm.open
+      && (savedForm.editingId || null) === editingBeanId
+      && !preset.photo);
     uiState.beanForm = { open:true, editingId:editingBeanId };
-    if (!options || !options.restore){
+    if (!resumeDraft){
       BEAN_FORM_FIELDS.forEach(function(id){ delete uiState.drafts[id]; });
-      try { localStorage.removeItem("rashfa-draft-photo"); } catch(e){}
+      try { memoryStore.removeItem("rashfa-draft-photo"); } catch(e){}
     }
     beanPhotoData = bean ? bean.photo : (preset.photo || "");
     $("bean-form-title").textContent = bean ? t("beanEditTitle") : t("beanAddTitle");
@@ -4930,6 +5046,19 @@
     $("bean-form-error").textContent = "";
     $("bean-current-recipe").textContent =
       t("beanCurrentRecipe", { summary: beanRecipeSummary(currentRecipeSnapshot()) });
+    if (resumeDraft){
+      var drafts = uiState.drafts || {};
+      BEAN_FORM_FIELDS.forEach(function(id){
+        if (drafts[id] == null) return;
+        if (id === "bean-link-recipe")
+          $("bean-link-recipe").checked = drafts[id] === "1";
+        else $(id).value = drafts[id];
+      });
+      try {
+        var draftPhoto = memoryStore.getItem("rashfa-draft-photo");
+        if (draftPhoto) beanPhotoData = draftPhoto;
+      } catch(e){}
+    }
     setBeanPhotoPreview();
     var dialog = $("bean-dialog");
     if (typeof dialog.showModal === "function") dialog.showModal();
@@ -4940,7 +5069,7 @@
   function closeBeanForm(){
     uiState.beanForm = { open:false, editingId:null };
     BEAN_FORM_FIELDS.forEach(function(id){ delete uiState.drafts[id]; });
-    try { localStorage.removeItem("rashfa-draft-photo"); } catch(e){}
+    try { memoryStore.removeItem("rashfa-draft-photo"); } catch(e){}
     saveState();
     var dialog = $("bean-dialog");
     if (dialog.open && typeof dialog.close === "function") dialog.close();
@@ -5199,7 +5328,7 @@
         else showPage("beans");
       })
       .catch(function(){
-        $("bean-form-error").textContent = t("beanStorageError");
+        $("bean-form-error").textContent = t("beanSaveError");
       });
   });
   $("beans-detail").addEventListener("click", function(event){
@@ -5277,7 +5406,9 @@
 
   /* ---------- separate pages + hamburger drawer + settings ---------- */
   var PAGES = ["home","beans","cup","brew","recipes","favorites","about","settings"];
-  var currentPage = PAGES.indexOf(uiState.page) >= 0 ? uiState.page : "home";
+  /* Every fresh open or refresh starts on the home page, wherever
+     the last session left off. */
+  var currentPage = "home";
   var lastDrawerFocus = null;
   function pageTitleKey(page){
     return { home:"navCalc", beans:"navBeans", cup:"navCup", brew:"navBrew",
@@ -5337,8 +5468,8 @@
       }
     }
     closeDrawer(true);
-    /* Remember the page itself, not just in the URL hash: in the
-       preview/installed app the hash may not survive a refresh. */
+    /* The page is still remembered with the session state, but a
+       fresh open always lands home regardless of it. */
     uiState.page = page;
     saveState();
   }
@@ -5432,7 +5563,7 @@
       beanCaptureOpen = false;
       paintBeanCapture();
       langMode = "auto";
-      onboarded = false; // cleared device = first visit again next time
+      onboarded = false;
       state.grams = 20; state.mode = "hot"; state.ratio = 15; state.sound = true;
       state.customEnabled = false; state.custom = null;
       state.cup = sanitizeCup(null); state.activeBeanId = null;
@@ -5444,11 +5575,11 @@
       });
       try {
         var keys = [];
-        for (var i = 0; i < localStorage.length; i++)
-          keys.push(localStorage.key(i));
+        for (var i = 0; i < memoryStore.length; i++)
+          keys.push(memoryStore.key(i));
         keys.forEach(function(key){
           if (key && key.toLowerCase().indexOf("rashfa") >= 0)
-            localStorage.removeItem(key);
+            memoryStore.removeItem(key);
         });
       } catch(e){}
       if (deviceLang() !== lang) applyLanguage(deviceLang());
@@ -5457,7 +5588,7 @@
         renderHistory();
         render();
         paintCup();
-        try { localStorage.removeItem("rashfa-v1"); } catch(e){}
+        try { memoryStore.removeItem("rashfa-v1"); } catch(e){}
         document.querySelectorAll("[data-clear-confirm]").forEach(function(box){ box.hidden = true; });
         document.querySelectorAll("[data-clear-status]").forEach(function(el){
           el.textContent = t("clearDataDone");
@@ -5465,6 +5596,148 @@
         showPage("settings");
         if (typeof paintInstall === "function") paintInstall();
       });
+    });
+  });
+
+  /* ---------- backup file (export / import) ----------
+     Data persists on this device; the backup file is the extra copy
+     for moving between Safari, the installed app, or a new phone:
+     one JSON file with bags (photos included), brew history, recipe,
+     and settings. Importing replaces the data on this device. */
+  function setBackupStatus(key, vars, isError){
+    document.querySelectorAll("[data-backup-status]").forEach(function(el){
+      el.textContent = key ? t(key, vars) : "";
+      el.classList.toggle("error", !!isError);
+    });
+  }
+  function exportBackup(){
+    saveState();
+    persistBrewHistory();
+    persistBeans().catch(function(){});
+    var data = memoryStore.dump();
+    /* Bags may live only in IndexedDB if the localStorage copy hit
+       its quota; always export the live lists. */
+    data["rashfa-beans-v1"] = JSON.stringify(beans);
+    data["rashfa-brews-v1"] = JSON.stringify(brewHistory);
+    delete data["rashfa-brew-v1"]; /* a running timer is not backup data */
+    delete data["rashfa-install-dismissed"];
+    var payload = {
+      app: "rashfa", version: 1,
+      exportedAt: new Date().toISOString(),
+      data: data
+    };
+    var blob = new Blob([JSON.stringify(payload, null, 2)],
+      { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    var day = new Date().toISOString().slice(0, 10);
+    a.href = url;
+    a.download = "rashfa-backup-" + day + ".json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    setBackupStatus("backupExported", null, false);
+  }
+  function applyImportedState(raw){
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return;
+    if (raw.langMode === "ar" || raw.langMode === "en" || raw.langMode === "auto")
+      langMode = raw.langMode;
+    onboarded = raw.onboarded === true;
+    if (raw.grams != null && isFinite(Number(raw.grams)))
+      state.grams = Math.max(5, Math.min(100, Math.round(Number(raw.grams) * 10) / 10));
+    if (raw.mode === "hot" || raw.mode === "iced") state.mode = raw.mode;
+    if ([14,15,16].indexOf(Number(raw.ratio)) >= 0) state.ratio = Number(raw.ratio);
+    if (typeof raw.sound === "boolean") state.sound = raw.sound;
+    if (typeof raw.glass === "boolean") state.glass = raw.glass;
+    if (isFinite(Number(raw.glassLevel)))
+      state.glassLevel = Math.max(0, Math.min(100, Math.round(Number(raw.glassLevel))));
+    state.custom = sanitizeCustom(raw.custom);
+    state.customEnabled = !!state.custom && !!raw.customEnabled;
+    state.cup = sanitizeCup(raw.cup);
+    state.activeBeanId = typeof raw.activeBeanId === "string" ? raw.activeBeanId : null;
+    if (raw.ui && typeof raw.ui === "object" && !Array.isArray(raw.ui)){
+      uiState = raw.ui;
+      if (!uiState.scroll || typeof uiState.scroll !== "object") uiState.scroll = {};
+      if (!uiState.drafts || typeof uiState.drafts !== "object") uiState.drafts = {};
+    }
+    if (raw.theme === "dark" || raw.theme === "light"){
+      themeChosen = true;
+      applyTheme(raw.theme);
+    }
+    gramsInput.value = state.grams;
+    gramsRange.value = Math.max(10, Math.min(50, state.grams));
+    if (state.custom) fillCustomForm();
+    document.querySelectorAll("#source-segmented button").forEach(function(b){
+      b.setAttribute("aria-pressed", (b.dataset.source === "custom") === state.customEnabled ? "true" : "false");
+    });
+    $("custom-fields").hidden = !state.customEnabled;
+    $("auto-fields").hidden = state.customEnabled;
+  }
+  function importBackup(file){
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onerror = function(){ setBackupStatus("backupImportError", null, true); };
+    reader.onload = function(){
+      var parsed = null;
+      try { parsed = JSON.parse(String(reader.result || "")); } catch(e){}
+      var data = parsed && typeof parsed === "object" && !Array.isArray(parsed)
+        ? (parsed.data && typeof parsed.data === "object" && !Array.isArray(parsed.data)
+            ? parsed.data : parsed)
+        : null;
+      var clean = {};
+      if (data){
+        Object.keys(data).forEach(function(k){
+          if (k.toLowerCase().indexOf("rashfa") !== 0) return;
+          if (typeof data[k] === "string") clean[k] = data[k];
+          else if (data[k] && typeof data[k] === "object")
+            clean[k] = JSON.stringify(data[k]);
+        });
+      }
+      if (!Object.keys(clean).length){
+        setBackupStatus("backupImportError", null, true);
+        return;
+      }
+      memoryStore.load(clean);
+      beansImportReplace = true;
+      editingBeanId = null;
+      beanPhotoData = "";
+      var importedState = null;
+      try { importedState = JSON.parse(memoryStore.getItem("rashfa-v1") || "null"); }
+      catch(e){}
+      applyImportedState(importedState);
+      loadBrewHistory();
+      loadBeans().then(function(){
+        selectedBeanId = state.activeBeanId && findBean(state.activeBeanId)
+          ? state.activeBeanId : null;
+        beanDetailOpen = false;
+        renderBeans();
+        renderHistory();
+        paintCup();
+        updateBrewContext();
+        applyLanguage(resolvedLang());
+        saveState();
+        setBackupStatus("backupImported",
+          { bags: beans.length, brews: brewHistory.length }, false);
+      });
+    };
+    reader.readAsText(file);
+  }
+  document.querySelectorAll("[data-backup-export]").forEach(function(btn){
+    btn.addEventListener("click", exportBackup);
+  });
+  document.querySelectorAll("[data-backup-import]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var box = btn.closest("section");
+      var input = box ? box.querySelector("[data-backup-file]") : null;
+      if (input) input.click();
+    });
+  });
+  document.querySelectorAll("[data-backup-file]").forEach(function(input){
+    input.addEventListener("change", function(){
+      var file = input.files && input.files[0];
+      input.value = "";
+      importBackup(file);
     });
   });
 
@@ -6691,7 +6964,7 @@
       || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   }
   function installBannerDismissed(){
-    try { return localStorage.getItem("rashfa-install-dismissed") === "1"; }
+    try { return memoryStore.getItem("rashfa-install-dismissed") === "1"; }
     catch(e){ return false; }
   }
   function paintInstall(){
@@ -6779,21 +7052,17 @@
   });
   document.querySelectorAll("[data-install-dismiss]").forEach(function(btn){
     btn.addEventListener("click", function(){
-      try { localStorage.setItem("rashfa-install-dismissed", "1"); } catch(e){}
+      try { memoryStore.setItem("rashfa-install-dismissed", "1"); } catch(e){}
       paintInstall();
     });
   });
-  // Ask for the widest service-worker scope the host allows (the page's
-  // own folder). If the host only allows assets/, registration of the
-  // wide scope is refused and we fall back quietly; the installed app
-  // then loads from the network like the site, with no offline promise.
+  /* Service worker (GitHub Pages copy): network-first so a new
+     version is never masked by a stale cache, with the last loaded
+     copy as an offline fallback. Registered from the page's own
+     folder; failure is quiet and install still works without it. */
   if ("serviceWorker" in navigator
       && (location.protocol === "https:" || location.hostname === "localhost")){
-    navigator.serviceWorker.register("data:application/javascript;base64,LyogUmFzaGZhIHNlcnZpY2Ugd29ya2VyLgogICBUaGUgcGFnZSBhc2tzIGZvciB0aGUgd2lkZXN0IHNjb3BlIHRoZSBob3N0IGFsbG93cy4gSWYgdGhlIGhvc3Qgb25seQogICBhbGxvd3MgdGhlIGFzc2V0cy8gc2NvcGUsIHRoaXMgd29ya2VyIHNpbXBseSBuZXZlciBjb250cm9scyB0aGUgcGFnZQogICBhbmQgdGhlIGluc3RhbGxlZCBhcHAgbG9hZHMgZnJvbSB0aGUgbmV0d29yayBsaWtlIHRoZSBzaXRlIGRvZXMuCiAgIElmIHRoZSB3aWRlciBzY29wZSBpcyBhbGxvd2VkLCBuYXZpZ2F0aW9ucyBzdGF5IG5ldHdvcmstZmlyc3QgKHNvIGEKICAgbmV3IHZlcnNpb24gaXMgbmV2ZXIgbWFza2VkIGJ5IGEgc3RhbGUgY2FjaGUpIHdpdGggdGhlIGxhc3QgbG9hZGVkCiAgIHBhZ2UgYXMgYW4gb2ZmbGluZSBmYWxsYmFjaywgYW5kIHN0YXRpYyBhc3NldHMgYXJlIHJlZnJlc2hlZCBpbiB0aGUKICAgYmFja2dyb3VuZC4gKi8KdmFyIENBQ0hFID0gInJhc2hmYS1jYWNoZS12MyI7CnZhciBDT1JFID0gWwogICIuLi8iLAogICJtYW5pZmVzdC5qc29uIiwKICAiaWNvbnMvaWNvbi0xOTIucG5nIiwKICAiaWNvbnMvaWNvbi01MTIucG5nIiwKICAiaWNvbnMvYXBwbGUtdG91Y2gtaWNvbi0xODAucG5nIiwKICAiZm9udHMvcmVlbS1rdWZpLWFyYWJpYy53b2ZmMiIsCiAgImZvbnRzL2libS1wbGV4LXNhbnMtYXJhYmljLTQwMC1hcmFiaWMud29mZjIiLAogICJmb250cy9pYm0tcGxleC1zYW5zLWFyYWJpYy03MDAtYXJhYmljLndvZmYyIgpdOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChDT1JFLm1hcChmdW5jdGlvbiAodXJsKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlLmFkZCh1cmwpLmNhdGNoKGZ1bmN0aW9uICgpIHsgLyogb3B0aW9uYWwgKi8gfSk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJhY3RpdmF0ZSIsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGtleSkgewogICAgICAgIHJldHVybiBrZXkgPT09IENBQ0hFID8gbnVsbCA6IGNhY2hlcy5kZWxldGUoa2V5KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZXZlbnQpIHsKICB2YXIgcmVxdWVzdCA9IGV2ZW50LnJlcXVlc3Q7CiAgaWYgKHJlcXVlc3QubWV0aG9kICE9PSAiR0VUIikgcmV0dXJuOwogIHZhciB1cmwgPSBuZXcgVVJMKHJlcXVlc3QudXJsKTsKICBpZiAodXJsLm9yaWdpbiAhPT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHJldHVybjsKCiAgaWYgKHJlcXVlc3QubW9kZSA9PT0gIm5hdmlnYXRlIikgewogICAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICAgIGZldGNoKHJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlc3BvbnNlKSB7CiAgICAgICAgdmFyIGNvcHkgPSByZXNwb25zZS5jbG9uZSgpOwogICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyBjYWNoZS5wdXQoIi4uLyIsIGNvcHkpOyB9KTsKICAgICAgICByZXR1cm4gcmVzcG9uc2U7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKCIuLi8iLCB7IGlnbm9yZVNlYXJjaDogdHJ1ZSB9KTsKICAgICAgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQoKICBldmVudC5yZXNwb25kV2l0aCgKICAgIGNhY2hlcy5tYXRjaChyZXF1ZXN0LCB7IGlnbm9yZVNlYXJjaDogdHJ1ZSB9KS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgICAgdmFyIG5ldHdvcmsgPSBmZXRjaChyZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXNwb25zZSkgewogICAgICAgIGlmIChyZXNwb25zZSAmJiByZXNwb25zZS5vaykgewogICAgICAgICAgdmFyIGNvcHkgPSByZXNwb25zZS5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IGNhY2hlLnB1dChyZXF1ZXN0LCBjb3B5KTsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXNwb25zZTsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgeyByZXR1cm4gY2FjaGVkOyB9KTsKICAgICAgcmV0dXJuIGNhY2hlZCB8fCBuZXR3b3JrOwogICAgfSkKICApOwp9KTsK", { scope: "./" })
-      .catch(function(){
-        return navigator.serviceWorker.register("sw.js");
-      })
-      .catch(function(){ /* install still works without a worker */ });
+    navigator.serviceWorker.register("sw.js").catch(function(){});
   }
   paintInstall();
 
@@ -7100,8 +7369,9 @@
   }, { passive: true });
 
   /* ---------- refresh-proof UI state ----------
-     Half-typed inputs and the scroll spot are saved as they change, so
-     a refresh returns the page exactly as it was left. */
+     Half-typed inputs are saved as they change, so a refresh keeps
+     the data exactly as it was left — only the landing page resets
+     to home. */
   var DRAFT_IDS = { "grams":1, "cup-amount":1, "beans-search":1,
     "c-name":1, "c-grams":1, "c-temp":1, "c-hot":1, "c-ice":1,
     "c-grind":1, "c-finish":1, "c-notes":1,
@@ -7148,24 +7418,12 @@
       scheduleUiSave();
     }
   });
-  var userScrolled = false, restoringScroll = false;
   window.addEventListener("scroll", function(){
-    if (!initDone || restoringScroll) return;
-    userScrolled = true;
+    if (!initDone) return;
     uiState.scroll[currentPage] = Math.round(window.scrollY);
     scheduleUiSave();
   }, { passive:true });
   window.addEventListener("pagehide", function(){ saveState(); });
-  function restoreScroll(page){
-    var y = uiState.scroll ? Number(uiState.scroll[page]) || 0 : 0;
-    if (y <= 0) return;
-    restoringScroll = true;
-    requestAnimationFrame(function(){
-      try { window.scrollTo({ top:y, behavior:"instant" }); }
-      catch(e){ window.scrollTo(0, y); }
-      setTimeout(function(){ restoringScroll = false; }, 80);
-    });
-  }
   function restoreDrafts(){
     var drafts = uiState.drafts || {};
     Object.keys(drafts).forEach(function(key){
@@ -7184,24 +7442,6 @@
       if (el && "value" in el) el.value = drafts[key];
     });
   }
-  function restoreBeanFormDraft(){
-    var bf = uiState.beanForm;
-    if (!bf || !bf.open) return;
-    var bean = bf.editingId ? findBean(bf.editingId) : null;
-    openBeanForm(bean, null, { restore:true });
-    var drafts = uiState.drafts || {};
-    BEAN_FORM_FIELDS.forEach(function(id){
-      if (drafts[id] == null) return;
-      if (id === "bean-link-recipe")
-        $("bean-link-recipe").checked = drafts[id] === "1";
-      else $(id).value = drafts[id];
-    });
-    try {
-      var photo = localStorage.getItem("rashfa-draft-photo");
-      if (photo){ beanPhotoData = photo; setBeanPhotoPreview(); }
-    } catch(e){}
-  }
-
   document.getElementById("footer-year").textContent = new Date().getFullYear();
   // Recover any brew history first (including a finished brew the
   // timer store is about to expire), then restore the timer itself.
@@ -7210,7 +7450,7 @@
   // A brew left running/paused/finished on this device takes over the
   // recipe state, so the restored timer matches its own pours.
   prepareRestoredBrew();
-  // Restore last settings saved on this device.
+  // Restore the saved settings from this device.
   gramsInput.value = state.grams;
   gramsRange.value = Math.max(10, Math.min(50, state.grams));
   document.querySelectorAll("#mode-segmented button").forEach(function(b){
@@ -7232,23 +7472,36 @@
   paintRatio();
   paintCup();
   paintSettings();
-  /* Refresh lands on the same page: URL hash first (deep link), then
-     the saved page, then the old default. The cup page is restored
-     as-is — not re-synced from the bag, which would overwrite the
-     cup edits made before the refresh. */
-  var initialPage = pageFromHash()
-    || (PAGES.indexOf(uiState.page) >= 0 ? uiState.page : null)
-    || (state.customEnabled ? "recipes" : "home");
-  showPage(initialPage, { keepHash: !!pageFromHash(), keepSource: true, keepScroll: true });
+  /* Landing page: every fresh open or refresh starts at the top of
+     the home page once the splash lifts, wherever the last session
+     left off (saved page, URL hash, scroll spot, open checklist or
+     bean form none of them pull the landing elsewhere). Only the
+     landing resets: beans, settings, drafts, history, and a brew
+     in progress are restored exactly as they were, and keepSource
+     leaves the chosen recipe (auto or custom) untouched. */
+  try { history.scrollRestoration = "manual"; } catch(e){}
+  showPage("home", { keepSource: true });
   restoreDrafts();
-  restoreScroll(initialPage);
-  if (uiState.prep && uiState.prep.open && !timer.started && !timer.done)
-    openPrep(null, { restore:true });
-  // First visit: the intro opens over the app (the head script kept
-  // the app hidden until now so nothing flashes underneath).
+  // First visit on this device: the intro opens once, after the
+  // splash lifts so the two never stack; afterwards it stays
+  // replayable from Settings ("Show the intro again").
   document.documentElement.classList.remove("onboard-pending");
-  if (!onboarded) openOnboarding(true);
+  if (!onboarded){
+    var splashEl = document.getElementById("splash");
+    if (!splashEl || splashEl.hidden) openOnboarding(true);
+    else document.addEventListener("rashfa-splash-done", function(){
+      if (!onboarded && !timer.running) openOnboarding(true);
+    }, { once: true });
+  }
   activateRestoredBrew();
+  /* The splash plays, then lifts to the home page — except while a
+     brew timer is running: then it is dismissed instantly so it
+     never covers a live pour cue, and the timer keeps ticking
+     uninterrupted in the brew bar on the home page. A paused or
+     finished brew waits out the splash like everything else; its
+     state is preserved either way. */
+  if (timer.running && window.__rashfaDismissSplash)
+    window.__rashfaDismissSplash(true);
   loadBeans().then(function(){
     if (uiState.selectedBeanId && findBean(uiState.selectedBeanId))
       selectedBeanId = uiState.selectedBeanId;
@@ -7256,11 +7509,9 @@
       selectedBeanId = state.activeBeanId;
     renderBeans();
     paintCup();
-    restoreDrafts(); /* paintCup may have normalized a half-typed cup size */
+    restoreDrafts();
     updateBrewContext();
     if (timer.started || timer.done) paintTimer();
-    restoreBeanFormDraft();
-    if (!userScrolled) restoreScroll(initialPage);
   });
   initDone = true;
 })();

@@ -19,12 +19,12 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
 <!-- Installable on the home screen (PWA): manifest for Chrome/Android,
      touch icons + standalone metas for iPhone/iPad Safari. -->
-<link rel="manifest" href="manifest.webmanifest" />
-<link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png" />
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png" />
-<link rel="apple-touch-icon" sizes="167x167" href="icons/apple-touch-icon-167.png" />
-<link rel="apple-touch-icon" sizes="152x152" href="icons/apple-touch-icon-152.png" />
-<link rel="apple-touch-icon" sizes="120x120" href="icons/apple-touch-icon-120.png" />
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
+<link rel="apple-touch-icon" sizes="167x167" href="icons/apple-touch-icon-167.png">
+<link rel="apple-touch-icon" sizes="152x152" href="icons/apple-touch-icon-152.png">
+<link rel="apple-touch-icon" sizes="120x120" href="icons/apple-touch-icon-120.png">
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="رَشفة" />
@@ -40,6 +40,19 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body data-page="home">
+
+<!-- animated splash: Rashfa + thin divider + رَشفة lockup, tap to skip -->
+<button type="button" class="splash" id="splash"
+        aria-label="تخطي شاشة البداية" data-i18n-aria="splashSkip">
+  <span class="splash-inner" aria-hidden="true">
+    <span class="splash-lockup">
+      <span class="splash-en" lang="en" data-word="Rashfa"><span style="--i:0">R</span><span style="--i:1">a</span><span style="--i:2">s</span><span style="--i:3">h</span><span style="--i:4">f</span><span style="--i:5">a</span></span>
+      <span class="splash-divider"></span>
+      <span class="wordmark splash-word" lang="ar" data-word="رَشفة">رَشفة</span>
+    </span>
+  </span>
+</button>
+
 
 <header class="site-header">
   <div class="header-inner">
@@ -157,10 +170,17 @@
   </section>
 
   <section class="drawer-section">
-    <h2 data-i18n="settingsData">بياناتك على الجهاز</h2>
-    <button type="button" class="btn clear-data-btn" data-clear-data data-i18n="clearData">مسح البيانات المحفوظة</button>
+    <h2 data-i18n="settingsData">بياناتك ونسختك الاحتياطية</h2>
+    <p class="footer-note" data-i18n="settingsDataText">أكياس البن والصور والوصفات والإعدادات تنحفظ على جهازك فقط، ولا تُرفع إلى خادم. نزّل نسخة احتياطية علشان تنقلها أو ترجع لها، والاستيراد يستبدل بيانات هذا الجهاز.</p>
+    <div class="page-cta-row">
+      <button type="button" class="btn primary" data-backup-export data-i18n="backupExport">نزّل نسخة احتياطية</button>
+      <button type="button" class="btn" data-backup-import data-i18n="backupImport">استورد نسخة احتياطية</button>
+    </div>
+    <input type="file" accept="application/json,.json" data-backup-file hidden aria-hidden="true" tabindex="-1">
+    <p class="clear-status" data-backup-status role="status" aria-live="polite"></p>
+    <button type="button" class="btn clear-data-btn" data-clear-data data-i18n="clearData">مسح بيانات الجهاز</button>
     <div class="clear-confirm" data-clear-confirm hidden>
-      <p data-i18n="clearDataConfirm">سيتم حذف أكياس البن وصورها وسجل التحضيرات ووصفتك وإعداداتك من هذا الجهاز. لا يمكن التراجع.</p>
+      <p data-i18n="clearDataConfirm">سيتم حذف أكياس البن وصورها وسجل التحضيرات ووصفتك وإعداداتك من هذا الجهاز. نسختك الاحتياطية المنزّلة ما تتأثر. لا يمكن التراجع.</p>
       <div class="page-cta-row">
         <button type="button" class="btn primary" data-clear-yes data-i18n="clearDataYes">نعم، امسح كل شيء</button>
         <button type="button" class="btn" data-clear-cancel data-i18n="cancel">إلغاء</button>
@@ -189,7 +209,7 @@
         <img class="install-banner-icon" src="icons/icon-192.png" alt="" width="62" height="62">
         <div class="install-banner-copy">
           <h2 data-i18n="installBannerTitle">ثبّت رَشفة على شاشتك</h2>
-          <p data-i18n="installBannerText">خلّ رَشفة تطبيقًا على شاشة تلفونك: أيقونة ذهبية تفتحها بضغطة، بملء الشاشة، ووصفاتك وأكياسك على جهازك.</p>
+          <p data-i18n="installBannerText">خلّ رَشفة تطبيقًا على شاشة تلفونك: أيقونة ذهبية تفتحها بضغطة، بملء الشاشة.</p>
           <div class="install-actions">
       <button type="button" class="install-btn" data-install-btn aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M12 7v6"/><path d="m9.3 10.6 2.7 2.7 2.7-2.7"/><path d="M11 18.6h2"/></svg>
@@ -318,7 +338,7 @@
           <button type="button" class="btn small" id="c-copy-auto" data-i18n="copyAuto">انسخ الوصفة التلقائية وعدّل عليها</button>
           <button type="button" class="btn small ghost" id="c-fix-sum" data-i18n="fixSum" hidden>وزّع الفرق على آخر صبة</button>
         </div>
-        <p class="session-note" data-i18n="sessionNote">وصفتك وإعداداتك محفوظة على هذا الجهاز، وتبقى حتى بعد إغلاق الصفحة.</p>
+        <p class="session-note" data-i18n="sessionNote">وصفتك وإعداداتك تنحفظ على جهازك. وتقدر تنزّل نسخة احتياطية من الإعدادات علشان تنقلها أو ترجع لها.</p>
         <div class="page-cta-row">
           <button type="button" class="btn primary" data-page-link="brew" data-i18n="goBrew">الوصفة والمؤقت</button>
           <button type="button" class="btn" data-page-link="home" data-i18n="goAuto">الحساب التلقائي</button>
@@ -333,7 +353,7 @@
         <h2 class="card-title"><span class="title-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></span><span data-i18n="favoritesTitle">المفضلة</span></h2>
         <span class="history-count" id="favorites-count"></span>
       </div>
-      <p class="history-sub" data-i18n="favoritesSub">التحضيرات والوصفات اللي علّمتها كمفضلة، محفوظة على هذا الجهاز.</p>
+      <p class="history-sub" data-i18n="favoritesSub">التحضيرات والوصفات اللي علّمتها كمفضلة، محفوظة على جهازك.</p>
       <p class="swipe-hint"><span class="swipe-hint-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-i18n="swipeTipLabel">Tips</span></span><span data-i18n="swipeHint">اسحب البطاقة يمينًا بالكامل لإضافتها للمفضلة، ويسارًا بالكامل للحذف — أو استخدم الأيقونات أعلى البطاقة.</span></p>
       <div id="favorites-list"></div>
     </section>
@@ -344,7 +364,7 @@
         <h2 class="card-title"><span class="title-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><span data-i18n="beanHistory">سجل التحضيرات</span></h2>
         <span class="history-count" id="history-count"></span>
       </div>
-      <p class="history-sub" data-i18n="historySub">كل تحضيرة تخلصها تنحفظ هنا تلقائيًا مع كيس البن ووصفتها وتقييم الطعم. السجل محفوظ على هذا الجهاز والمتصفح فقط، فما يظهر في متصفح أو رابط ثاني.</p>
+      <p class="history-sub" data-i18n="historySub">كل تحضيرة تخلصها تنحفظ هنا تلقائيًا مع كيس البن ووصفتها وتقييم الطعم، وتبقى على جهازك.</p>
       <p class="swipe-hint"><span class="swipe-hint-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-i18n="swipeTipLabel">Tips</span></span><span data-i18n="swipeHint">اسحب البطاقة يمينًا بالكامل لإضافتها للمفضلة، ويسارًا بالكامل للحذف — أو استخدم الأيقونات أعلى البطاقة.</span></p>
       <div id="history-list"></div>
     </section>
@@ -507,7 +527,7 @@
       </div>
     </div>
 
-    <p class="beans-privacy"><b data-i18n="beansPrivacyTitle">خاص على جهازك:</b> <span data-i18n="beansPrivacy">الصور والتفاصيل وسجل التحضيرات محفوظة في متصفح هذا الجهاز فقط، ولا تُرفع إلى خادم ولا تتزامن بين الأجهزة. إذا مسحت بيانات المتصفح ستنحذف.</span></p>
+    <p class="beans-privacy"><b data-i18n="beansPrivacyTitle">خاص بك:</b> <span data-i18n="beansPrivacy">الصور والتفاصيل وسجل التحضيرات تبقى على جهازك فقط، ولا تُرفع إلى خادم. وتقدر تنزّل نسخة احتياطية من الإعدادات علشان تنقلها لجهاز ثاني.</span></p>
     <p class="beans-status" id="beans-status" role="status" aria-live="polite"></p>
 
     <div class="beans-flow">
@@ -603,7 +623,7 @@
       <div class="entry-form-head">
         <div>
           <h2 id="entry-edit-title" data-i18n="entryEditTitle">تعديل التحضيرة</h2>
-          <p data-i18n="entryEditSub">عدّل بيانات التحضيرة ووصفتها، وبتنحفظ على هذا الجهاز.</p>
+          <p data-i18n="entryEditSub">عدّل بيانات التحضيرة ووصفتها، وبتنحفظ على جهازك.</p>
         </div>
         <button type="button" class="entry-close" id="entry-edit-close" aria-label="إغلاق" data-i18n-aria="close">×</button>
       </div>
@@ -704,7 +724,7 @@
       <div class="bean-form-head">
         <div>
           <h2 id="bean-form-title">أضف كيس بن</h2>
-          <p data-i18n="beanFormIntro">الصورة والتفاصيل تبقى على هذا الجهاز فقط.</p>
+          <p data-i18n="beanFormIntro">الصورة والتفاصيل تنحفظ على جهازك فقط.</p>
         </div>
         <button type="button" class="bean-close" id="bean-close" aria-label="إغلاق" data-i18n-aria="close">×</button>
       </div>
@@ -816,7 +836,7 @@
   <section class="settings-page" id="settings-page" aria-label="الإعدادات" data-i18n-aria="settingsTitle">
     <div class="settings-hero">
       <h1 data-i18n="settingsTitle">الإعدادات</h1>
-      <p data-i18n="settingsIntro">اللغة والمظهر والصوت والنسبة الافتراضية وبياناتك المحفوظة على هذا الجهاز.</p>
+      <p data-i18n="settingsIntro">اللغة والمظهر والصوت والنسبة الافتراضية ونسختك الاحتياطية.</p>
     </div>
     <div class="settings-grid">
       <section class="card settings-card">
@@ -898,13 +918,19 @@
       </div>
       </section>
       <section class="card settings-card">
-        <h2 data-i18n="settingsData">بياناتك على الجهاز</h2>
-        <p class="footer-note" data-i18n="settingsDataText">أكياس البن والصور والوصفات والإعدادات محفوظة في متصفح هذا الجهاز فقط. قراءة صورة الكيس تتم داخل المتصفح ولا تُرفع الصورة إلى خادم.</p>
+        <h2 data-i18n="settingsData">بياناتك ونسختك الاحتياطية</h2>
+        <p class="footer-note" data-i18n="settingsDataText">أكياس البن والصور والوصفات والإعدادات تنحفظ على جهازك فقط، ولا تُرفع إلى خادم. نزّل نسخة احتياطية علشان تنقلها أو ترجع لها، والاستيراد يستبدل بيانات هذا الجهاز. قراءة صورة الكيس تتم داخل المتصفح ولا تُرفع الصورة.</p>
+    <div class="page-cta-row">
+          <button type="button" class="btn primary" data-backup-export data-i18n="backupExport">نزّل نسخة احتياطية</button>
+          <button type="button" class="btn" data-backup-import data-i18n="backupImport">استورد نسخة احتياطية</button>
+        </div>
+        <input type="file" accept="application/json,.json" data-backup-file hidden aria-hidden="true" tabindex="-1">
+        <p class="clear-status" data-backup-status role="status" aria-live="polite"></p>
         <div class="page-cta-row">
-          <button type="button" class="btn clear-data-btn" data-clear-data data-i18n="clearData">مسح البيانات المحفوظة</button>
+          <button type="button" class="btn clear-data-btn" data-clear-data data-i18n="clearData">مسح بيانات الجهاز</button>
         </div>
         <div class="clear-confirm" data-clear-confirm hidden>
-          <p data-i18n="clearDataConfirm">سيتم حذف أكياس البن وصورها وسجل التحضيرات ووصفتك وإعداداتك من هذا الجهاز. لا يمكن التراجع.</p>
+          <p data-i18n="clearDataConfirm">سيتم حذف أكياس البن وصورها وسجل التحضيرات ووصفتك وإعداداتك من هذا الجهاز. نسختك الاحتياطية المنزّلة ما تتأثر. لا يمكن التراجع.</p>
           <div class="page-cta-row">
             <button type="button" class="btn primary" data-clear-yes data-i18n="clearDataYes">نعم، امسح كل شيء</button>
             <button type="button" class="btn" data-clear-cancel data-i18n="cancel">إلغاء</button>
@@ -1166,7 +1192,7 @@
             </svg>
           </div>
           <h2 tabindex="-1" data-i18n="onboard2Title">صوّر كيس البن</h2>
-          <p class="onboard-text" data-i18n="onboard2Text">نقرأ معلومات الكيس تلقائيًا ونحفظ وصفتك مع كل بن، عشان ترجع لها متى ما بغيت.</p>
+          <p class="onboard-text" data-i18n="onboard2Text">نقرأ معلومات الكيس تلقائيًا ونحفظ وصفتك مع كل بن على جهازك، علشان ترجع لها متى ما بغيت.</p>
         </section>
 
         <section class="onboard-slide" data-onboard-slide aria-label="حضّر بثقة" data-i18n-aria="onboard3Title">
