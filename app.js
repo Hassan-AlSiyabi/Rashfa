@@ -65,6 +65,30 @@
           && Date.now() - startedAt >= holdMs) dismiss(true);
     });
     autoTimer = setTimeout(function(){ dismiss(false); }, holdMs);
+    /* Reveal the lockup only once its two fonts are ready (capped,
+       so a slow font never delays the opening), then two painted
+       frames — the logo fades/pulls into focus smoothly instead
+       of popping in with a fallback font. */
+    function reveal(){
+      if (dismissed) return;
+      requestAnimationFrame(function(){
+        requestAnimationFrame(function(){
+          if (!dismissed) splash.classList.add("is-in");
+        });
+      });
+    }
+    if (reduceMotion || !document.fonts || !document.fonts.load){
+      reveal();
+    } else {
+      var fontWait = Promise.all([
+        document.fonts.load('700 100px "Reem Kufi"'),
+        document.fonts.load('400 100px "Tenor Sans"')
+      ]).catch(function(){});
+      Promise.race([
+        fontWait,
+        new Promise(function(resolve){ setTimeout(resolve, 700); })
+      ]).then(reveal);
+    }
   })();
 
 

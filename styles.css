@@ -2436,7 +2436,10 @@
        line / clipped logo, especially on the dark theme. */
     line-height:1.35;overflow:visible;
     padding:.3em .14em .42em;margin:-.3em -.14em -.42em;
-    animation:splashWordmark 1.2s cubic-bezier(.22,.8,.24,1) .08s both;
+    opacity:0;transform:translateY(.14em) scale(.98);filter:blur(10px);
+  }
+  .splash.is-in .splash-en,.splash.is-in .splash-word{
+    animation:splashWordmark 1.35s cubic-bezier(.22,.8,.24,1) both;
   }
   .splash-en{
     position:relative;
@@ -2444,8 +2447,11 @@
     font-size:.92em;font-weight:400;letter-spacing:.04em;
     color:var(--logo);
     text-shadow:0 10px 34px color-mix(in srgb,var(--gold) 20%,transparent);
-    animation:splashWordmark 1.2s cubic-bezier(.22,.8,.24,1) .08s both,
-      splashTrack 1.2s cubic-bezier(.22,.8,.24,1) .08s both;
+    letter-spacing:.16em;
+  }
+  .splash.is-in .splash-en{
+    animation:splashWordmark 1.35s cubic-bezier(.22,.8,.24,1) both,
+      splashTrack 1.35s cubic-bezier(.22,.8,.24,1) both;
   }
   .splash-en>span{display:inline-block}
   /* the hairline draws itself in the same window, brightening
@@ -2458,8 +2464,10 @@
       color-mix(in srgb,var(--accent) 55%,transparent) 82%,
       transparent);
     box-shadow:0 0 14px color-mix(in srgb,var(--gold) 35%,transparent);
-    transform-origin:50% 50%;
-    animation:splashDivider 1.2s cubic-bezier(.22,.8,.24,1) .08s both;
+    transform-origin:50% 50%;opacity:0;transform:scaleY(0);
+  }
+  .splash.is-in .splash-divider{
+    animation:splashDivider 1.35s cubic-bezier(.22,.8,.24,1) both;
   }
   /* رَشفة rises and pulls into focus in lockstep with Rashfa.
      The shared padding above keeps the shadda/fatha and the
@@ -2488,6 +2496,8 @@
     background-size:240% 100%;background-position:130% 0;
     background-repeat:no-repeat;
     -webkit-background-clip:text;background-clip:text;
+  }
+  .splash.is-in .splash-en::after,.splash.is-in .splash-word::after{
     animation:splashSheen 3s cubic-bezier(.45,0,.55,1) .75s both;
   }
   /* exit: the lockup exhales — slight lift, soft defocus — while
