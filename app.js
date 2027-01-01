@@ -597,22 +597,30 @@
       settingsRatio: "النسبة الافتراضية",
       settingsRatioHint: "للحساب التلقائي وخطوة الكوب",
       settingsGrinder: "طاحنتي",
-      settingsGrinderHint: "اختر موديل طاحنتك مرة، واقتراح الطحنة يطلع برقمها بس",
+      settingsGrinderHint: "اختر موديل طاحنتك مرة، واقتراح الطحنة يطلع بعدد نقراتها من الصفر",
       settingsGrinderNone: "بدون طاحنة محددة",
-      settingsGrinderStart: "نقطة بداية لطحنة مثل حبيبات السكر: {setting} — تقدير، عدّله حسب وقت التحضير والطعم.",
+      settingsGrinderStart: "نقطة بداية لطحنة مثل حبيبات السكر — عدد النقرات: {setting}. تقدير، عدّله حسب وقت التحضير والطعم.",
       grinderClicks: "{n} نقرة",
-      grinderCardStart: "نقطة بداية: {setting}",
+      grinderCardStart: "عدد النقرات: {setting}",
       grinderByPhoto: "اختر بالصورة",
       grinderCardsTitle: "اختر طاحنتك بالصورة",
-      tipGrindGrinder: "درجة الطحنة: مثل حبيبات السكر — على طاحنتك {model} ابدأ حول {setting}. تقدير، عدّله حسب وقت التحضير والطعم.",
-      grinderFiner: "({model}: ابدأ حول {setting} وروح أنعم بخطوة — تقدير، عدّل حسب الوقت والطعم.)",
-      grinderCoarser: "({model}: ابدأ حول {setting} وروح أخشن بخطوة — تقدير، عدّل حسب الوقت والطعم.)",
-      grinderPageIntro: "اختر موديل طاحنتك مرة وحدة، واقتراح الطحنة يطلع برقمها بس — بدون جداول وبدون تشتيت.",
+      grinderCardsHint: "اضغط أي طاحنة لتكبيرها واختيارها — والنقرات تُحسب دائمًا من الصفر.",
+      grinderHowZero: "النقرات تُحسب دائمًا من الصفر: أغلق الطاحنة تمامًا، ثم عدّ النقرات إلى العدد المحدد.",
+      grinderModalNote: "نقطة بداية لطحنة قريبة من حبيبات السكر — تقدير، عدّله حسب وقت التحضير والطعم.",
+      grinderModalHow: "ابدأ العد من الصفر لين توصل الرقم المحدد.",
+      grinderModalSelect: "اختر هذه الطاحنة",
+      grinderModalSelected: "مختارة حاليًا \u2713",
+      grinderModalDeselect: "إلغاء اختيار هذه الطاحنة",
+      grinderCardAria: "{model} — عدد النقرات: {setting}. اضغط للتكبير والاختيار",
+      tipGrindGrinder: "درجة الطحنة: مثل حبيبات السكر — على طاحنتك {model} — عدد النقرات: {setting}. تقدير، عدّله حسب وقت التحضير والطعم.",
+      grinderFiner: "({model}: عدد النقرات: {setting}، وروح أنعم بخطوة — تقدير، عدّل حسب الوقت والطعم.)",
+      grinderCoarser: "({model}: عدد النقرات: {setting}، وروح أخشن بخطوة — تقدير، عدّل حسب الوقت والطعم.)",
+      grinderPageIntro: "اختر موديل طاحنتك مرة وحدة، واقتراح الطحنة يطلع بعدد نقراتها من الصفر — بدون جداول وبدون تشتيت.",
       grinderHowTitle: "كيف تتعدل الطحنة؟",
       grinderHowFast: "نزل الماء سريع؟ الطحنة خشنة شوي — جرّب أنعم بخطوة المرة الجاية.",
       grinderHowMuddy: "تكوّنت طبقة طينية ونزل الماء بطيء؟ الطحنة ناعمة شوي — جرّب أخشن بخطوة.",
       grinderHowSugar: "والأفضل دائمًا قريبة من حبيبات السكر. بعد كل تحضير تسألك رَشفة كيف نزل الماء، والاقتراح يتعدل على نتيجتك.",
-      prepGrinderAsk: "طاحنتك؟ اخترها مرة وحدة، واقتراح الطحنة يطلع برقمها",
+      prepGrinderAsk: "طاحنتك؟ اخترها مرة وحدة، واقتراح الطحنة يطلع بعدد نقراتها من الصفر",
       prepGrinderLater: "مو الحين",
       drainAsk: "كيف نزل الماء؟",
       drainFast: "نزل سريع",
@@ -1229,22 +1237,30 @@
       settingsRatio: "Default ratio",
       settingsRatioHint: "For the automatic calculator and cup step",
       settingsGrinder: "My grinder",
-      settingsGrinderHint: "Pick your grinder model once, and grind suggestions show only its number",
+      settingsGrinderHint: "Pick your grinder model once, and grind suggestions show its clicks from zero",
       settingsGrinderNone: "No grinder selected",
-      settingsGrinderStart: "Starting point for a sugar-grain grind: {setting} — an estimate; adjust by brew time and taste.",
+      settingsGrinderStart: "Starting point for a sugar-grain grind — number of clicks: {setting}. An estimate; adjust by brew time and taste.",
       grinderClicks: "{n} clicks",
-      grinderCardStart: "Start: {setting}",
+      grinderCardStart: "Number of clicks: {setting}",
       grinderByPhoto: "Choose by photo",
       grinderCardsTitle: "Choose your grinder by photo",
-      tipGrindGrinder: "Grind size: like sugar grains — on your {model}, start around {setting}. An estimate; adjust by brew time and taste.",
-      grinderFiner: "({model}: start around {setting}, then go one step finer — an estimate; adjust by time and taste.)",
-      grinderCoarser: "({model}: start around {setting}, then go one step coarser — an estimate; adjust by time and taste.)",
-      grinderPageIntro: "Pick your grinder model once, and grind suggestions show only its number — no tables, no clutter.",
+      grinderCardsHint: "Tap any grinder to enlarge it and choose it — clicks always count from zero.",
+      grinderHowZero: "Clicks always count from zero: close the grinder fully, then count the clicks up to the number shown.",
+      grinderModalNote: "A starting point for a grind close to sugar grains — an estimate; adjust by brew time and taste.",
+      grinderModalHow: "Start counting from zero to the number.",
+      grinderModalSelect: "Choose this grinder",
+      grinderModalSelected: "Currently selected \u2713",
+      grinderModalDeselect: "Deselect this grinder",
+      grinderCardAria: "{model} — number of clicks: {setting}. Tap to enlarge and choose",
+      tipGrindGrinder: "Grind size: like sugar grains — on your {model} — number of clicks: {setting}. An estimate; adjust by brew time and taste.",
+      grinderFiner: "({model}: number of clicks: {setting}, then go one step finer — an estimate; adjust by time and taste.)",
+      grinderCoarser: "({model}: number of clicks: {setting}, then go one step coarser — an estimate; adjust by time and taste.)",
+      grinderPageIntro: "Pick your grinder model once, and grind suggestions show its clicks from zero — no tables, no clutter.",
       grinderHowTitle: "How the grind adjusts",
       grinderHowFast: "Water drained fast? The grind was a bit coarse — go one step finer next time.",
       grinderHowMuddy: "A muddy layer and slow drawdown? The grind was a bit fine — go one step coarser.",
       grinderHowSugar: "Best is always close to sugar grains. After each brew Rashfa asks how the water drained, and the suggestion adjusts to your result.",
-      prepGrinderAsk: "Your grinder? Pick it once and grind suggestions show its number",
+      prepGrinderAsk: "Your grinder? Pick it once and grind suggestions show its clicks from zero",
       prepGrinderLater: "Not now",
       drainAsk: "How did the water drain?",
       drainFast: "Drained fast",
@@ -1572,10 +1588,10 @@
   function myGrinder(){
     return typeof state !== "undefined" && state ? findGrinder(state.grinder) : null;
   }
+  /* Clicks always count from zero up to the number shown, and
+     every number carries its unit: «22 نقرة» / "22 clicks". */
   function grinderSettingLabel(grinder){
-    return grinder.id === "comandante-c40"
-      ? t("grinderClicks", { n: grinder.setting })
-      : grinder.setting;
+    return t("grinderClicks", { n: grinder.setting });
   }
   function grinderVars(grinder){
     return { model: grinder.name, setting: grinderSettingLabel(grinder) };
@@ -6420,6 +6436,44 @@
       b.setAttribute("aria-pressed", Number(b.dataset.settingRatio) === state.ratio ? "true" : "false");
     });
   }
+  var grinderModalId = "", grinderModalTrigger = null;
+  function paintGrinderModal(){
+    var dialog = $("grinder-dialog"), g = findGrinder(grinderModalId);
+    if (!dialog || !g) return;
+    var img = $("grinder-modal-img");
+    img.src = GRINDER_IMAGES[g.id] || "";
+    img.alt = g.name;
+    $("grinder-modal-name").textContent = g.name;
+    $("grinder-modal-setting").textContent =
+      t("grinderCardStart", { setting: grinderSettingLabel(g) });
+    var selected = state.grinder === g.id;
+    var status = $("grinder-modal-status");
+    status.textContent = selected ? t("grinderModalSelected") : "";
+    status.classList.toggle("show", selected);
+    $("grinder-modal-select").textContent =
+      t(selected ? "grinderModalDeselect" : "grinderModalSelect");
+  }
+  function openGrinderModal(id, trigger){
+    var dialog = $("grinder-dialog");
+    if (!dialog || !findGrinder(id)) return;
+    grinderModalId = id;
+    grinderModalTrigger = trigger || null;
+    paintGrinderModal();
+    if (typeof dialog.showModal === "function") dialog.showModal();
+    else dialog.setAttribute("open", "");
+    $("grinder-modal-close").focus();
+  }
+  function closeGrinderModal(){
+    var dialog = $("grinder-dialog");
+    if (!dialog) return;
+    if (dialog.open && typeof dialog.close === "function") dialog.close();
+    else { dialog.removeAttribute("open"); restoreGrinderFocus(); }
+  }
+  function restoreGrinderFocus(){
+    if (grinderModalTrigger && document.contains(grinderModalTrigger))
+      grinderModalTrigger.focus();
+    grinderModalTrigger = null;
+  }
   function paintGrinder(){
     document.querySelectorAll("[data-grinder-select]").forEach(function(select){
       if (select.options.length === 1){
@@ -6447,6 +6501,7 @@
           card.className = "grinder-card";
           card.dataset.grinderCard = g.id;
           card.setAttribute("aria-pressed", "false");
+          card.setAttribute("aria-haspopup", "dialog");
           var img = document.createElement("img");
           img.src = GRINDER_IMAGES[g.id] || "";
           img.alt = g.name;
@@ -6473,13 +6528,10 @@
         cards.addEventListener("click", function(e){
           var card = e.target.closest("[data-grinder-card]");
           if (!card) return;
-          state.grinder = state.grinder === card.dataset.grinderCard
-            ? "" : card.dataset.grinderCard;
-          paintGrinder();
-          saveState();
-          render(true);
-          if (typeof paintPrep === "function") paintPrep();
-          if (typeof paintRating === "function") paintRating();
+          /* Tapping a grinder enlarges it in a modal window over the
+             page; choosing happens inside, X/backdrop/Esc just closes
+             and leaves the page (and the choice) exactly as it was. */
+          openGrinderModal(card.dataset.grinderCard, card);
         });
       }
       cards.querySelectorAll("[data-grinder-card]").forEach(function(card){
@@ -6487,10 +6539,37 @@
         card.setAttribute("aria-pressed",
           state.grinder === card.dataset.grinderCard ? "true" : "false");
         var setting = card.querySelector(".grinder-card-setting");
-        if (setting && g) setting.textContent = t("grinderCardStart", { setting: grinderSettingLabel(g) });
+        if (setting && g){
+          setting.textContent = t("grinderCardStart", { setting: grinderSettingLabel(g) });
+          card.setAttribute("aria-label", t("grinderCardAria",
+            { model: g.name, setting: grinderSettingLabel(g) }));
+        }
       });
     }
+    var dialog = $("grinder-dialog");
+    if (dialog && dialog.open) paintGrinderModal();
   }
+  /* grinder modal controls: X, backdrop tap and Esc (native) close
+     without changing anything; the button chooses/deselects. */
+  (function(){
+    var dialog = $("grinder-dialog");
+    if (!dialog) return;
+    $("grinder-modal-close").addEventListener("click", closeGrinderModal);
+    dialog.addEventListener("click", function(event){
+      if (event.target === dialog) closeGrinderModal();
+    });
+    dialog.addEventListener("close", restoreGrinderFocus);
+    $("grinder-modal-select").addEventListener("click", function(){
+      if (!findGrinder(grinderModalId)) return;
+      state.grinder = state.grinder === grinderModalId ? "" : grinderModalId;
+      paintGrinder();
+      saveState();
+      render(true);
+      if (typeof paintPrep === "function") paintPrep();
+      if (typeof paintRating === "function") paintRating();
+      closeGrinderModal();
+    });
+  })();
   function paintSettings(){
     paintRatio();
     if (typeof paintGrinder === "function") paintGrinder();
@@ -6692,7 +6771,7 @@
      Import always previews first: merge adds without deleting,
      replace swaps everything after auto-downloading a backup of
      the current data. */
-  var APP_VERSION = "2027.1.2";
+  var APP_VERSION = "2027.1.3";
   var BACKUP_META_KEY = "rashfa-backup-meta";
   var pendingImport = null;
   var updateAvailableVersion = null;

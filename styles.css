@@ -1898,6 +1898,82 @@
   }
   .grinder-card[aria-pressed="true"] .grinder-card-check{display:inline-flex}
   @media (prefers-reduced-motion:reduce){.grinder-card{transition:none}}
+  .grinder-cards-hint{margin:6px 0 0;color:var(--muted);font-size:13.5px;line-height:1.65;font-weight:600}
+  /* grinder modal: tap a card, the grinder enlarges over the page;
+     X, backdrop tap or Esc returns the page exactly as it was */
+  .grinder-dialog{width:min(520px,calc(100vw - 28px))}
+  .grinder-modal{position:relative;padding:18px 18px 20px;overflow-y:auto;max-height:calc(100dvh - 28px);container-type:inline-size}
+  .grinder-modal-close{
+    position:absolute;top:12px;inset-inline-end:12px;z-index:2;
+    width:44px;height:44px;border:1px solid var(--line);border-radius:50%;
+    background:var(--surface);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .grinder-modal-photo{
+    border-radius:18px;overflow:hidden;
+    background:linear-gradient(160deg,
+      color-mix(in srgb,var(--accent-soft) 72%,var(--surface)),var(--surface));
+  }
+  .grinder-modal-photo img{
+    width:100%;height:min(46dvh,380px);object-fit:contain;display:block;
+    padding:16px;box-sizing:border-box;
+    filter:drop-shadow(0 14px 18px rgba(58,36,20,.22));
+  }
+  .grinder-modal-name{margin:16px 0 2px;font-size:23px;line-height:1.4}
+  .grinder-modal-setting{margin:0;font-size:19px;font-weight:800;color:var(--accent-strong);line-height:1.6}
+  .grinder-modal-note{margin:8px 0 0;color:var(--muted);font-size:14.5px;line-height:1.7;font-weight:600}
+  /* counting instruction as an eye-catching notification card,
+     same amber/gold language as the low-stock alert: a pulsing
+     gold «0» badge on the start side and the line in bold, so
+     nobody sets the dial without starting from zero */
+  .grinder-count-alert{
+    /* hug the line: width fits icon + text, so no empty trailing
+       space after «المحدد» / "number." inside the rectangle */
+    width:fit-content;max-width:100%;box-sizing:border-box;
+    display:flex;align-items:center;gap:8px;margin-top:11px;
+    padding:6px 10px;border-radius:11px;text-align:start;
+    border:1.25px solid color-mix(in srgb,var(--gold) 62%,var(--line));
+    background:linear-gradient(145deg,
+      color-mix(in srgb,var(--accent-soft) 88%,var(--surface)),var(--surface));
+    box-shadow:var(--shadow-sm),inset 0 1px 0 color-mix(in srgb,var(--gold) 22%,transparent);
+  }
+  .grinder-count-icon{
+    flex:0 0 auto;width:26px;height:26px;border-radius:50%;
+    display:grid;place-items:center;
+    background:linear-gradient(150deg,
+      color-mix(in srgb,var(--gold) 78%,var(--surface)),var(--gold));
+    border:1px solid color-mix(in srgb,var(--gold) 70%,var(--line));
+    color:var(--on-accent);font-size:13px;font-weight:800;line-height:1;
+    font-variant-numeric:tabular-nums;
+    animation:grinderCountPulse 2s ease-in-out infinite;
+  }
+  @keyframes grinderCountPulse{
+    0%,100%{transform:scale(1);box-shadow:0 0 0 0 color-mix(in srgb,var(--gold) 45%,transparent)}
+    50%{transform:scale(1.05);box-shadow:0 0 0 5px color-mix(in srgb,var(--gold) 0%,transparent)}
+  }
+  /* one line only: the size tracks the modal's width (cqw, the
+     modal is the container now that the alert hugs its text),
+     so Arabic and English both fit without wrapping or clipping
+     on narrow phones, and cap out on wider screens */
+  .grinder-count-text{
+    margin:0;min-width:0;color:var(--ink);white-space:nowrap;
+    font-size:12.5px;font-size:clamp(9.5px,3.55cqw,12.5px);
+    font-weight:800;line-height:1.35;
+  }
+  .grinder-modal-status{
+    display:none;margin:12px 0 0;padding:7px 14px;border-radius:99px;width:fit-content;
+    background:var(--accent-soft);color:var(--accent-strong);font-weight:800;font-size:14px;
+  }
+  .grinder-modal-status.show{display:block}
+  .grinder-modal-actions{margin-top:16px}
+  .grinder-modal-actions .btn{width:100%}
+  @keyframes grinderModalIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+  .grinder-dialog[open]{animation:grinderModalIn .22s ease}
+  @media (prefers-reduced-motion:reduce){
+    .grinder-dialog[open]{animation:none}
+    .grinder-count-icon{animation:none}
+  }
   /* first-brew grinder picker inside the prep checklist: one calm
      row, skippable, never blocks the brew */
   .prep-grinder{

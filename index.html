@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="rashfa-version" content="2027.1.2" />
+<meta name="rashfa-version" content="2027.1.3" />
 <!-- Critical first paint: the canvas is already the splash
      background (cream / espresso) before the main stylesheet
      arrives, so opening the app never flashes white or black
@@ -955,24 +955,29 @@ html[data-theme="dark"] .splash{background:#312114}
   <section class="settings-page" id="grinder-page" aria-label="طاحنتي" data-i18n-aria="settingsGrinder">
     <div class="settings-hero">
       <h1 data-i18n="settingsGrinder">طاحنتي</h1>
-      <p data-i18n="grinderPageIntro">اختر موديل طاحنتك مرة وحدة، واقتراح الطحنة يطلع برقمها بس — بدون جداول وبدون تشتيت.</p>
+      <p data-i18n="grinderPageIntro">اختر موديل طاحنتك مرة وحدة، واقتراح الطحنة يطلع بعدد نقراتها من الصفر — بدون جداول وبدون تشتيت.</p>
     </div>
     <div class="settings-grid">
       <section class="card settings-card">
         <h2 data-i18n="settingsGrinder">طاحنتي</h2>
         <div class="setting-row">
-          <span><span data-i18n="settingsGrinder">طاحنتي</span><small data-i18n="settingsGrinderHint">اختر موديل طاحنتك مرة، واقتراح الطحنة يطلع برقمها بس</small></span>
+          <span><span data-i18n="settingsGrinder">طاحنتي</span><small data-i18n="settingsGrinderHint">اختر موديل طاحنتك مرة، واقتراح الطحنة يطلع بعدد نقراتها من الصفر</small></span>
           <select class="mini-input grinder-select" data-grinder-select aria-label="طاحنتي" data-i18n-aria="settingsGrinder">
             <option value="" data-i18n="settingsGrinderNone">بدون طاحنة محددة</option>
           </select>
           <p class="grinder-note" data-grinder-note role="status" aria-live="polite"></p>
         </div>
         <h3 class="grinder-cards-title" data-i18n="grinderCardsTitle">اختر طاحنتك بالصورة</h3>
+        <p class="grinder-cards-hint" data-i18n="grinderCardsHint">اضغط أي طاحنة لتكبيرها واختيارها — والنقرات تُحسب دائمًا من الصفر.</p>
         <div class="grinder-cards" id="grinder-cards" role="group" aria-label="طاحنتي" data-i18n-aria="settingsGrinder"></div>
       </section>
       <section class="card settings-card">
         <h2 data-i18n="grinderHowTitle">كيف تتعدل الطحنة؟</h2>
         <ul class="grinder-how">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v4.5l3 2"/></svg>
+            <p data-i18n="grinderHowZero">النقرات تُحسب دائمًا من الصفر: أغلق الطاحنة تمامًا، ثم عدّ النقرات إلى العدد المحدد.</p>
+          </li>
           <li>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c3.2 3.8 5.5 6.9 5.5 10a5.5 5.5 0 1 1-11 0c0-3.1 2.3-6.2 5.5-10z"/><path d="m9.5 13.5 2.5 2.5 2.5-2.5"/></svg>
             <p data-i18n="grinderHowFast">نزل الماء سريع؟ الطحنة خشنة شوي — جرّب أنعم بخطوة المرة الجاية.</p>
@@ -989,6 +994,25 @@ html[data-theme="dark"] .splash{background:#312114}
       </section>
     </div>
   </section>
+
+  <!-- ===== grinder modal: enlarged photo + details over the page ===== -->
+  <dialog class="entry-dialog grinder-dialog" id="grinder-dialog" aria-labelledby="grinder-modal-name">
+    <div class="grinder-modal">
+      <button type="button" class="grinder-modal-close" id="grinder-modal-close" aria-label="إغلاق" data-i18n-aria="close">×</button>
+      <div class="grinder-modal-photo"><img id="grinder-modal-img" alt=""></div>
+      <h2 class="grinder-modal-name" id="grinder-modal-name"></h2>
+      <p class="grinder-modal-setting" id="grinder-modal-setting"></p>
+      <div class="grinder-count-alert" role="note">
+        <span class="grinder-count-icon" aria-hidden="true">0</span>
+        <p class="grinder-count-text" data-i18n="grinderModalHow">ابدأ العد من الصفر لين توصل الرقم المحدد.</p>
+      </div>
+      <p class="grinder-modal-note" data-i18n="grinderModalNote">نقطة بداية لطحنة قريبة من حبيبات السكر — تقدير، عدّله حسب وقت التحضير والطعم.</p>
+      <p class="grinder-modal-status" id="grinder-modal-status"></p>
+      <div class="grinder-modal-actions">
+        <button type="button" class="btn primary" id="grinder-modal-select"></button>
+      </div>
+    </div>
+  </dialog>
 
   <!-- ===== settings page ===== -->
   <section class="settings-page" id="settings-page" aria-label="الإعدادات" data-i18n-aria="settingsTitle">
@@ -1051,7 +1075,7 @@ html[data-theme="dark"] .splash{background:#312114}
           </div>
         </div>
         <div class="setting-row">
-          <span><span data-i18n="settingsGrinder">طاحنتي</span><small data-i18n="settingsGrinderHint">اختر موديل طاحنتك مرة، واقتراح الطحنة يطلع برقمها بس</small></span>
+          <span><span data-i18n="settingsGrinder">طاحنتي</span><small data-i18n="settingsGrinderHint">اختر موديل طاحنتك مرة، واقتراح الطحنة يطلع بعدد نقراتها من الصفر</small></span>
           <select class="mini-input grinder-select" data-grinder-select aria-label="طاحنتي" data-i18n-aria="settingsGrinder">
             <option value="" data-i18n="settingsGrinderNone">بدون طاحنة محددة</option>
           </select>
@@ -1289,7 +1313,7 @@ html[data-theme="dark"] .splash{background:#312114}
       <button type="button" class="prep-tip-dismiss" id="prep-tip-dismiss" aria-label="إخفاء الاقتراح" data-i18n-aria="prepTipDismiss">×</button>
     </div>
     <div class="prep-grinder" id="prep-grinder" hidden>
-      <p class="prep-grinder-label" data-i18n="prepGrinderAsk">طاحنتك؟ اخترها مرة وحدة، واقتراح الطحنة يطلع برقمها</p>
+      <p class="prep-grinder-label" data-i18n="prepGrinderAsk">طاحنتك؟ اخترها مرة وحدة، واقتراح الطحنة يطلع بعدد نقراتها من الصفر</p>
       <div class="prep-grinder-row">
         <select class="mini-input grinder-select" data-grinder-select aria-label="طاحنتي" data-i18n-aria="settingsGrinder">
           <option value="" data-i18n="settingsGrinderNone">بدون طاحنة محددة</option>
